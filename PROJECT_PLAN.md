@@ -83,8 +83,8 @@ Keep the current content and restructure the design.
 - [x] Slide-out mini cart and cart page (`cart.html`), cart saved in the visitor's browser
 - [x] PayPal checkout in **test mode** (`paypalClientId: 'sb'`) and an order confirmation page (`order-success.html`)
 - [ ] Switch PayPal to live: put the real Client ID in `assets/js/products.js`
-- [ ] Set the shipping rule in `assets/js/products.js` (currently shows "To be confirmed" and charges $0)
-- [x] ZÉLL-V NMN Plus added under Anti-Ageing (`products/nmn-plus.html`), content and images from zellvnmn.com. Sold online at USD 950 including delivery (owner, 2026-12-03).
+- [x] Shipping rule: free delivery on every order, all products (owner, 2026-12-04). Set by `shipping.freeDelivery` in `assets/js/products.js`; prices show "USD · Free delivery".
+- [x] ZÉLL-V NMN Plus added under Anti-Ageing (`products/nmn-plus.html`), content and images from zellvnmn.com. Sold online at USD 950 per 60-capsule bottle, free delivery (owner, 2026-12-04).
 - [ ] Add the new products (owner will send details)
 
 ## Phase 4 — Wellness Retreat
@@ -146,7 +146,7 @@ Then open http://localhost:8080 in a browser.
 
 ## Open Questions
 - PayPal Business account and Client ID? Which currency (MYR?) *(owner will update)*
-- Shipping: flat fee, free shipping, or depends on the country? Which countries? *(owner will update)*
+- ~~Shipping: flat fee, free shipping, or depends on the country?~~ Free delivery on everything (owner, 2026-12-04).
 - New product details (the owner will send these later)
 - Final product prices (using the old USD prices for now)
 - Platinum Plus 3: keep all 3 options? "Single Box" and "Limited Edition 45 Softgels Pack" are both $410 on zell-v.com

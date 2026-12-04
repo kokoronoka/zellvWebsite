@@ -12,7 +12,6 @@
      description – full description on the category pages (Detoxification, Rejuvenation…)
      highlights  – key points listed under the description on the category pages
    photo: true  – the image is a photograph, so it fills its frame instead of sitting on white
-   deliveryIncluded: true – the price already covers delivery, so no shipping fee is added for it
    enquiryOnly  – no price or cart; visitors are asked to enquire on WhatsApp
    ========================================================================== */
 window.ZV_SHOP = {
@@ -22,8 +21,10 @@ window.ZV_SHOP = {
   // PayPal: replace 'sb' (sandbox/test mode) with your live PayPal Client ID before launch.
   paypalClientId: 'sb',
 
-  // Shipping charged per order. TODO: confirm the shipping rule with the owner.
+  // Shipping. freeDelivery: true = every order ships free and prices show "Free delivery".
+  // To charge shipping instead, set freeDelivery: false and use flatFee / freeOver.
   shipping: {
+    freeDelivery: true,
     flatFee: 0,               // e.g. 15 for a $15 flat fee
     freeOver: null,           // e.g. 500 for free shipping on orders of $500 or more
     note: 'Shipping details will be confirmed by our team after your order.',
@@ -106,7 +107,7 @@ window.ZV_PRODUCTS = [
     shortName: 'ZÉLL-V NMN Plus',
     category: 'anti-ageing',
     tagline: 'Swiss longevity science',
-    summary: 'A complete Swiss-made longevity formula: Longevir® NMN, Trans-Resveratrol, Sharp-PS® Green and AstaReal® astaxanthin. Price includes delivery.',
+    summary: 'A complete Swiss-made longevity formula: Longevir® NMN, Trans-Resveratrol, Sharp-PS® Green and AstaReal® astaxanthin.',
     description: 'What if growing older didn’t mean slowing down? Formulated and manufactured in Switzerland, ZÉLL-V NMN Plus combines four premium, trademarked ingredients in one synergistic formula to restore NAD⁺, defend cells against oxidative stress and support healthy ageing from within.',
     highlights: [
       'Made in Switzerland in a SwissMedic-approved facility',
@@ -117,7 +118,6 @@ window.ZV_PRODUCTS = [
     url: '/products/nmn-plus.html',
     image: '/assets/images/products/nmn-plus.webp',
     badge: 'New',
-    deliveryIncluded: true,
     options: [{ id: 'single', label: 'Single Bottle (60 capsules)', price: 950 }],
   },
   {
