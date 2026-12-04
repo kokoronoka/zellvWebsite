@@ -68,7 +68,7 @@ Keep the current content and restructure the design.
 - [x] ~~Parallax hero~~ removed on 2026-09-21 at owner's request. The hero is now the video with the text on top.
 
 ## Phase 2 — About Us
-- [x] Cellular Therapy, including all 16 benefits (`about/cellular-therapy.html`)
+- [x] The ZÉLL-V Approach, formerly Cellular Therapy (`about/approach.html`); rewritten 2026-12-01 for HSA claim rules
 - [x] Brand Story (`about/brand-story.html`)
 - [x] Medical Panel: 4 lead doctors and 8 panel doctors (`about/medical-panel.html`)
 - [x] Testimonials: 10 stories with topic filters (`about/testimonials.html`)
@@ -84,7 +84,7 @@ Keep the current content and restructure the design.
 - [x] PayPal checkout in **test mode** (`paypalClientId: 'sb'`) and an order confirmation page (`order-success.html`)
 - [ ] Switch PayPal to live: put the real Client ID in `assets/js/products.js`
 - [ ] Set the shipping rule in `assets/js/products.js` (currently shows "To be confirmed" and charges $0)
-- [x] ZÉLL-V NMN Plus added under Anti-Ageing (`products/nmn-plus.html`), content and images from zellvnmn.com. Enquiry only, because zellvnmn.com shows no price. **To sell it online:** in `assets/js/products.js` remove `enquiryOnly: true` and add a price option.
+- [x] ZÉLL-V NMN Plus added under Anti-Ageing (`products/nmn-plus.html`), content and images from zellvnmn.com. Sold online at USD 950 including delivery (owner, 2026-12-03).
 - [ ] Add the new products (owner will send details)
 
 ## Phase 4 — Wellness Retreat
@@ -100,7 +100,7 @@ Keep the overall content and restructure the design.
 
 ## Phase 5 — Global Presence / Business Associate
 Keep the overall content and restructure the design.
-- [x] Global Presence / Business page (`global-presence.html`): uses selected content from the owner's business page (kokoronoka.github.io/businessZellv): hero with stats, the opportunity, the business model, an activity carousel, an interactive map (edit `REGIONS` in `assets/js/global.js`), centres, press, and a partner form that sends via WhatsApp. Products, retreats, doctors and testimonials are left to their own pages to avoid repeating them.
+- [x] Global Presence / Business page (`global-presence.html`), redesigned on 2026-10-23 with the same building blocks as the other inner pages: photo banner, interactive map with 7 regions (edit `REGIONS` in `assets/js/global.js`), opportunity figures and quote, business model cards, activity and centre photo grids, press features, a retreat-style partner form (sends via WhatsApp), and Continue Exploring links.
 
 ## Phase 6 — Articles
 zell-v.com has no articles, so use the articles from my.zell-v.com (owner approved 2026-09-19). There are 14, not 16 as first counted.
@@ -138,7 +138,7 @@ Then open http://localhost:8080 in a browser.
 | Page | File |
 |---|---|
 | Home | `index.html` |
-| About pages | `about/cellular-therapy.html`, `about/brand-story.html`, `about/medical-panel.html`, `about/testimonials.html`, `about/history.html` |
+| About pages | `about/approach.html`, `about/brand-story.html`, `about/medical-panel.html`, `about/testimonials.html`, `about/history.html` |
 | Products | `products/index.html`, category pages `products/detoxification.html`, `rejuvenation.html`, `anti-ageing.html`, `beauty.html`, product pages `products/platinum-plus-3.html`, `platinum-plus.html`, `nmn.html`, `nmn-plus.html`, `phytogreen.html`, `phytocell-serum.html` (zell-v.com product names) |
 | Other | `wellness-retreat.html`, `global-presence.html`, `articles/index.html`, `contact.html`, `cart.html`, `privacy-policy.html`, `terms.html`, `disclaimer.html` |
 
@@ -186,3 +186,5 @@ Then open http://localhost:8080 in a browser.
 | 2026-10-19 | **Phase 6 done**: Articles listing plus 14 article pages from my.zell-v.com. Tested on desktop and mobile: no errors, missing images or broken links. |
 | 2026-10-19 | Home page "Our Product" now includes ZÉLL-V NMN Plus (New, by consultation). The 5 cards sit in one row on desktop and become a swipeable row on tablets and phones. Note: the home page product cards are written by hand in `index.html`, so new products must be added there too. |
 | 2026-10-19 | Owner: the home page "Our Product" section shows only Platinum Plus 3, NMN Plus and Phytogreen. They sit three across on desktop and tablet, and in a swipeable row on phones. All products are still on the Products pages. |
+| 2026-10-23 | NMN Plus page restructured to match the other product pages (Phytogreen layout): header and enquiry box, one dark story section, one ingredient table, then You May Also Like. The unused NMN Plus videos and photos are still in `assets/images/products/` (nmn-plus-bottle/miron/swiss, ing-longevir-nmn etc.) and can be deleted. |
+| 2026-10-23 | Global Presence redesigned so it no longer looks like a separate landing page: the standard dark photo banner, section headings, cards, photo grids and enquiry form layout used on the other pages. Removed the light stats hero, scrolling ticker, section menu, mosaic layout, carousel and illustrated icons. Unused images still in `assets/images/global/` (icon-*.webp, medical-team.webp, edge-markets.webp) can be deleted. Tested on desktop, tablet and mobile with no errors. |

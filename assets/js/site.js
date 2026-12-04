@@ -17,7 +17,7 @@
     {
       label: 'About',
       children: [
-        { label: 'Cellular Therapy', href: '/about/cellular-therapy.html' },
+        { label: 'The ZÉLL-V Approach', href: '/about/approach.html' },
         { label: 'Brand Story', href: '/about/brand-story.html' },
         { label: 'Medical Panel', href: '/about/medical-panel.html' },
         { label: 'Testimonials', href: '/about/testimonials.html' },
@@ -59,7 +59,7 @@
     { label: 'ZÉLL-V NMN', href: '/products/nmn.html' },
     { label: 'ZÉLL-V NMN Plus', href: '/products/nmn-plus.html' },
     { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
-    { label: 'ZÉLL-V Phytocell Serum', href: '/products/phytocell-serum.html' },
+    { label: 'ZÉLL-V PLUS PhytoCell Serum', href: '/products/phytocell-serum.html' },
     { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
   ];
 

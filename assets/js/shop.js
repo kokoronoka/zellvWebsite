@@ -56,8 +56,9 @@
   function totals(lines) {
     const subtotal = round2(detailed(lines).reduce((s, l) => s + l.total, 0));
     const free = SHOP.shipping.freeOver != null && subtotal >= SHOP.shipping.freeOver;
-    const shipping = subtotal === 0 || free ? 0 : round2(SHOP.shipping.flatFee || 0);
-    return { subtotal, shipping, total: round2(subtotal + shipping), count: lines.reduce((s, l) => s + l.qty, 0) };
+    const included = lines.length > 0 && lines.every((l) => product(l.id).deliveryIncluded);
+    const shipping = subtotal === 0 || free || included ? 0 : round2(SHOP.shipping.flatFee || 0);
+    return { subtotal, shipping, included, total: round2(subtotal + shipping), count: lines.reduce((s, l) => s + l.qty, 0) };
   }
 
   /* ---------- Product cards / listings ---------- */
@@ -135,7 +136,7 @@
          <div class="buy-row">
            <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">Enquire on WhatsApp ${ICON('message')}</a>
          </div>`
-      : `<p class="price-lg"><span data-price>${money(p.options[0].price)}</span><small>${SHOP.currency}</small></p>
+      : `<p class="price-lg"><span data-price>${money(p.options[0].price)}</span><small>${SHOP.currency}${p.deliveryIncluded ? ' · Delivery included' : ''}</small></p>
          ${multi ? '<fieldset class="options" data-options></fieldset>' : ''}
          <div>
            <span class="field-label" id="qty-label-${esc(p.id)}">Quantity</span>
@@ -249,7 +250,7 @@
       <div class="cart-info">
         <a class="cart-name" href="${u(l.product.url)}">${esc(l.product.shortName)}</a>
         ${l.product.options.length > 1 ? `<span class="cart-option">${esc(l.opt.label)}</span>` : ''}
-        <span class="cart-unit">${money(l.unit)}${compact ? '' : ' each'}</span>
+        <span class="cart-unit">${money(l.unit)}${compact ? '' : ' each'}${l.product.deliveryIncluded ? ' · Delivery included' : ''}</span>
         <div class="qty qty-sm" role="group" aria-label="Quantity for ${esc(l.product.shortName)}">
           <button type="button" data-line-step="-1" aria-label="Decrease quantity">−</button>
           <span aria-live="polite">${l.qty}</span>
@@ -281,7 +282,7 @@
       : `<div class="cart-empty"><p>Your cart is empty.</p><a class="link-arrow" href="${u('/products/')}">Browse Products</a></div>`;
     drawer.querySelector('[data-drawer-foot]').innerHTML = lines.length ? `
       <div class="summary-row"><span>Subtotal (${t.count} ${t.count === 1 ? 'item' : 'items'})</span><strong>${money(t.subtotal)}</strong></div>
-      <p class="drawer-note">Prices in ${SHOP.currency}. Shipping and payment on the next step.</p>
+      <p class="drawer-note">Prices in ${SHOP.currency}. ${t.included ? 'Delivery included. Payment' : 'Shipping and payment'} on the next step.</p>
       <a class="btn btn-primary" href="${u('/cart.html')}">View Cart &amp; Checkout</a>
       <button class="btn btn-outline" type="button" data-close-drawer>Continue Shopping</button>` : '';
   }
@@ -308,12 +309,12 @@
       linesEl.innerHTML = lines.length
         ? `<ul class="cart-lines">${detailed(lines).map((l) => lineHTML(l, false)).join('')}</ul>`
         : `<div class="cart-empty cart-empty-lg">${ICON('bag')}<h2>Your cart is empty</h2><p>Discover ZÉLL-V cellular therapy products.</p><a class="btn btn-primary" href="${u('/products/')}">Shop Products</a></div>`;
-      const shippingText = t.shipping ? money(t.shipping) : (SHOP.shipping.flatFee || SHOP.shipping.freeOver != null ? 'Free' : 'To be confirmed');
+      const shippingText = t.included ? 'Included' : t.shipping ? money(t.shipping) : (SHOP.shipping.flatFee || SHOP.shipping.freeOver != null ? 'Free' : 'To be confirmed');
       summaryEl.innerHTML = `
         <div class="summary-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
         <div class="summary-row"><span>Shipping</span><span>${shippingText}</span></div>
         <div class="summary-row summary-total"><span>Total</span><strong>${money(t.total)} <small>${SHOP.currency}</small></strong></div>
-        ${SHOP.shipping.note ? `<p class="drawer-note">${esc(SHOP.shipping.note)}</p>` : ''}`;
+        ${SHOP.shipping.note && !t.included ? `<p class="drawer-note">${esc(SHOP.shipping.note)}</p>` : ''}`;
       checkoutEl.hidden = !lines.length;
     };
     render();

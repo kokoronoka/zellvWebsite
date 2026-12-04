@@ -1,5 +1,4 @@
-/* ZÉLL-V — Global Presence / Business page: activity carousel, world map regions,
-   partner enquiry form (sends via WhatsApp) and the hero count-up. */
+/* ZÉLL-V — Global Presence page: world map regions and the partner enquiry form (sends via WhatsApp). */
 (function () {
   'use strict';
 
@@ -23,16 +22,6 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
   const flag = (country) => `${ROOT}assets/images/global/flags/${country.toLowerCase().replace(/\s+/g, '-')}.webp`;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- Activity carousel arrows ---------- */
-  function initCarousel() {
-    const track = document.querySelector('[data-ag-track]');
-    if (!track) return;
-    const step = () => (track.querySelector('.ag-card')?.offsetWidth || 300) + 16;
-    document.querySelector('[data-ag-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step() * 2, behavior: reduced ? 'auto' : 'smooth' }));
-    document.querySelector('[data-ag-next]')?.addEventListener('click', () => track.scrollBy({ left: step() * 2, behavior: reduced ? 'auto' : 'smooth' }));
-  }
 
   /* ---------- World map: pins and region chips open a region card ---------- */
   function initMap() {
@@ -113,29 +102,9 @@
     });
   }
 
-  /* ---------- Count-up for numbers marked data-count ---------- */
-  function initCounters() {
-    if (reduced || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      io.unobserve(entry.target);
-      const el = entry.target, target = Number(el.dataset.count), suffix = el.dataset.suffix || '';
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min(1, (now - start) / 1100);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }), { threshold: 0.6 });
-    document.querySelectorAll('[data-count]').forEach((el) => io.observe(el));
-  }
-
   function init() {
-    initCarousel();
     initMap();
     initPartnerForm();
-    initCounters();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

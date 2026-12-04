@@ -12,6 +12,7 @@
      description – full description on the category pages (Detoxification, Rejuvenation…)
      highlights  – key points listed under the description on the category pages
    photo: true  – the image is a photograph, so it fills its frame instead of sitting on white
+   deliveryIncluded: true – the price already covers delivery, so no shipping fee is added for it
    enquiryOnly  – no price or cart; visitors are asked to enquire on WhatsApp
    ========================================================================== */
 window.ZV_SHOP = {
@@ -42,13 +43,13 @@ window.ZV_PRODUCTS = [
     name: 'ZÉLL-V Platinum Plus 3 Sheep Placenta',
     shortName: 'ZÉLL-V Platinum Plus 3',
     category: 'rejuvenation',
-    tagline: 'Renew. Rejuvenate.',
-    summary: 'An enhanced formula with new ingredients for complete cell rejuvenation, using a unique triple-extraction method for sheep placenta.',
-    description: 'Utilising a unique triple-extraction method for sheep placenta, this advanced formulation enhances potency and bioactivity. Blended with sacha inchi seed oil, grape seed oil and lycopene, it supports cellular regeneration and holistic wellness.',
+    tagline: 'Everyday vitality.',
+    summary: 'Triple-extraction sheep placenta with sacha inchi seed oil, grape seed oil and lycopene, in one softgel a day.',
+    description: 'Sheep placenta, concentrated through a triple-extraction process, blended with sacha inchi seed oil, grape seed oil and lycopene. One softgel a day to help support everyday vitality.',
     highlights: [
       'Triple-extraction sheep placenta at a 120:1 ratio',
       'With sacha inchi seed oil, grape seed oil and lycopene',
-      '24-hour cellular repair and rejuvenation',
+      'Source of omega 3, 6 and 9',
       'One vegetable-based softgel daily',
     ],
     url: '/products/platinum-plus-3.html',
@@ -105,7 +106,7 @@ window.ZV_PRODUCTS = [
     shortName: 'ZÉLL-V NMN Plus',
     category: 'anti-ageing',
     tagline: 'Swiss longevity science',
-    summary: 'A complete Swiss-made longevity formula: Longevir® NMN, Trans-Resveratrol, Sharp-PS® Green and AstaReal® astaxanthin. Available by consultation.',
+    summary: 'A complete Swiss-made longevity formula: Longevir® NMN, Trans-Resveratrol, Sharp-PS® Green and AstaReal® astaxanthin. Price includes delivery.',
     description: 'What if growing older didn’t mean slowing down? Formulated and manufactured in Switzerland, ZÉLL-V NMN Plus combines four premium, trademarked ingredients in one synergistic formula to restore NAD⁺, defend cells against oxidative stress and support healthy ageing from within.',
     highlights: [
       'Made in Switzerland in a SwissMedic-approved facility',
@@ -116,8 +117,8 @@ window.ZV_PRODUCTS = [
     url: '/products/nmn-plus.html',
     image: '/assets/images/products/nmn-plus.webp',
     badge: 'New',
-    enquiryOnly: true,
-    options: [],
+    deliveryIncluded: true,
+    options: [{ id: 'single', label: 'Single Bottle (60 capsules)', price: 950 }],
   },
   {
     id: 'therapy',
@@ -144,38 +145,43 @@ window.ZV_PRODUCTS = [
     name: 'ZÉLL-V Phytogreen',
     shortName: 'ZÉLL-V Phytogreen',
     category: 'detoxification',
-    tagline: 'Cellular nutrition for optimal revitalisation',
-    summary: 'Organic marine algae cells with the complete range of nutrients for cell health. Suitable for the whole family.',
-    description: 'To ensure the health and vitality of our cells, the key lies in supplying them with complete, sufficient and quality nutrients – all of which can be found in a single capsule of ZÉLL-V Phytogreen with Organic Marine Cell Factors.',
+    tagline: 'Cellular nutrition, refined through research',
+    summary: 'A plant-based health supplement with 350mg of USDA Organic-certified AFA freshwater microalga extract in one daily softgel.',
+    description: 'To keep your body energised, resilient, and youthful, your cells need whole-food nourishment they can actually absorb. A single daily softgel provides your foundation.',
     highlights: [
-      'Organic marine algae cells, cultivated in a pristine environment',
-      'Antioxidants, amino acids, fatty acids, minerals and vitamins',
-      'Researched by Swiss, German and New Zealand scientists',
-      'Suitable for the whole family',
+      '350mg of USDA Organic-certified AFA extract in every softgel',
+      'Harvested from the mineral-rich waters of Upper Klamath Lake in Oregon',
+      'Developed with scientists from Switzerland, Germany and New Zealand',
+      'One plant-based softgel a day',
     ],
     url: '/products/phytogreen.html',
     image: '/assets/images/products/phytogreen-box.webp',
-    options: [{ id: 'single', label: 'Single Box', price: 230 }],
+    options: [
+      { id: 'single', label: 'Single Box', price: 230 },
+      { id: 'travel-pack', label: 'Travel Pack', price: 107.91 },
+    ],
   },
   {
     id: 'phytocell-serum',
-    name: 'ZÉLL-V Phytocell Serum 30ml',
-    shortName: 'ZÉLL-V Phytocell Serum',
+    name: 'ZÉLL-V PLUS PhytoCell Serum 30ml',
+    shortName: 'ZÉLL-V PLUS PhytoCell Serum',
     category: 'beauty',
     tagline: 'Wrinkle refining youth activator',
-    summary: 'Formulated with the stem cell ingredient StemPlus and the AGE-Reverse system to prevent visible signs of ageing and increase luminosity.',
-    description: 'ZÉLL-V Phytocell Serum is specially formulated with the new-generation quantifiable stem cell ingredient StemPlus for cell regeneration and skin layer restoration, and enhanced with the AGE-Reverse system to prevent visible signs of ageing and increase luminosity.',
+    summary: 'An age-defying serum with plant-derived exosomes, biomimetic peptide technology and a multi-HA hydration complex.',
+    description: 'ZÉLL-V PLUS PhytoCell Serum is a multi-dimensional age-defying serum created to target more than dryness alone. Its advanced formula combines plant-derived exosomes, CADD-designed biomimetic peptide technology, Palmitoyl Tripeptide-5 and a multi-HA hydration complex to help soften the appearance of expression lines, improve firmness and elasticity, and restore a plumper, more luminous complexion.',
     highlights: [
-      'StemPlus stem cell ingredient for cell regeneration',
-      'AGE-Reverse system against visible signs of ageing',
-      'Increases skin luminosity',
-      'Also available as a set with Wonder Cream SPF50',
+      'Exo³ Complex from ginseng, tomato and portulaca to support skin renewal and resilience',
+      'NeuroLift CADD-designed biomimetic peptide technology to help smooth expression lines and improve firmness',
+      'Palmitoyl Tripeptide-5 to support the skin’s natural collagen production',
+      'Multi-HA hydration complex for layered hydration and a plumper appearance',
+      'Lightweight, fast-absorbing texture suitable for morning and evening use',
+      'Pair with Wonder Cream for complete daytime renewal and protection',
     ],
     url: '/products/phytocell-serum.html',
     image: '/assets/images/products/serum.webp',
     options: [
-      { id: 'serum', label: 'Phytocell Serum 30ml', price: 170, image: '/assets/images/products/serum.webp' },
-      { id: 'serum-cream-set', label: 'Serum 30ml + Wonder Cream 30ml Set', price: 300, image: '/assets/images/products/serum-cream-set.webp' },
+      { id: 'serum', label: 'PhytoCell Serum 30ml', price: 170, image: '/assets/images/products/serum.webp' },
+      { id: 'serum-cream-set', label: 'PhytoCell Serum 30ml + Wonder Cream 30ml Set', price: 300, image: '/assets/images/products/serum-cream-set.webp' },
     ],
   },
 ];
