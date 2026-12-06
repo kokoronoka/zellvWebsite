@@ -57,7 +57,8 @@ window.ZV_PRODUCTS = [
     image: '/assets/images/products/pp3-box.webp',
     badge: 'New',
     options: [
-      { id: 'single', label: 'Single Box', price: 410, image: '/assets/images/products/pp3-box.webp' },
+      { id: 'single', label: 'Single Box (30 softgels)', price: 410, image: '/assets/images/products/pp3-box.webp' },
+      { id: 'travel-pack', label: 'Travel Pack (10 softgels)', price: 179.85 },
       { id: '45-softgels', label: 'Limited Edition 45 Softgels Pack', price: 410, image: '/assets/images/products/pp3-45-pack.webp' },
       { id: '6-free-1', label: '6 Free 1 Exclusive Set', price: 2460, image: '/assets/images/products/pp3-6free1.webp' },
     ],
@@ -157,8 +158,8 @@ window.ZV_PRODUCTS = [
     url: '/products/phytogreen.html',
     image: '/assets/images/products/phytogreen-box.webp',
     options: [
-      { id: 'single', label: 'Single Box', price: 230 },
-      { id: 'travel-pack', label: 'Travel Pack', price: 107.91 },
+      { id: 'single', label: 'Single Box (30 softgels)', price: 230 },
+      { id: 'travel-pack', label: 'Travel Pack (10 softgels)', price: 107.91 },
     ],
   },
   {

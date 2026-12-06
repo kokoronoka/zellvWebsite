@@ -198,7 +198,7 @@
         optWrap.addEventListener('change', (e) => {
           current = option(p, e.target.value);
           render();
-          if (current.image && imgEl) { imgEl.src = u(current.image); imgEl.alt = `${p.name} – ${current.label}`; }
+          if (imgEl) { imgEl.src = u(current.image || p.image); imgEl.alt = `${p.name} – ${current.label}`; }
         });
       } else optWrap.remove();
     }
