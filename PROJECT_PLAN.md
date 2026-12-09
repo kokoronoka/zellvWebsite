@@ -96,7 +96,8 @@ Keep the overall content and restructure the design.
 ## Site-wide
 - [x] Shared header, navigation and footer. Edit the menu, contact details and footer links at the top of `assets/js/site.js`.
 - [x] Floating WhatsApp button (+65 9382 2879), added to every page automatically by `assets/js/site.js`
-- [ ] Contact, Privacy Policy, Terms and Disclaimer pages (linked from the header and footer, not built yet)
+- [x] Contact: no Contact page. Every Contact button opens WhatsApp on +65 9382 2879, the same number as the hotline (owner, 2026-12-07).
+- [ ] Privacy Policy, Terms and Disclaimer pages (linked from the footer, not built yet)
 
 ## Phase 5 — Global Presence / Business Associate
 Keep the overall content and restructure the design.

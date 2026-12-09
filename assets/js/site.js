@@ -126,7 +126,7 @@
         </a>
         <nav class="main-nav" aria-label="Main"><ul class="nav-list">${desktop}</ul></nav>
         <div class="header-actions">
-          <a class="btn btn-outline header-contact" href="${u('/contact.html')}">Contact</a>
+          <a class="btn btn-outline header-contact" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">Contact</a>
           <a class="icon-btn" href="${u('/cart.html')}" aria-label="Shopping cart">${icon('bag')}<span class="cart-count" hidden>0</span></a>
           <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
             ${icon('menu', 'icon-open')}${icon('close', 'icon-close')}
@@ -137,7 +137,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
       <ul>${mobile}</ul>
       <div class="mobile-menu-foot">
-        <a class="btn btn-gold" href="${u('/contact.html')}">Contact Us</a>
+        <a class="btn btn-gold" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">WhatsApp Us</a>
         <a class="btn btn-outline-light" href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">Call ${CONTACT.phone}</a>
       </div>
     </nav>`;

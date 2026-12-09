@@ -11,7 +11,15 @@
     europe: { name: 'Europe', countries: ['Germany', 'Switzerland'], outlets: [] },
     'middle-east': { name: 'Middle East', countries: ['Lebanon'], outlets: [] },
     'east-asia': { name: 'East Asia', countries: ['Hong Kong', 'China', 'Macau', 'Taiwan'], outlets: ['Hong Kong', 'Macau'] },
-    asean: { name: 'ASEAN', countries: ['Singapore', 'Malaysia', 'Brunei', 'Vietnam', 'Indonesia'], outlets: ['Marina Bay Sands, Singapore', 'Ngee Ann City, Singapore', 'Pavilion Kuala Lumpur, Malaysia', 'Brunei', 'Vietnam'] },
+    asean: { name: 'ASEAN', countries: ['Singapore', 'Malaysia', 'Brunei', 'Vietnam', 'Indonesia'], outlets: [
+      'ZÉLL-V Wellness Hub, Kuala Lumpur',
+      'Singapore Shopping Centre, Singapore',
+      'Ngee Ann City, Singapore',
+      'ZÉLL-V Penang Wellness Centre',
+      'ZÉLL-V Johor Bahru Wellness Centre',
+      'Brunei',
+      'Vietnam',
+    ] },
     'southern-africa': { name: 'Southern Africa', countries: ['South Africa'], outlets: [] },
     oceania: { name: 'Oceania', countries: ['New Zealand'], outlets: [] },
   };
