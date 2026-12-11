@@ -1,4 +1,4 @@
-/* ZÉLL-V — Global Presence page: world map regions and the partner enquiry form (sends via WhatsApp). */
+/* ZÉLL-V — Global Presence page: world map regions and the partner enquiry form (sends to Google Sheets). */
 (function () {
   'use strict';
 
@@ -6,6 +6,8 @@
      EDIT HERE: WhatsApp number and the regions shown on the map
      ========================================================== */
   const WHATSAPP = '6593822879';
+  // Google Sheets web app that stores enquiries (same one as the Wellness Retreat form; must match the form's action)
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxvl7_KS66_wnYSkgeuCZp6zXyOxX6RkbTYaM2c7HltjgjyiC6AaXMgQvfSQGAjTt3W/exec';
   const REGIONS = {
     'north-america': { name: 'North America', countries: ['United States'], outlets: [] },
     europe: { name: 'Europe', countries: ['Germany', 'Switzerland'], outlets: [] },
@@ -68,13 +70,14 @@
     open('asean');
   }
 
-  /* ---------- Partner form → WhatsApp ---------- */
+  /* ---------- Partner form → Google Sheets (WhatsApp as a fallback) ---------- */
   function initPartnerForm() {
     const form = document.getElementById('partner-form');
     if (!form) return;
     const status = form.querySelector('.form-status');
+    const submit = form.querySelector('.form-submit');
     const RULES = {
-      name: (v) => (v ? '' : 'Please enter your name.'),
+      firstName: (v) => (v ? '' : 'Please enter your name.'),
       email: (v) => (!v ? 'Please enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter a valid email address, e.g. name@example.com.'),
       phone: (v) => (!v ? 'Please enter your telephone number.' : v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid number, including the country code.'),
     };
@@ -94,19 +97,57 @@
       el.addEventListener('blur', () => { if (el.value.trim()) validate(el); });
       el.addEventListener('input', () => { if (el.hasAttribute('aria-invalid')) validate(el); });
     });
-    form.addEventListener('submit', (e) => {
+    const showStatus = (html, ok) => {
+      status.innerHTML = html;
+      status.classList.toggle('form-status-ok', ok);
+      status.hidden = false;
+    };
+    const setBusy = (busy) => {
+      submit.disabled = busy;
+      submit.setAttribute('aria-busy', String(busy));
+      submit.querySelector('.btn-text').textContent = busy ? 'Sending…' : 'Send Enquiry';
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      status.hidden = true;
       const bad = Object.keys(RULES).map((n) => form.elements[n]).filter((el) => !validate(el));
       if (bad.length) { bad[0].focus(); return; }
       const v = (n) => form.elements[n].value.trim();
-      const lines = ['New partnership enquiry from the ZÉLL-V website:', `Name: ${v('name')}`, `Email: ${v('email')}`, `Telephone: ${v('phone')}`];
+      const name = v('firstName');
+      if (v('website')) { form.reset(); showStatus(`Thanks, ${esc(name)}. We’ve received your enquiry.`, true); return; } // spam bot
+
+      const lines = ['New partnership enquiry from the ZÉLL-V website:', `Name: ${name}`, `Email: ${v('email')}`, `Telephone: ${v('phone')}`];
       if (v('company')) lines.push(`Company: ${v('company')}`);
       if (v('message')) lines.push(`Message: ${v('message')}`);
-      window.open(waLink(lines.join('\n')), '_blank', 'noopener');
-      status.textContent = `Thanks, ${v('name')}. We’ve opened WhatsApp with your details filled in. Just press send to reach our team.`;
-      status.hidden = false;
-      window.gtag?.('event', 'generate_lead', { form_name: 'partner_enquiry' });
-      form.reset();
+      const fallback = `<a href="${waLink(lines.join('\n'))}" target="_blank" rel="noopener">send your details on WhatsApp</a>`;
+
+      setBusy(true);
+      try {
+        const body = new URLSearchParams({
+          form: 'Business Associate',
+          firstName: name,
+          lastName: '',
+          email: v('email'),
+          phone: v('phone'),
+          company: v('company'),
+          interests: `Business Associate enquiry${v('company') ? ` · Company: ${v('company')}` : ''}`,
+          message: v('message'),
+          page: location.href,
+          ajax: '1',
+        });
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.result !== 'success') throw new Error(json.error || `HTTP ${res.status}`);
+        form.reset();
+        showStatus(`Thanks, ${esc(name)}. We’ve received your enquiry and our partnership team will be in touch within 1–2 working days.`, true);
+        window.gtag?.('event', 'generate_lead', { form_name: 'partner_enquiry' });
+      } catch (err) {
+        console.error('Partner form:', err);
+        showStatus(`Sorry, your enquiry could not be sent. Please try again, or ${fallback}.`, false);
+      } finally {
+        setBusy(false);
+      }
     });
   }
 

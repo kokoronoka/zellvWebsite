@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Staging only: remove this robots tag at launch (see PROJECT_PLAN.md, Phase 8) -->
+  <meta name="robots" content="noindex, nofollow">
   <title>Wellness Retreat | ZÉLL-V</title>
   <meta name="description" content="ZÉLL-V Wellness Retreat: an all-inclusive, doctor-guided 3 days 2 nights retreat in Kuala Lumpur, with Men’s Vitality and Women’s Rejuvenation programmes and focused wellness plans.">
   <link rel="canonical" href="https://zell-v.com/wellness-retreat.html">
@@ -278,7 +280,7 @@
       </div>
     </section>
 
-    <!-- Enquiry form: sends to Google Sheets. Set the web-app address at the top of assets/js/retreat.js -->
+    <!-- Enquiry form: posts to Google Sheets (the form action and FORM_ENDPOINT in assets/js/retreat.js must match) -->
     <section class="section section-sand" id="enquire" aria-labelledby="enquire-title">
       <div class="container split split-narrow-first enquire-layout">
         <div class="split-body reveal">
@@ -293,7 +295,8 @@
         </div>
 
         <div class="form-card reveal" style="--delay: 120ms">
-          <form id="retreat-form" novalidate>
+          <form id="retreat-form" method="post" action="https://script.google.com/macros/s/AKfycbxvl7_KS66_wnYSkgeuCZp6zXyOxX6RkbTYaM2c7HltjgjyiC6AaXMgQvfSQGAjTt3W/exec" novalidate>
+            <input type="hidden" name="form" value="Wellness Retreat">
             <div class="form-grid">
               <div class="field">
                 <label for="f-first">First name <span class="req" aria-hidden="true">*</span></label>

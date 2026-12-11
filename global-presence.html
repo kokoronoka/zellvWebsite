@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Staging only: remove this robots tag at launch (see PROJECT_PLAN.md, Phase 8) -->
+  <meta name="robots" content="noindex, nofollow">
   <title>Global Presence &amp; Business Associates | ZÉLL-V</title>
   <meta name="description" content="ZÉLL-V operates across Europe, the United States and Asia in 14+ markets. Become a ZÉLL-V Business Associate, partner or distributor and grow with an award-winning cytotherapy brand.">
   <link rel="canonical" href="https://zell-v.com/global-presence.html">
@@ -189,17 +191,20 @@
           </ul>
         </div>
         <div class="form-card reveal" style="--delay: 120ms">
-          <form id="partner-form" novalidate>
+          <form id="partner-form" method="post" action="https://script.google.com/macros/s/AKfycbxvl7_KS66_wnYSkgeuCZp6zXyOxX6RkbTYaM2c7HltjgjyiC6AaXMgQvfSQGAjTt3W/exec" novalidate>
+            <input type="hidden" name="form" value="Business Associate">
+            <input type="hidden" name="interests" value="Business Associate enquiry">
             <div class="form-grid">
-              <div class="field"><label for="p-name">Name <span class="req" aria-hidden="true">*</span></label><input id="p-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="p-name">Name <span class="req" aria-hidden="true">*</span></label><input id="p-name" name="firstName" type="text" autocomplete="name" required></div>
               <div class="field"><label for="p-email">Email <span class="req" aria-hidden="true">*</span></label><input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
               <div class="field"><label for="p-phone">Telephone <span class="req" aria-hidden="true">*</span></label><input id="p-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+65 9123 4567" required></div>
               <div class="field"><label for="p-company">Company <span class="optional">(optional)</span></label><input id="p-company" name="company" type="text" autocomplete="organization"></div>
             </div>
             <div class="field"><label for="p-message">Message <span class="optional">(optional)</span></label><textarea id="p-message" name="message" rows="4" placeholder="Your market, experience and interest (partner or distributor)"></textarea></div>
-            <button class="btn btn-primary form-submit" type="submit">Send via WhatsApp <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-message"/></svg></button>
-            <p class="form-note">Opens WhatsApp with your details filled in. Just press send to reach our team.</p>
-            <div class="form-status form-status-ok" role="status" aria-live="polite" hidden></div>
+            <button class="btn btn-primary form-submit" type="submit"><span class="btn-text">Send Enquiry</span> <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-message"/></svg></button>
+            <p class="form-note">Your details go straight to our partnership team. Prefer to chat? <a class="text-link" href="https://wa.me/6593822879" target="_blank" rel="noopener">WhatsApp us</a>.</p>
+            <div class="hp" aria-hidden="true"><label for="p-website">Website</label><input id="p-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="form-status" role="status" aria-live="polite" hidden></div>
           </form>
         </div>
       </div>

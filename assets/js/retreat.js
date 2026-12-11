@@ -149,7 +149,7 @@
 
       setBusy(true);
       try {
-        const body = new URLSearchParams({ ...v, page: location.href });
+        const body = new URLSearchParams({ form: 'Wellness Retreat', ...v, page: location.href, ajax: '1' });
         const res = await fetch(FORM_ENDPOINT, { method: 'POST', body });
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.result !== 'success') throw new Error(json.error || `HTTP ${res.status}`);

@@ -117,6 +117,9 @@ zell-v.com has no articles, so use the articles from my.zell-v.com (owner approv
 - [ ] Conversion events: add to cart, checkout, retreat form submission
 
 ## Phase 8 — Launch
+- [ ] **Remove the staging noindex tag** from every page: delete the `<meta name="robots" content="noindex, nofollow">` line and the comment above it (search the project for `name="robots"`). While it is there, Google will not index the site.
+- [ ] Canonical links, `og:image` and JSON-LD already point to https://zell-v.com, which is correct for launch. On the GitHub Pages staging copy, link previews and SEO tools therefore show zell-v.com, not staging. Check them again after the domain switch.
+- [ ] Redeploy the Google Apps Script (integrations/google-sheets-retreat-form.gs) as a new version, so Business Associate enquiries get their own tab and no-JavaScript posts get a thank-you page
 - [ ] Test on mobile and desktop
 - [ ] SEO: meta tags, sitemap.xml, redirects from old URLs
 - [ ] Performance and accessibility check
