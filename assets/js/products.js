@@ -13,6 +13,7 @@
      highlights  – key points listed under the description on the category pages
    photo: true  – the image is a photograph, so it fills its frame instead of sitting on white
    enquiryOnly  – no price or cart; visitors are asked to enquire on WhatsApp
+   enquiryNote  – optional text shown instead of a price for enquiryOnly products (default: "By consultation")
    ========================================================================== */
 window.ZV_SHOP = {
   currency: 'USD',
@@ -55,7 +56,6 @@ window.ZV_PRODUCTS = [
     ],
     url: '/products/platinum-plus-3.html',
     image: '/assets/images/products/pp3-box.webp',
-    badge: 'New',
     options: [
       { id: 'single', label: 'Single Box (30 softgels)', price: 410, image: '/assets/images/products/pp3-box.webp' },
       { id: 'travel-pack', label: 'Travel Pack (10 softgels)', price: 179.85 },
@@ -184,5 +184,25 @@ window.ZV_PRODUCTS = [
       { id: 'serum', label: 'PhytoCell Serum 30ml', price: 170, image: '/assets/images/products/serum.webp' },
       { id: 'serum-cream-set', label: 'PhytoCell Serum 30ml + Wonder Cream 30ml Set', price: 300, image: '/assets/images/products/serum-cream-set.webp' },
     ],
+  },
+  {
+    id: 'wonder-cream',
+    name: 'ZÉLL-V GREEN Wonder Cream 30ml',
+    shortName: 'ZÉLL-V GREEN Wonder Cream',
+    category: 'beauty',
+    tagline: 'Age Defying Skin Guard SPF 50',
+    summary: 'A 3-in-1 daytime skincare solution with SPF 50 PA+++ sun protection, environmental defence and colour-adapting skin perfection.',
+    description: 'ZÉLL-V GREEN Wonder Cream is a 3-in-1 daytime skincare solution that combines SPF 50 PA+++ sun protection, environmental defence and colour-adapting skin perfection. Its lightweight, water-resistant formula blends naturally with the skin while jojoba seed oil helps maintain moisture and comfort throughout the day.',
+    highlights: [
+      'SPF 50 PA+++ broad-spectrum protection against UVA and UVB rays',
+      'BlueShield Complex to help reduce oxidative stress associated with blue-light exposure',
+      'Infra-fense to help defend the skin against infrared and environmental heat stress',
+      'Colour-adapting pigments to visibly even skin tone and soften the appearance of imperfections',
+      'Jojoba seed oil to nourish the skin barrier and prevent a dry, tight feeling',
+      'Water-resistant, lightweight formula with a naturally radiant finish',
+    ],
+    url: '/products/wonder-cream.html',
+    image: '/assets/images/products/wonder-cream.webp',
+    options: [{ id: 'single', label: 'Wonder Cream 30ml', price: 130 }],
   },
 ];

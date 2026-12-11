@@ -60,6 +60,7 @@
     { label: 'ZÉLL-V NMN Plus', href: '/products/nmn-plus.html' },
     { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
     { label: 'ZÉLL-V PLUS PhytoCell Serum', href: '/products/phytocell-serum.html' },
+    { label: 'ZÉLL-V GREEN Wonder Cream', href: '/products/wonder-cream.html' },
     { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
   ];
 

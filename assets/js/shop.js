@@ -69,7 +69,7 @@
         ? `<a class="btn btn-outline btn-sm" href="${u(p.url)}">Choose Option</a>`
         : `<button class="btn btn-primary btn-sm" type="button" data-quick-add="${esc(p.id)}">Add to Cart</button>`;
     const price = p.enquiryOnly
-      ? '<span class="price price-note">By consultation</span>'
+      ? `<span class="price price-note">${esc(p.enquiryNote || 'By consultation')}</span>`
       : `<span class="price">${multi ? '<small class="from">From</small>' : ''}${moneyShort(fromPrice(p))}<small>${SHOP.currency}</small></span>`;
     return `<article class="product-card shop-card" data-category="${esc(p.category)}">
       <a class="product-card-media${p.photo ? ' is-photo' : ''}" href="${u(p.url)}" tabindex="-1" aria-hidden="true">
@@ -131,7 +131,7 @@
     const highlights = (p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
     const wa = `https://wa.me/6593822879?text=${encodeURIComponent(`Hi ZÉLL-V, I would like to enquire about ${p.shortName}`)}`;
     const buy = p.enquiryOnly
-      ? `<p class="price-note showcase-note">Available by consultation</p>
+      ? `<p class="price-note showcase-note">${esc(p.enquiryNote || 'Available by consultation')}</p>
          <div class="buy-row">
            <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">Enquire on WhatsApp ${ICON('message')}</a>
          </div>`

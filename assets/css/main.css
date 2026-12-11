@@ -703,6 +703,7 @@ body.no-scroll { overflow: hidden; }
 .profile .chip-list { margin-top: 10px; }
 @media (min-width: 900px) {
   .profile { grid-template-columns: 4fr 7fr; gap: clamp(40px, 6vw, 96px); }
+  .profile:nth-child(even) { grid-template-columns: 7fr 4fr; }
   .profile:nth-child(even) .profile-media { order: 2; }
 }
 .panel-grid { display: grid; gap: var(--space-xl) var(--space-md); grid-template-columns: repeat(2, 1fr); }

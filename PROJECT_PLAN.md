@@ -84,6 +84,7 @@ Keep the current content and restructure the design.
 - [x] PayPal checkout in **test mode** (`paypalClientId: 'sb'`) and an order confirmation page (`order-success.html`)
 - [ ] Switch PayPal to live: put the real Client ID in `assets/js/products.js`
 - [x] Shipping rule: free delivery on every order, all products (owner, 2026-12-04). Set by `shipping.freeDelivery` in `assets/js/products.js`; prices show "USD · Free delivery".
+- [x] ZÉLL-V GREEN Wonder Cream page added under Beauty (`products/wonder-cream.html`, 2026-12-10). Sold alone at USD 130; PhytoCell Serum USD 170; set USD 300 (owner, 2026-12-10).
 - [x] ZÉLL-V NMN Plus added under Anti-Ageing (`products/nmn-plus.html`), content and images from zellvnmn.com. Sold online at USD 950 per 60-capsule bottle, free delivery (owner, 2026-12-04).
 - [ ] Add the new products (owner will send details)
 
