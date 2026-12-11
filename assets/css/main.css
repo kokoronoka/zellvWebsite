@@ -1339,6 +1339,11 @@ fieldset.options { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; m
 .pager-link strong { display: block; margin-top: 6px; color: var(--c-ink); font: 600 1.25rem/1.3 var(--f-serif); }
 .pager-next { text-align: right; }
 
+/* ---------- 43. Legal pages ---------- */
+.legal-section { padding-top: var(--space-lg); }
+.legal-body h2:first-child { margin-top: 0; }
+.legal-updated { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid var(--c-line); font-size: 0.875rem; }
+
 /* ---------- 24. Scroll reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--delay, 0ms); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
