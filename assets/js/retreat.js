@@ -22,6 +22,10 @@
       const dialog = document.getElementById(btn.dataset.planOpen);
       if (dialog) btn.addEventListener('click', () => { dialog.showModal(); lockScroll(true); });
     });
+    // "Ask about this plan" on the focused-plan cards
+    document.querySelectorAll('.plan-card [data-plan-enquire]').forEach((btn) => {
+      btn.addEventListener('click', () => goToForm(btn.dataset.planEnquire));
+    });
     document.querySelectorAll('.plan-modal').forEach((dialog) => {
       dialog.addEventListener('close', () => lockScroll(false));
       dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
