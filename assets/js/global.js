@@ -4,6 +4,8 @@
 
   /* ==========================================================
      EDIT HERE: WhatsApp number and the regions shown on the map
+     An outlet can be plain text, or { name: '...', past: true } for a
+     former outlet (shown in grey with a "Previous outlet" note).
      ========================================================== */
   const WHATSAPP = '6593822879';
   // Google Sheets web app that stores enquiries (same one as the Wellness Retreat form; must match the form's action)
@@ -21,6 +23,7 @@
       'ZÉLL-V Johor Bahru Wellness Centre',
       'Brunei',
       'Vietnam',
+      { name: 'Marina Bay Sands, Singapore', past: true },
     ] },
     'southern-africa': { name: 'Southern Africa', countries: ['South Africa'], outlets: [] },
     oceania: { name: 'Oceania', countries: ['New Zealand'], outlets: [] },
@@ -60,7 +63,9 @@
         <h3>${esc(r.name)}</h3>
         <p class="geo-sub">${n} market${n > 1 ? 's' : ''}</p>
         <ul class="geo-countries">${r.countries.map((c) => `<li><img src="${flag(c)}" width="30" height="20" alt="">${esc(c)}</li>`).join('')}</ul>
-        ${r.outlets.length ? `<p class="field-label">Flagship outlets</p><ul class="geo-outlets">${r.outlets.map((o) => `<li>${svg('building')}${esc(o)}</li>`).join('')}</ul>` : ''}
+        ${r.outlets.length ? `<p class="field-label">Flagship outlets</p><ul class="geo-outlets">${r.outlets.map((o) => (typeof o === 'string'
+          ? `<li>${svg('building')}${esc(o)}</li>`
+          : `<li class="${o.past ? 'is-past' : ''}">${svg('building')}<span>${esc(o.name)}${o.past ? ' <small>Previous outlet</small>' : ''}</span></li>`)).join('')}</ul>` : ''}
         <a class="btn btn-primary" href="${waLink(`Hi ZÉLL-V, I'm interested in partnering with ZÉLL-V in ${r.name}.`)}" target="_blank" rel="noopener">Enquire about this region ${svg('arrow')}</a>`;
       card.hidden = false;
       card.querySelector('.geo-close').addEventListener('click', close);

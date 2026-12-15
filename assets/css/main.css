@@ -1229,6 +1229,10 @@ fieldset.options { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; m
 .geo-outlets { display: grid; gap: 6px; margin-bottom: 18px; }
 .geo-outlets li { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; }
 .geo-outlets svg { width: 15px; height: 15px; color: var(--c-gold-text); flex-shrink: 0; }
+/* Former outlets: greyed out, with a small note */
+.geo-outlets li.is-past { color: #74716B; }
+.geo-outlets li.is-past svg { color: #B5B2AB; }
+.geo-outlets li.is-past small { margin-left: 6px; padding: 1px 7px; border: 1px solid var(--c-line); border-radius: 999px; font-size: 0.6875rem; letter-spacing: 0.04em; white-space: nowrap; }
 .geo-card .btn { width: 100%; }
 .geo-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { .geo-pulse { animation: none; } }
