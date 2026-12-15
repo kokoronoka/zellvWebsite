@@ -24,6 +24,7 @@
       'Brunei',
       'Vietnam',
       { name: 'Marina Bay Sands, Singapore', past: true },
+      { name: 'Pavilion Kuala Lumpur, Malaysia', past: true },
     ] },
     'southern-africa': { name: 'Southern Africa', countries: ['South Africa'], outlets: [] },
     oceania: { name: 'Oceania', countries: ['New Zealand'], outlets: [] },
