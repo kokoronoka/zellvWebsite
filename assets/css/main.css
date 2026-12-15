@@ -507,6 +507,9 @@ body.no-scroll { overflow: hidden; }
 /* ---------- 18. Medical section ---------- */
 .expert-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: var(--space-xl); }
 @media (min-width: 900px) { .expert-strip { grid-template-columns: repeat(4, 1fr); gap: var(--space-md); } }
+/* Three experts: one column on phones, three across from tablet up */
+.expert-strip-3 { grid-template-columns: 1fr; }
+@media (min-width: 700px) { .expert-strip-3 { grid-template-columns: repeat(3, 1fr); } }
 .expert { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--c-line-dark); border-radius: var(--radius); transition: border-color var(--t-fast), background-color var(--t-fast); }
 .expert:hover { border-color: var(--c-gold); background: rgba(250, 248, 243, 0.04); }
 .expert img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
