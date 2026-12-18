@@ -29,6 +29,8 @@ ALL_PAGES = [
     'index.html',
     'about/approach.html', 'about/brand-story.html', 'about/medical-panel.html',
     'about/testimonials.html', 'about/history.html',
+    'about/approach.html', 'about/brand-story.html', 'about/medical-panel.html',
+    'about/testimonials.html', 'about/history.html',
     'products/index.html', 'products/detoxification.html', 'products/rejuvenation.html',
     'products/anti-ageing.html', 'products/beauty.html',
     'products/platinum-plus-3.html', 'products/platinum-plus.html', 'products/nmn.html',
@@ -38,6 +40,8 @@ ALL_PAGES = [
 ]
 PAGES = [
     'index.html',
+    'about/approach.html', 'about/brand-story.html', 'about/medical-panel.html',
+    'about/testimonials.html', 'about/history.html',
     'products/index.html', 'products/detoxification.html', 'products/rejuvenation.html',
     'products/anti-ageing.html', 'products/beauty.html',
     'products/platinum-plus-3.html', 'products/platinum-plus.html', 'products/nmn.html',

@@ -15,6 +15,11 @@
   // ZH_PAGES:START
   const ZH_PAGES = [
     '/',
+    '/about/approach.html',
+    '/about/brand-story.html',
+    '/about/medical-panel.html',
+    '/about/testimonials.html',
+    '/about/history.html',
     '/products/',
     '/products/detoxification.html',
     '/products/rejuvenation.html',
