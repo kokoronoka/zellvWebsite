@@ -47,7 +47,7 @@ PAGES = [
     'products/platinum-plus-3.html', 'products/platinum-plus.html', 'products/nmn.html',
     'products/nmn-plus.html', 'products/therapy.html', 'products/phytogreen.html',
     'products/phytocell-serum.html', 'products/wonder-cream.html',
-    'cart.html', 'order-success.html',
+    'wellness-retreat.html', 'global-presence.html', 'cart.html', 'order-success.html',
 ]
 
 TEXT_ATTRS = ('alt', 'aria-label', 'title', 'placeholder', 'data-video-title', 'data-gallery')
@@ -56,6 +56,7 @@ META_KEYS = ('description', 'og:title', 'og:description', 'og:image:alt',
 URL_ATTRS = ('href', 'src', 'poster', 'data-src', 'data-src-mobile', 'data-src-medium', 'action')
 CHUNK = re.compile(r'(<!--.*?-->|<script\b.*?</script>|<style\b.*?</style>|<svg\b.*?</svg>|<[^>]+>)', re.S)
 LETTERS = re.compile(r'[A-Za-z]')
+CJK_PUNCT = re.compile(r'[，。：；！？、（）《》「」“”‘’]')
 CJK = re.compile(r'[⺀-鿿＀-￯　-〿“”‘’]')
 
 ZH_FONTS = ('  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600'
@@ -119,12 +120,28 @@ def translate_text(part, d, missing):
         return part
     lead = part[:len(part) - len(part.lstrip())]
     trail = part[len(part.rstrip()):]
-    # No stray spaces between Chinese text and inline tags on the same line
-    if '\n' not in lead and CJK.match(zh[:1] or ' '):
-        lead = ''
-    if '\n' not in trail and CJK.match(zh[-1:] or ' '):
-        trail = ''
     return lead + zh + trail
+
+
+def tidy_spaces(parts):
+    """Chinese typesetting: no space between two Chinese characters, but keep the space between
+    Chinese and Latin text (e.g. 成为 ZÉLL-V 业务伙伴), which also gives the browser a place to wrap."""
+    texts = [i for i, p in enumerate(parts) if p and not p.startswith('<') and p.strip()]
+    for n, i in enumerate(texts):
+        p = parts[i]
+        lead = p[:len(p) - len(p.lstrip())]
+        trail = p[len(p.rstrip()):]
+        core = p.strip()
+        prev_ch = parts[texts[n - 1]].rstrip()[-1:] if n else ''
+        next_ch = parts[texts[n + 1]].lstrip()[:1] if n + 1 < len(texts) else ''
+        def drop(a, b):  # no space between a and b?
+            return bool(CJK_PUNCT.match(a or ' ') or CJK_PUNCT.match(b or ' ') or (CJK.match(a or ' ') and CJK.match(b or ' ')))
+        if lead and '\n' not in lead and drop(prev_ch, core[:1]):
+            lead = ''
+        if trail and '\n' not in trail and drop(core[-1:], next_ch):
+            trail = ''
+        parts[i] = lead + core + trail
+    return parts
 
 
 def translate_tag(tag, d, missing):
@@ -213,7 +230,7 @@ def build_page(page, d, missing):
             out.append(fix_urls(translate_tag(part, d, missing), page_dir))
         else:
             out.append(translate_text(part, d, missing))
-    html = ''.join(out)
+    html = ''.join(tidy_spaces(out))
     en, zh = urls_for(page)
     html = html.replace('<html lang="en">', '<html lang="zh-Hans">', 1)
     html = html.replace(f'<link rel="canonical" href="{en}">', f'<link rel="canonical" href="{zh}">', 1)

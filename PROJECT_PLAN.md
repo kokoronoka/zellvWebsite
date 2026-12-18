@@ -100,6 +100,20 @@ Keep the overall content and restructure the design.
 - [x] Contact: no Contact page. Every Contact button opens WhatsApp on +65 9382 2879, the same number as the hotline (owner, 2026-12-07).
 - [x] Privacy Policy, Terms and Disclaimer pages (from zell-v.com text; health disclaimer added)
 
+## Chinese (Simplified) site
+Two languages: English at the root, Chinese copies in `/zh/` (owner, 2026-12-18: Simplified Chinese, Claude drafts, a native speaker and compliance review before launch, main pages first).
+- [x] 23 Chinese pages: home, the 5 About pages, all product and category pages, Wellness Retreat, Global Presence, cart and order confirmation. EN / 中文 switch in the header and mobile menu goes to the same page in the other language.
+- [x] Chinese menu, footer, cart, checkout, form messages and map card text (`assets/js/site.js`, `shop.js`, `retreat.js`, `global.js`); Chinese product text under `zh:` in `assets/js/products.js`
+- [x] hreflang links between each English page and its Chinese copy (added by the build)
+- [ ] **Native-speaker and compliance review** of every Chinese string in `i18n/zh.json`. The Chinese follows the English closely, so any English claim still under HSA review is in the Chinese too.
+- [ ] Articles (14) and the legal pages (Terms, Privacy, Disclaimer) in Chinese. Until then Chinese pages link to the English versions; the footer marks the legal links （英文）. Legal text should be translated professionally.
+- **Do not edit files in `/zh/` by hand.** They are built from the English pages:
+  1. Change the English page as usual.
+  2. `python tools/build_zh.py extract new.txt` lists strings that have no Chinese yet.
+  3. Write the translations in a file with lines `N<TAB>中文` (`=` keeps the English) and run `python tools/build_zh.py merge new.txt zh.txt`.
+  4. `python tools/build_zh.py build` rebuilds every `/zh/` page.
+  To fix a Chinese wording, edit it in `i18n/zh.json` and run the build. To add a page, add it to `PAGES` in `tools/build_zh.py`.
+
 ## Phase 5 — Global Presence / Business Associate
 Keep the overall content and restructure the design.
 - [x] Global Presence / Business page (`global-presence.html`), redesigned on 2026-10-23 with the same building blocks as the other inner pages: photo banner, interactive map with 7 regions (edit `REGIONS` in `assets/js/global.js`), opportunity figures and quote, business model cards, activity and centre photo grids, press features, a retreat-style partner form (sends via WhatsApp), and Continue Exploring links.
@@ -127,6 +141,7 @@ zell-v.com has no articles, so use the articles from my.zell-v.com (owner approv
     <link rel="alternate" hreflang="en-MY" href="https://my.zell-v.com/">
     <link rel="alternate" hreflang="x-default" href="https://zell-v.com/">
     ```
+  - zell-v.com pages already list their Chinese copy (`hreflang="zh-Hans"`, built by `tools/build_zh.py`). Add the SG and MY links next to those, on both the English and Chinese pages; the easiest place is `hreflang_block()` in the build script.
   - Match pages one to one (for example Platinum Plus on each site). A page that exists on only one site gets no hreflang tags.
   - Build a table of matching URLs across the three sites first, then add the same set of tags on all three.
   - After launch, check in Google Search Console that the hreflang tags show no errors.

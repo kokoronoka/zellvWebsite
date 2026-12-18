@@ -33,6 +33,8 @@
     '/products/phytogreen.html',
     '/products/phytocell-serum.html',
     '/products/wonder-cream.html',
+    '/wellness-retreat.html',
+    '/global-presence.html',
     '/cart.html',
     '/order-success.html',
   ];

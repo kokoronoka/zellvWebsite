@@ -14,6 +14,7 @@
   /* ========================================================== */
 
   const svg = (name) => `<svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const t = (window.ZV && window.ZV.i18n && window.ZV.i18n.t) || ((en) => en); // t('English', '中文')
   const lockScroll = (on) => document.body.classList.toggle('no-scroll', on);
 
   /* ---------- Programme pop-ups ---------- */
@@ -63,13 +64,13 @@
     const success = form.parentElement.querySelector('.form-success');
 
     const RULES = {
-      firstName: (v) => (v ? '' : 'Please enter your first name.'),
-      lastName: (v) => (v ? '' : 'Please enter your last name.'),
-      email: (v) => (!v ? 'Please enter your email address.'
-        : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter a valid email address, e.g. name@example.com.'),
-      phone: (v) => (!v ? 'Please enter your phone number.'
-        : v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid phone number, including the country code.'),
-      consent: (v, el) => (el.checked ? '' : 'Please tick this box so we can reply to you.'),
+      firstName: (v) => (v ? '' : t('Please enter your first name.', '请输入您的名字。')),
+      lastName: (v) => (v ? '' : t('Please enter your last name.', '请输入您的姓氏。')),
+      email: (v) => (!v ? t('Please enter your email address.', '请输入您的电邮地址。')
+        : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : t('Please enter a valid email address, e.g. name@example.com.', '请输入有效的电邮地址，例如 name@example.com。')),
+      phone: (v) => (!v ? t('Please enter your phone number.', '请输入您的电话号码。')
+        : v.replace(/\D/g, '').length >= 7 ? '' : t('Please enter a valid phone number, including the country code.', '请输入有效的电话号码，包括国家代码。')),
+      consent: (v, el) => (el.checked ? '' : t('Please tick this box so we can reply to you.', '请勾选此项，以便我们回复您。')),
     };
 
     const setError = (el, message) => {
@@ -112,9 +113,9 @@
     // Pre-filled WhatsApp message, used when the form cannot be sent
     const whatsappLink = (v) => {
       const text = [
-        'Hi ZÉLL-V, I would like to enquire about the Wellness Retreat.',
-        `Name: ${v.firstName} ${v.lastName}`, `Email: ${v.email}`, `Phone: ${v.phone}`,
-        v.interests && `Interested in: ${v.interests}`, v.message && `Message: ${v.message}`,
+        t('Hi ZÉLL-V, I would like to enquire about the Wellness Retreat.', '您好 ZÉLL-V，我想咨询健康疗养营。'),
+        `${t('Name', '姓名')}: ${v.firstName} ${v.lastName}`, `${t('Email', '电邮')}: ${v.email}`, `${t('Phone', '电话')}: ${v.phone}`,
+        v.interests && `${t('Interested in', '感兴趣的计划')}: ${v.interests}`, v.message && `${t('Message', '留言')}: ${v.message}`,
       ].filter(Boolean).join('\n');
       return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     };
@@ -123,7 +124,7 @@
     const setBusy = (busy) => {
       submit.disabled = busy;
       submit.setAttribute('aria-busy', String(busy));
-      submit.querySelector('.btn-text').textContent = busy ? 'Sending…' : 'Send Enquiry';
+      submit.querySelector('.btn-text').textContent = busy ? t('Sending…', '发送中…') : t('Send Enquiry', '发送咨询');
     };
     const showSuccess = () => {
       form.reset();
@@ -141,9 +142,11 @@
       if (form.elements.website.value) { showSuccess(); return; } // spam bot filled the hidden field
 
       const v = values();
-      const fallback = `<a href="${whatsappLink(v)}" target="_blank" rel="noopener">send your details on WhatsApp</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>`;
+      const fallback = t(
+        `<a href="${whatsappLink(v)}" target="_blank" rel="noopener">send your details on WhatsApp</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a>`,
+        `<a href="${whatsappLink(v)}" target="_blank" rel="noopener">通过 WhatsApp 发送您的资料</a>，或发送电邮至 <a href="mailto:${EMAIL}">${EMAIL}</a>`);
       if (!FORM_ENDPOINT) {
-        showStatus(`Online enquiries are not switched on yet. Please ${fallback}.`);
+        showStatus(t(`Online enquiries are not switched on yet. Please ${fallback}.`, `在线咨询尚未开放。请${fallback}。`));
         return;
       }
 
@@ -156,7 +159,7 @@
         showSuccess();
       } catch (err) {
         console.error('Retreat form:', err);
-        showStatus(`Sorry, your enquiry could not be sent. Please try again, or ${fallback}.`);
+        showStatus(t(`Sorry, your enquiry could not be sent. Please try again, or ${fallback}.`, `抱歉，您的咨询未能发送。请重试，或${fallback}。`));
       } finally {
         setBusy(false);
       }

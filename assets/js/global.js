@@ -29,8 +29,26 @@
     'southern-africa': { name: 'Southern Africa', countries: ['South Africa'], outlets: [] },
     oceania: { name: 'Oceania', countries: ['New Zealand'], outlets: [] },
   };
+  // Chinese names for the regions, countries and outlets above (used on the /zh/ page)
+  const ZH_NAMES = {
+    'North America': '北美洲', Europe: '欧洲', 'Middle East': '中东', 'East Asia': '东亚', ASEAN: '东盟',
+    'Southern Africa': '南部非洲', Oceania: '大洋洲',
+    'United States': '美国', Germany: '德国', Switzerland: '瑞士', Lebanon: '黎巴嫩', 'Hong Kong': '香港',
+    China: '中国', Macau: '澳门', Taiwan: '台湾', Singapore: '新加坡', Malaysia: '马来西亚', Brunei: '文莱',
+    Vietnam: '越南', Indonesia: '印度尼西亚', 'South Africa': '南非', 'New Zealand': '新西兰',
+    'ZÉLL-V Wellness Hub, Kuala Lumpur': 'ZÉLL-V Wellness Hub，吉隆坡',
+    'Singapore Shopping Centre, Singapore': '新加坡购物中心（Singapore Shopping Centre），新加坡',
+    'Ngee Ann City, Singapore': '义安城，新加坡',
+    'ZÉLL-V Penang Wellness Centre': 'ZÉLL-V 槟城健康中心',
+    'ZÉLL-V Johor Bahru Wellness Centre': 'ZÉLL-V 新山健康中心',
+    'Marina Bay Sands, Singapore': '滨海湾金沙，新加坡',
+    'Pavilion Kuala Lumpur, Malaysia': '吉隆坡柏威年（Pavilion），马来西亚',
+  };
   /* ========================================================== */
 
+  const I18N = (window.ZV && window.ZV.i18n) || { lang: 'en', t: (en) => en };
+  const t = I18N.t;
+  const L = (name) => (I18N.lang === 'zh' && ZH_NAMES[name]) || name;
   const ROOT = new URL('../../', document.currentScript.src).pathname;
   const svg = (name) => `<svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,15 +77,15 @@
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.region === id)));
       const n = r.countries.length;
       card.innerHTML = `
-        <button class="geo-close" type="button" aria-label="Close">${svg('x')}</button>
-        <p class="geo-status"><span class="dot-live"></span>Active outlets</p>
-        <h3>${esc(r.name)}</h3>
-        <p class="geo-sub">${n} market${n > 1 ? 's' : ''}</p>
-        <ul class="geo-countries">${r.countries.map((c) => `<li><img src="${flag(c)}" width="30" height="20" alt="">${esc(c)}</li>`).join('')}</ul>
-        ${r.outlets.length ? `<p class="field-label">Flagship outlets</p><ul class="geo-outlets">${r.outlets.map((o) => (typeof o === 'string'
-          ? `<li>${svg('building')}${esc(o)}</li>`
-          : `<li class="${o.past ? 'is-past' : ''}">${svg('building')}<span>${esc(o.name)}${o.past ? ' <small>Previous outlet</small>' : ''}</span></li>`)).join('')}</ul>` : ''}
-        <a class="btn btn-primary" href="${waLink(`Hi ZÉLL-V, I'm interested in partnering with ZÉLL-V in ${r.name}.`)}" target="_blank" rel="noopener">Enquire about this region ${svg('arrow')}</a>`;
+        <button class="geo-close" type="button" aria-label="${t('Close', '关闭')}">${svg('x')}</button>
+        <p class="geo-status"><span class="dot-live"></span>${t('Active outlets', '营业中的门市')}</p>
+        <h3>${esc(L(r.name))}</h3>
+        <p class="geo-sub">${t(`${n} market${n > 1 ? 's' : ''}`, `${n} 个市场`)}</p>
+        <ul class="geo-countries">${r.countries.map((c) => `<li><img src="${flag(c)}" width="30" height="20" alt="">${esc(L(c))}</li>`).join('')}</ul>
+        ${r.outlets.length ? `<p class="field-label">${t('Flagship outlets', '旗舰门市')}</p><ul class="geo-outlets">${r.outlets.map((o) => (typeof o === 'string'
+          ? `<li>${svg('building')}${esc(L(o))}</li>`
+          : `<li class="${o.past ? 'is-past' : ''}">${svg('building')}<span>${esc(L(o.name))}${o.past ? ` <small>${t('Previous outlet', '曾设门市')}</small>` : ''}</span></li>`)).join('')}</ul>` : ''}
+        <a class="btn btn-primary" href="${waLink(t(`Hi ZÉLL-V, I'm interested in partnering with ZÉLL-V in ${r.name}.`, `您好 ZÉLL-V，我有兴趣在${L(r.name)}与 ZÉLL-V 合作。`))}" target="_blank" rel="noopener">${t('Enquire about this region', '咨询此地区')} ${svg('arrow')}</a>`;
       card.hidden = false;
       card.querySelector('.geo-close').addEventListener('click', close);
     };
@@ -83,9 +101,9 @@
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('.form-submit');
     const RULES = {
-      firstName: (v) => (v ? '' : 'Please enter your name.'),
-      email: (v) => (!v ? 'Please enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter a valid email address, e.g. name@example.com.'),
-      phone: (v) => (!v ? 'Please enter your telephone number.' : v.replace(/\D/g, '').length >= 7 ? '' : 'Please enter a valid number, including the country code.'),
+      firstName: (v) => (v ? '' : t('Please enter your name.', '请输入您的姓名。')),
+      email: (v) => (!v ? t('Please enter your email address.', '请输入您的电邮地址。') : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : t('Please enter a valid email address, e.g. name@example.com.', '请输入有效的电邮地址，例如 name@example.com。')),
+      phone: (v) => (!v ? t('Please enter your telephone number.', '请输入您的电话号码。') : v.replace(/\D/g, '').length >= 7 ? '' : t('Please enter a valid number, including the country code.', '请输入有效的号码，包括国家代码。')),
     };
     const setError = (el, msg) => {
       const field = el.closest('.field');
@@ -111,7 +129,7 @@
     const setBusy = (busy) => {
       submit.disabled = busy;
       submit.setAttribute('aria-busy', String(busy));
-      submit.querySelector('.btn-text').textContent = busy ? 'Sending…' : 'Send Enquiry';
+      submit.querySelector('.btn-text').textContent = busy ? t('Sending…', '发送中…') : t('Send Enquiry', '发送咨询');
     };
 
     form.addEventListener('submit', async (e) => {
@@ -121,12 +139,12 @@
       if (bad.length) { bad[0].focus(); return; }
       const v = (n) => form.elements[n].value.trim();
       const name = v('firstName');
-      if (v('website')) { form.reset(); showStatus(`Thanks, ${esc(name)}. We’ve received your enquiry.`, true); return; } // spam bot
+      if (v('website')) { form.reset(); showStatus(t(`Thanks, ${esc(name)}. We’ve received your enquiry.`, `谢谢您，${esc(name)}。我们已收到您的咨询。`), true); return; } // spam bot
 
       const lines = ['New partnership enquiry from the ZÉLL-V website:', `Name: ${name}`, `Email: ${v('email')}`, `Telephone: ${v('phone')}`];
       if (v('company')) lines.push(`Company: ${v('company')}`);
       if (v('message')) lines.push(`Message: ${v('message')}`);
-      const fallback = `<a href="${waLink(lines.join('\n'))}" target="_blank" rel="noopener">send your details on WhatsApp</a>`;
+      const fallback = `<a href="${waLink(lines.join('\n'))}" target="_blank" rel="noopener">${t('send your details on WhatsApp', '通过 WhatsApp 发送您的资料')}</a>`;
 
       setBusy(true);
       try {
@@ -146,11 +164,11 @@
         const json = await res.json().catch(() => ({}));
         if (!res.ok || json.result !== 'success') throw new Error(json.error || `HTTP ${res.status}`);
         form.reset();
-        showStatus(`Thanks, ${esc(name)}. We’ve received your enquiry and our partnership team will be in touch within 1–2 working days.`, true);
+        showStatus(t(`Thanks, ${esc(name)}. We’ve received your enquiry and our partnership team will be in touch within 1–2 working days.`, `谢谢您，${esc(name)}。我们已收到您的咨询，合作团队将在 1–2 个工作日内与您联系。`), true);
         window.gtag?.('event', 'generate_lead', { form_name: 'partner_enquiry' });
       } catch (err) {
         console.error('Partner form:', err);
-        showStatus(`Sorry, your enquiry could not be sent. Please try again, or ${fallback}.`, false);
+        showStatus(t(`Sorry, your enquiry could not be sent. Please try again, or ${fallback}.`, `抱歉，您的咨询未能发送。请重试，或${fallback}。`), false);
       } finally {
         setBusy(false);
       }
