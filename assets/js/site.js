@@ -385,8 +385,9 @@
     });
   }
 
-  // Background videos: <video data-bg-video data-src="..." data-src-mobile="...">.
-  // Loads the smaller file on phones; keeps the poster image for reduced motion / data saver.
+  // Background videos: <video data-bg-video data-src="..." data-src-medium="..." data-src-mobile="...">.
+  // Phones get data-src-mobile, tablets and slow connections data-src-medium, larger screens data-src.
+  // Keeps the poster image for reduced motion / data saver.
   // Photo viewer: <ul data-gallery="Facilities photos"> with <button data-lightbox> items wrapping an <img>.
   // Each [data-gallery] group steps through its own photos; the caption is the image's alt text.
   function initGalleries() {
@@ -461,14 +462,17 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = navigator.connection && navigator.connection.saveData;
     if (reduce || saveData) return;
-    const small = window.matchMedia('(max-width: 699px)').matches;
+    const phone = window.matchMedia('(max-width: 699px)').matches;
+    const slow = /2g|3g/.test((navigator.connection && navigator.connection.effectiveType) || '');
+    const medium = slow || window.matchMedia('(max-width: 1023px), (max-height: 499px)').matches;
+    const pick = (d) => (phone && d.srcMobile) || (medium && (d.srcMedium || d.srcMobile)) || d.src;
     videos.forEach((video) => {
       video.muted = true;
       const play = () => video.play().catch(() => { /* autoplay blocked: poster stays */ });
       // Download only when the video comes near the screen; pause while off screen to save battery and data
       new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) { video.pause(); return; }
-        if (!video.getAttribute('src')) video.src = (small && video.dataset.srcMobile) || video.dataset.src;
+        if (!video.getAttribute('src')) video.src = pick(video.dataset);
         play();
       }, { rootMargin: '200px 0px' }).observe(video);
     });

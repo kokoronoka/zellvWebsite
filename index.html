@@ -15,6 +15,10 @@
   <meta property="og:description" content="Stimulate intra-cellular repair mechanisms and cell rejuvenation with ZÉLL-V Cellular Therapy.">
   <meta property="og:image" content="https://zell-v.com/assets/images/home/og-alps.jpg">
   <meta property="og:url" content="https://zell-v.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZÉLL-V | Health, Vitality, Beauty and Quality Life">
+  <meta name="twitter:description" content="Stimulate intra-cellular repair mechanisms and cell rejuvenation with ZÉLL-V Cellular Therapy.">
+  <meta name="twitter:image" content="https://zell-v.com/assets/images/home/og-alps.jpg">
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
@@ -59,15 +63,17 @@
 
     <!-- ===== Hero ===== -->
     <!-- Hero: Alps video in the background, text on top.
-         Video: the phone version plays below 700px wide; the poster image shows while loading
-         and replaces the video for visitors who prefer reduced motion or save data. -->
+         Video: phones (below 700px) get a portrait crop (~0.4 MB), tablets and slow connections
+         the 854px file (~0.8 MB), larger screens the 1280px file (~2.2 MB). The poster image shows
+         while loading and replaces the video for visitors who prefer reduced motion or save data. -->
     <section class="hero hero-parallax" aria-labelledby="hero-title">
       <div class="parallax-layer hero-media" data-parallax-layer="1">
         <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"
                poster="assets/images/home/hero-alps-poster.webp"
                data-bg-video
                data-src="assets/images/home/hero-alps-1280.mp4"
-               data-src-mobile="assets/images/home/hero-alps-854.mp4"></video>
+               data-src-medium="assets/images/home/hero-alps-854.mp4"
+               data-src-mobile="assets/images/home/hero-alps-portrait.mp4"></video>
       </div>
       <div class="parallax-layer parallax-content container" data-parallax-layer="3">
         <div class="hero-content on-dark">
