@@ -119,6 +119,17 @@ zell-v.com has no articles, so use the articles from my.zell-v.com (owner approv
 ## Phase 8 — Launch
 - [ ] **Remove the staging noindex tag** from every page: delete the `<meta name="robots" content="noindex, nofollow">` line and the comment above it (search the project for `name="robots"`). While it is there, Google will not index the site.
 - [ ] Canonical links, `og:image` and JSON-LD already point to https://zell-v.com, which is correct for launch. On the GitHub Pages staging copy, link previews and SEO tools therefore show zell-v.com, not staging. Check them again after the domain switch.
+- [ ] **hreflang links on all three sites** (zell-v.com, sg.zell-v.com, my.zell-v.com). They tell Google which site to show in which country, so the three don't compete as duplicates. The SG and MY site owners must add the same tags on their side: Google ignores the tags unless every site links back to the others.
+  - Add the tags to the `<head>` of every page that exists on more than one site. Each page lists every version of itself, including its own URL, plus an `x-default` pointing to the global page:
+    ```html
+    <link rel="alternate" hreflang="en" href="https://zell-v.com/">
+    <link rel="alternate" hreflang="en-SG" href="https://sg.zell-v.com/">
+    <link rel="alternate" hreflang="en-MY" href="https://my.zell-v.com/">
+    <link rel="alternate" hreflang="x-default" href="https://zell-v.com/">
+    ```
+  - Match pages one to one (for example Platinum Plus on each site). A page that exists on only one site gets no hreflang tags.
+  - Build a table of matching URLs across the three sites first, then add the same set of tags on all three.
+  - After launch, check in Google Search Console that the hreflang tags show no errors.
 - [ ] Redeploy the Google Apps Script (integrations/google-sheets-retreat-form.gs) as a new version, so Business Associate enquiries get their own tab and no-JavaScript posts get a thank-you page
 - [ ] Test on mobile and desktop
 - [ ] SEO: meta tags, sitemap.xml, redirects from old URLs
