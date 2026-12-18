@@ -307,41 +307,67 @@
                sizes="(min-width: 1240px) 1160px, 100vw" width="1600" height="567" loading="lazy"
                alt="A collage of happy ZÉLL-V customers of different ages">
         </div>
-        <div class="split split-narrow-first" style="align-items: start">
-          <div class="split-body reveal">
+        <div class="voices-head reveal">
+          <div>
             <p class="eyebrow">Testimonials</p>
             <h2 id="customers-title">Thousands of satisfied customers</h2>
-            <p style="margin-top: var(--space-md)">Tens of thousands of people around the world have benefited from ZÉLL-V Cellular Therapy, including celebrities and dignitaries.</p>
-            <a class="link-arrow" href="about/testimonials.html">Testimonials <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-arrow"/></svg></a>
+            <p>Tens of thousands of people around the world have benefited from ZÉLL-V Cellular Therapy, including celebrities and dignitaries.</p>
           </div>
-          <div class="quote-slider align-left reveal" style="--delay: 120ms" data-slider role="region" aria-roledescription="carousel" aria-label="Customer testimonials">
-            <svg class="quote-mark" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-quote"/></svg>
-            <figure class="quote-slide is-active" aria-roledescription="slide">
-              <blockquote class="quote-md">After taking ZÉLL-V Sheep Placenta Extract for 2 weeks, my skin began to show signs of improvement. Three months later, it became smooth, clear and glowing! I’d never imagined I could have such beautiful skin!</blockquote>
-              <figcaption><span class="name">Alice Balwin, 28</span><span class="meta">Canada</span></figcaption>
-            </figure>
-            <figure class="quote-slide" aria-roledescription="slide">
-              <blockquote class="quote-md">After taking it, I notice improvement within a week – I felt more alert and energetic. Today, I hardly get sick, my skin is smooth and glowing and I am definitely a happier mom.</blockquote>
-              <figcaption><span class="name">Sally Autumn, 39</span><span class="meta">USA</span></figcaption>
-            </figure>
-            <figure class="quote-slide" aria-roledescription="slide">
-              <blockquote class="quote-md">Soon, my joints, especially my knee, felt more flexible. The pain disappeared and I found myself more alert and energetic. Today I am able to hike the whole day without feeling tired or any discomfort!</blockquote>
-              <figcaption><span class="name">Sudirman, 55</span><span class="meta">Indonesia</span></figcaption>
-            </figure>
-            <figure class="quote-slide" aria-roledescription="slide">
-              <blockquote class="quote-md">After taking ZÉLL-V for a month, I feel energetic and alert every day! I do not need to be afraid of growing old anymore. Thank you ZÉLL-V for keeping me young!</blockquote>
-              <figcaption><span class="name">Lessie Li, 40</span><span class="meta">Singapore</span></figcaption>
-            </figure>
-            <figure class="quote-slide" aria-roledescription="slide">
-              <blockquote class="quote-md">After taking ZÉLL-V, I could walk long distances with good energy level. I am pleased with my health condition now. I am really grateful to ZÉLL-V for being such an excellent product.</blockquote>
-              <figcaption><span class="name">Lee Siao Hong, 53</span><span class="meta">China</span></figcaption>
-            </figure>
-            <div class="slider-controls">
-              <button class="slider-btn" type="button" data-prev aria-label="Previous testimonial"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-left"/></svg></button>
-              <span class="slider-status" aria-live="polite">1 / 5</span>
-              <button class="slider-btn" type="button" data-next aria-label="Next testimonial"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-right"/></svg></button>
-            </div>
+          <div class="voices-actions">
+            <button class="voices-toggle" type="button" data-voices-toggle aria-pressed="false" hidden>Pause</button>
+            <a class="link-arrow" href="about/testimonials.html">All stories <svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="assets/images/icons.svg#i-arrow"/></svg></a>
           </div>
+        </div>
+      </div>
+      <!-- Testimonials row: short quotes taken word for word from the Testimonials page.
+           site.js copies the list so it scrolls in a loop; it pauses on hover, on keyboard focus
+           and with the Pause button, and stays still (swipe to scroll) for reduced motion. -->
+      <div class="voices reveal" data-voices role="region" aria-label="Customer testimonials" tabindex="0">
+        <div class="voices-track">
+          <ul class="voices-list">
+            <li class="voice">
+              <figure>
+                <blockquote>“ZÉLL-V gives me quality of life and enables me to do more things and achieve my dreams!”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">K</span><span><span class="name">Kenny Santika</span><span class="meta">50, Singapore · Mrs Singapore World 2010</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="voice">
+              <figure>
+                <blockquote>“I’d never imagined I could have such beautiful skin!”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">A</span><span><span class="name">Alice Balwin</span><span class="meta">28, Canada</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="voice">
+              <figure>
+                <blockquote>“ZÉLL-V has helped me juggle both my career and family well.”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">H</span><span><span class="name">Hanim Fariza bt Abu Bakar</span><span class="meta">33, Malaysia</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="voice">
+              <figure>
+                <blockquote>“After taking ZÉLL-V for a month, I feel energetic and alert every day!”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">L</span><span><span class="name">Lessie Li</span><span class="meta">40, Singapore</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="voice">
+              <figure>
+                <blockquote>“Today, my skin is smooth and glowing and I am definitely a happier mom.”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">S</span><span><span class="name">Sally Autumn</span><span class="meta">39, USA</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="voice">
+              <figure>
+                <blockquote>“I can wake up earlier and I am fitter.”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">M</span><span><span class="name">Michael Wong</span><span class="meta">44, Hong Kong</span></span></figcaption>
+              </figure>
+            </li>
+            <li class="voice">
+              <figure>
+                <blockquote>“After taking ZÉLL-V, I could walk long distances with good energy level.”</blockquote>
+                <figcaption><span class="avatar" aria-hidden="true">L</span><span><span class="name">Lee Siao Hong</span><span class="meta">53, China</span></span></figcaption>
+              </figure>
+            </li>
+          </ul>
         </div>
       </div>
     </section>

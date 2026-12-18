@@ -288,6 +288,34 @@
     });
   }
 
+  // Testimonials row: <div data-voices><div class="voices-track"><ul class="voices-list">.
+  // Copies the list so the row loops, sets the speed from its width, and wires the Pause button.
+  // With reduced motion it stays a still row people can swipe or scroll.
+  function initVoices() {
+    document.querySelectorAll('[data-voices]').forEach((row) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const track = row.querySelector('.voices-track');
+      const list = track && track.querySelector('.voices-list');
+      if (!list) return;
+      const copy = list.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      track.appendChild(copy);
+      const setSpeed = () => row.style.setProperty('--voices-duration', `${Math.round(list.scrollWidth / 45)}s`);
+      setSpeed();
+      window.addEventListener('resize', setSpeed, { passive: true });
+      row.classList.add('is-running');
+      const toggle = row.closest('section')?.querySelector('[data-voices-toggle]');
+      if (!toggle) return;
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const paused = row.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.textContent = paused ? 'Play' : 'Pause';
+      });
+    });
+  }
+
   // Video pop-up: <button data-video="YOUTUBE_ID" data-video-title="...">. The player loads only on click.
   function initVideoModal() {
     const triggers = document.querySelectorAll('[data-video]');
@@ -556,6 +584,7 @@
     updateCartCount();
     initReveal();
     initSliders();
+    initVoices();
     initVideoModal();
     initTabs();
     initFilters();
