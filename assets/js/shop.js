@@ -70,7 +70,7 @@
         : `<button class="btn btn-primary btn-sm" type="button" data-quick-add="${esc(p.id)}">Add to Cart</button>`;
     const price = p.enquiryOnly
       ? `<span class="price price-note">${esc(p.enquiryNote || 'By consultation')}</span>`
-      : `<span class="price">${multi ? '<small class="from">From</small>' : ''}${moneyShort(fromPrice(p))}<small>${SHOP.currency}</small></span>`;
+      : `<span class="price">${multi ? '<small class="from">From</small>' : ''}${moneyShort(fromPrice(p))} <small>${SHOP.currency}</small></span>`;
     return `<article class="product-card shop-card" data-category="${esc(p.category)}">
       <a class="product-card-media${p.photo ? ' is-photo' : ''}" href="${u(p.url)}" tabindex="-1" aria-hidden="true">
         ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}
@@ -135,7 +135,7 @@
          <div class="buy-row">
            <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">Enquire on WhatsApp ${ICON('message')}</a>
          </div>`
-      : `<p class="price-lg"><span data-price>${money(p.options[0].price)}</span><small>${SHOP.currency}${SHOP.shipping.freeDelivery ? ' · Free delivery' : ''}</small></p>
+      : `<p class="price-lg"><span data-price>${money(p.options[0].price)}</span> <small>${SHOP.currency}${SHOP.shipping.freeDelivery ? ' · Free delivery' : ''}</small></p>
          ${multi ? '<fieldset class="options" data-options></fieldset>' : ''}
          <div>
            <span class="field-label" id="qty-label-${esc(p.id)}">Quantity</span>
