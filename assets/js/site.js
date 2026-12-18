@@ -6,7 +6,27 @@
   // Site root, worked out from this script's own URL (.../assets/js/site.js).
   // Lets the site run at the domain root (zell-v.com/) or in a subfolder (GitHub Pages).
   const SITE_ROOT = new URL('../../', document.currentScript.src).pathname;
-  const u = (path) => SITE_ROOT + String(path).replace(/^\//, '');
+
+  // Language: English pages at the root, Chinese (Simplified) copies in /zh/ (built by tools/build_zh.py).
+  // t('English', '中文') picks the text for the current page's language.
+  const LANG = /^zh/i.test(document.documentElement.lang) ? 'zh' : 'en';
+  const t = (en, zh) => (LANG === 'zh' && zh ? zh : en);
+  // Pages that have a Chinese copy. tools/build_zh.py keeps this list up to date.
+  // ZH_PAGES:START
+  const ZH_PAGES = [
+    '/',
+  ];
+  // ZH_PAGES:END
+  const pagePath = (path) => '/' + String(path).replace(/^\//, '').split('#')[0].replace(/index\.html$/, '');
+  const hasZh = (path) => ZH_PAGES.includes(pagePath(path));
+  // Site URL for a path. On Chinese pages, links to pages that have a Chinese copy stay in /zh/.
+  const u = (path) => SITE_ROOT + (LANG === 'zh' && hasZh(path) ? 'zh/' : '') + String(path).replace(/^\//, '');
+  // The same page in the other language (the home page if it has no copy)
+  function otherLangUrl() {
+    let rel = '/' + location.pathname.slice(SITE_ROOT.length);
+    if (LANG === 'zh') return SITE_ROOT + rel.replace(/^\/zh\//, '').replace(/^\//, '') + location.hash;
+    return SITE_ROOT + 'zh/' + (hasZh(rel) ? rel.replace(/^\//, '') : '') + location.hash;
+  }
 
   /* ==========================================================
      EDIT HERE: navigation menu and footer details
@@ -15,28 +35,28 @@
      ========================================================== */
   const NAV = [
     {
-      label: 'About',
+      label: 'About', zh: '关于我们',
       children: [
-        { label: 'The ZÉLL-V Approach', href: '/about/approach.html' },
-        { label: 'Brand Story', href: '/about/brand-story.html' },
-        { label: 'Medical Panel', href: '/about/medical-panel.html' },
-        { label: 'Testimonials', href: '/about/testimonials.html' },
-        { label: 'History & Awards', href: '/about/history.html' },
+        { label: 'The ZÉLL-V Approach', zh: 'ZÉLL-V 理念', href: '/about/approach.html' },
+        { label: 'Brand Story', zh: '品牌故事', href: '/about/brand-story.html' },
+        { label: 'Medical Panel', zh: '医学顾问团', href: '/about/medical-panel.html' },
+        { label: 'Testimonials', zh: '顾客见证', href: '/about/testimonials.html' },
+        { label: 'History & Awards', zh: '历史与荣誉', href: '/about/history.html' },
       ],
     },
     {
-      label: 'Products',
+      label: 'Products', zh: '产品',
       children: [
-        { label: 'All Products', href: '/products/' },
-        { label: 'Detoxification', href: '/products/detoxification.html' },
-        { label: 'Rejuvenation', href: '/products/rejuvenation.html' },
-        { label: 'Anti-Ageing', href: '/products/anti-ageing.html' },
-        { label: 'Beauty', href: '/products/beauty.html' },
+        { label: 'All Products', zh: '全部产品', href: '/products/' },
+        { label: 'Detoxification', zh: '排毒净化', href: '/products/detoxification.html' },
+        { label: 'Rejuvenation', zh: '焕活', href: '/products/rejuvenation.html' },
+        { label: 'Anti-Ageing', zh: '抗衰老', href: '/products/anti-ageing.html' },
+        { label: 'Beauty', zh: '美容护肤', href: '/products/beauty.html' },
       ],
     },
-    { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
-    { label: 'Global Presence', href: '/global-presence.html' },
-    { label: 'Articles', href: '/articles/' },
+    { label: 'Wellness Retreat', zh: '健康疗养营', href: '/wellness-retreat.html' },
+    { label: 'Global Presence', zh: '全球布局', href: '/global-presence.html' },
+    { label: 'Articles', zh: '健康文章', href: '/articles/' },
   ];
 
   const CONTACT = {
@@ -61,19 +81,19 @@
     { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
     { label: 'ZÉLL-V PLUS PhytoCell Serum', href: '/products/phytocell-serum.html' },
     { label: 'ZÉLL-V GREEN Wonder Cream', href: '/products/wonder-cream.html' },
-    { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
+    { label: 'Wellness Retreat', zh: '健康疗养营', href: '/wellness-retreat.html' },
   ];
 
   const FOOTER_LEGAL = [
-    { label: 'Terms & Conditions', href: '/terms.html' },
-    { label: 'Disclaimer Notice', href: '/disclaimer.html' },
-    { label: 'Privacy Policy', href: '/privacy-policy.html' },
-    { label: 'Product Update (PDF)', href: '/assets/docs/product-update-platinum-plus-new-packaging.pdf' },
+    { label: 'Terms & Conditions', zh: '条款与条件（英文）', href: '/terms.html' },
+    { label: 'Disclaimer Notice', zh: '免责声明（英文）', href: '/disclaimer.html' },
+    { label: 'Privacy Policy', zh: '隐私政策（英文）', href: '/privacy-policy.html' },
+    { label: 'Product Update (PDF)', zh: '产品更新通知（PDF）', href: '/assets/docs/product-update-platinum-plus-new-packaging.pdf' },
   ];
 
   const COUNTRIES = [
-    { label: 'Malaysia', href: 'https://my.zell-v.com/' },
-    { label: 'Singapore', href: 'https://sg.zell-v.com/' },
+    { label: 'Malaysia', zh: '马来西亚', href: 'https://my.zell-v.com/' },
+    { label: 'Singapore', zh: '新加坡', href: 'https://sg.zell-v.com/' },
   ];
   /* ========================================================== */
 
@@ -96,24 +116,32 @@
   const normalise = (p) => p.replace(/index\.html$/, '').replace(/\/+$/, '/') || '/';
   const here = normalise(location.pathname);
   const current = (href) => (normalise(u(href)) === here ? ' aria-current="page"' : '');
-  const li = (items) => items.map((i) => `<li><a href="${u(i.href)}"${current(i.href)}>${i.label}</a></li>`).join('');
+  const lab = (item) => t(item.label, item.zh);
+  const li = (items) => items.map((i) => `<li><a href="${u(i.href)}"${current(i.href)}>${lab(i)}</a></li>`).join('');
 
   /* ---------- Header ---------- */
+  // Language switch: links to the same page in the other language
+  function langSwitch(cls) {
+    return LANG === 'zh'
+      ? `<a class="${cls}" href="${otherLangUrl()}" hreflang="en" lang="en" aria-label="English version">EN</a>`
+      : `<a class="${cls}" href="${otherLangUrl()}" hreflang="zh-Hans" lang="zh-Hans" aria-label="中文版本">中文</a>`;
+  }
+
   function renderHeader(slot) {
     const desktop = NAV.map((item, n) => {
       if (!item.children) {
-        return `<li class="nav-item"><a class="nav-link" href="${u(item.href)}"${current(item.href)}>${item.label}</a></li>`;
+        return `<li class="nav-item"><a class="nav-link" href="${u(item.href)}"${current(item.href)}>${lab(item)}</a></li>`;
       }
       return `<li class="nav-item has-dropdown">
-        <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-${n}">${item.label}${icon('chevronDown')}</button>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-${n}">${lab(item)}${icon('chevronDown')}</button>
         <ul class="dropdown" id="dd-${n}">${li(item.children)}</ul>
       </li>`;
     }).join('');
 
     const mobile = NAV.map((item, n) => {
-      if (!item.children) return `<li><a href="${u(item.href)}"${current(item.href)}>${item.label}</a></li>`;
+      if (!item.children) return `<li><a href="${u(item.href)}"${current(item.href)}>${lab(item)}</a></li>`;
       return `<li>
-        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="m-sub-${n}">${item.label}${icon('chevronDown')}</button>
+        <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="m-sub-${n}">${lab(item)}${icon('chevronDown')}</button>
         <ul class="sub-list" id="m-sub-${n}">${li(item.children)}</ul>
       </li>`;
     }).join('');
@@ -121,25 +149,27 @@
     slot.outerHTML = `
     <header class="site-header" id="top">
       <div class="container header-inner">
-        <a class="logo" href="${u('/')}" aria-label="ZÉLL-V home">
+        <a class="logo" href="${u('/')}" aria-label="${t('ZÉLL-V home', 'ZÉLL-V 首页')}">
           <img class="logo-dark" src="${u('/assets/images/brand/logo.png')}" alt="ZÉLL-V" width="350" height="78">
           <img class="logo-light" src="${u('/assets/images/brand/logo-white.png')}" alt="" width="350" height="78">
         </a>
         <nav class="main-nav" aria-label="Main"><ul class="nav-list">${desktop}</ul></nav>
         <div class="header-actions">
-          <a class="btn btn-outline header-contact" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">Contact</a>
-          <a class="icon-btn" href="${u('/cart.html')}" aria-label="Shopping cart">${icon('bag')}<span class="cart-count" hidden>0</span></a>
-          <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          ${langSwitch('lang-switch')}
+          <a class="btn btn-outline header-contact" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t('Contact', '联系我们')}</a>
+          <a class="icon-btn" href="${u('/cart.html')}" aria-label="${t('Shopping cart', '购物车')}">${icon('bag')}<span class="cart-count" hidden>0</span></a>
+          <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${t('Open menu', '打开菜单')}">
             ${icon('menu', 'icon-open')}${icon('close', 'icon-close')}
           </button>
         </div>
       </div>
     </header>
-    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
+    <nav class="mobile-menu" id="mobile-menu" aria-label="${t('Mobile', '手机菜单')}">
       <ul>${mobile}</ul>
       <div class="mobile-menu-foot">
-        <a class="btn btn-gold" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">WhatsApp Us</a>
-        <a class="btn btn-outline-light" href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">Call ${CONTACT.phone}</a>
+        ${langSwitch('lang-switch-mobile')}
+        <a class="btn btn-gold" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t('WhatsApp Us', 'WhatsApp 联系我们')}</a>
+        <a class="btn btn-outline-light" href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">${t('Call', '致电')} ${CONTACT.phone}</a>
       </div>
     </nav>`;
   }
@@ -152,27 +182,28 @@
       <div class="container footer-top">
         <div class="footer-brand">
           <img src="${u('/assets/images/brand/logo-white.png')}" alt="ZÉLL-V" width="350" height="78" loading="lazy">
-          <p>With over two decades of expertise in anti-ageing and regenerative wellness, ZÉLL-V is a pioneer in cellular therapy, powered by Swiss and German scientific expertise.</p>
-          <h2 class="footer-label">Follow Us</h2>
-          <ul class="footer-social">${SOCIAL.map((s) => `<li><a class="icon-btn" href="${s.href}" rel="noopener" target="_blank" aria-label="ZÉLL-V on ${s.label}">${icon(s.icon)}</a></li>`).join('')}</ul>
+          <p>${t('With over two decades of expertise in anti-ageing and regenerative wellness, ZÉLL-V is a pioneer in cellular therapy, powered by Swiss and German scientific expertise.',
+            'ZÉLL-V 在抗衰老与再生健康领域拥有逾二十年的专业经验，是细胞疗法的先驱，以瑞士与德国的科学专长为后盾。')}</p>
+          <h2 class="footer-label">${t('Follow Us', '关注我们')}</h2>
+          <ul class="footer-social">${SOCIAL.map((s) => `<li><a class="icon-btn" href="${s.href}" rel="noopener" target="_blank" aria-label="${t(`ZÉLL-V on ${s.label}`, `ZÉLL-V ${s.label}`)}">${icon(s.icon)}</a></li>`).join('')}</ul>
         </div>
-        <div class="footer-col"><h2>Products</h2><ul>${li(FOOTER_PRODUCTS)}</ul></div>
-        <div class="footer-col"><h2>Legal</h2><ul>${li(FOOTER_LEGAL)}</ul>
-          <h2 class="footer-label">Select Country</h2>
-          <div class="footer-countries" aria-label="Country websites">${COUNTRIES.map((c) => `<a href="${c.href}" rel="noopener">${c.label}</a>`).join('')}</div>
+        <div class="footer-col"><h2>${t('Products', '产品')}</h2><ul>${li(FOOTER_PRODUCTS)}</ul></div>
+        <div class="footer-col"><h2>${t('Legal', '法律信息')}</h2><ul>${li(FOOTER_LEGAL)}</ul>
+          <h2 class="footer-label">${t('Select Country', '选择国家')}</h2>
+          <div class="footer-countries" aria-label="${t('Country websites', '各国网站')}">${COUNTRIES.map((c) => `<a href="${c.href}" rel="noopener">${lab(c)}</a>`).join('')}</div>
         </div>
-        <div class="footer-col"><h2>Customer Care</h2>
+        <div class="footer-col"><h2>${t('Customer Care', '客户服务')}</h2>
           <ul class="footer-contact">
             <li>${icon('pin')}<span><strong>${CONTACT.company}</strong><br>${CONTACT.address}</span></li>
-            <li>${icon('phone')}<span>Hotline: <a href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">${CONTACT.phone}</a></span></li>
-            <li>${icon('chat')}<a href="https://wa.me/${CONTACT.whatsapp}" rel="noopener" target="_blank">WhatsApp us</a></li>
+            <li>${icon('phone')}<span>${t('Hotline', '热线')}: <a href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">${CONTACT.phone}</a></span></li>
+            <li>${icon('chat')}<a href="https://wa.me/${CONTACT.whatsapp}" rel="noopener" target="_blank">${t('WhatsApp us', 'WhatsApp 联系我们')}</a></li>
             <li>${icon('mail')}<a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>
           </ul>
         </div>
       </div>
       <div class="container footer-bottom">
-        <p>© ${year} ZÉLL-V. All rights reserved.</p>
-        <a href="#top">Back to top ↑</a>
+        <p>© ${year} ZÉLL-V. ${t('All rights reserved.', '版权所有。')}</p>
+        <a href="#top">${t('Back to top', '返回顶部')} ↑</a>
       </div>
     </footer>`;
   }
@@ -226,7 +257,7 @@
       document.body.classList.toggle('no-scroll', open);
       window.ZV.lenis?.[open ? 'stop' : 'start']();
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? t('Close menu', '关闭菜单') : t('Open menu', '打开菜单'));
       if (!open) toggle.focus();
     }
     toggle.addEventListener('click', () => toggleMenu(!menu.classList.contains('is-open')));
@@ -252,7 +283,7 @@
     badge.textContent = count;
     badge.hidden = count === 0;
   }
-  window.ZV = Object.assign(window.ZV || {}, { updateCartCount, observeReveal });
+  window.ZV = Object.assign(window.ZV || {}, { updateCartCount, observeReveal, i18n: { lang: LANG, t, url: u, hasZh } });
 
   // Fade-in on scroll. Content added later by other scripts calls window.ZV.observeReveal(container).
   let revealIO;
@@ -311,7 +342,7 @@
       toggle.addEventListener('click', () => {
         const paused = row.classList.toggle('is-paused');
         toggle.setAttribute('aria-pressed', String(paused));
-        toggle.textContent = paused ? 'Play' : 'Pause';
+        toggle.textContent = paused ? t('Play', '播放') : t('Pause', '暂停');
       });
     });
   }
@@ -323,7 +354,7 @@
     const dialog = document.createElement('dialog');
     dialog.className = 'video-modal';
     dialog.innerHTML = `<div class="video-modal-inner">
-      <button class="video-modal-close" type="button" aria-label="Close video">${icon('close')}</button>
+      <button class="video-modal-close" type="button" aria-label="${t('Close video', '关闭视频')}">${icon('close')}</button>
       <div class="video-frame"></div></div>`;
     document.body.appendChild(dialog);
     const frame = dialog.querySelector('.video-frame');
@@ -333,7 +364,7 @@
     dialog.querySelector('.video-modal-close').addEventListener('click', close);
     triggers.forEach((btn) => btn.addEventListener('click', () => {
       const id = encodeURIComponent(btn.dataset.video);
-      const title = btn.dataset.videoTitle || 'Video';
+      const title = btn.dataset.videoTitle || t('Video', '视频');
       frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${title.replace(/"/g, '&quot;')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       window.ZV.lenis?.stop();
       dialog.showModal();
@@ -375,7 +406,7 @@
       const items = [...target.querySelectorAll('[data-tags]')];
       const status = document.querySelector(`[data-filter-status="${group.dataset.filterGroup}"]`);
       // Word used in the status message, e.g. data-filter-noun="article,articles" (default: story/stories)
-      const [one, many] = (group.dataset.filterNoun || 'story,stories').split(',');
+      const [one, many] = (group.dataset.filterNoun || t('story,stories', '个故事,个故事')).split(',');
       buttons.forEach((btn) => {
         const f = btn.dataset.filter;
         const n = f === 'all' ? items.length : items.filter((i) => i.dataset.tags.split(' ').includes(f)).length;
@@ -389,7 +420,7 @@
             item.classList.toggle('is-entering', match);
             if (match) shown++;
           });
-          if (status) status.textContent = `Showing ${shown} ${shown === 1 ? one : many}`;
+          if (status) status.textContent = t(`Showing ${shown} ${shown === 1 ? one : many}`, `显示 ${shown} ${many}`);
         });
       });
     });
@@ -425,9 +456,9 @@
     dialog.className = 'lightbox';
     dialog.innerHTML = `
       <figure><img alt=""><figcaption><span class="cap"></span><span class="count"></span></figcaption></figure>
-      <button class="lightbox-nav prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-left"/></svg></button>
-      <button class="lightbox-nav next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-right"/></svg></button>
-      <button class="modal-close" type="button" aria-label="Close photos">${icon('close')}</button>`;
+      <button class="lightbox-nav prev" type="button" aria-label="${t('Previous photo', '上一张')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button class="lightbox-nav next" type="button" aria-label="${t('Next photo', '下一张')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <button class="modal-close" type="button" aria-label="${t('Close photos', '关闭相册')}">${icon('close')}</button>`;
     document.body.appendChild(dialog);
     const img = dialog.querySelector('img');
     const cap = dialog.querySelector('.cap');
@@ -446,7 +477,7 @@
       const list = [...group.querySelectorAll('[data-lightbox]')];
       list.forEach((item, i) => item.addEventListener('click', () => {
         items = list;
-        dialog.setAttribute('aria-label', group.dataset.gallery || 'Photos');
+        dialog.setAttribute('aria-label', group.dataset.gallery || t('Photos', '相册'));
         show(i);
         dialog.showModal();
         document.body.classList.add('no-scroll');
@@ -507,11 +538,11 @@
   }
 
   function renderWhatsApp() {
-    const message = encodeURIComponent('Hi ZÉLL-V, I would like to enquire about ');
+    const message = encodeURIComponent(t('Hi ZÉLL-V, I would like to enquire about ', '您好 ZÉLL-V，我想咨询'));
     document.body.insertAdjacentHTML('beforeend', `
-      <a class="whatsapp-float" href="https://wa.me/${CONTACT.whatsapp}?text=${message}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+      <a class="whatsapp-float" href="https://wa.me/${CONTACT.whatsapp}?text=${message}" target="_blank" rel="noopener" aria-label="${t('Chat with us on WhatsApp', '通过 WhatsApp 与我们联系')}">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9 3 3.28 8.72 3.28 15.76c0 2.25.59 4.45 1.71 6.39L3.17 29l7.03-1.84a12.7 12.7 0 0 0 5.84 1.42h.01c7.04 0 12.76-5.72 12.76-12.76 0-3.41-1.33-6.62-3.74-9.03A12.67 12.67 0 0 0 16.04 3Zm0 23.43h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.17 1.09 1.11-4.07-.25-.42a10.57 10.57 0 0 1-1.62-5.56c0-5.85 4.76-10.61 10.62-10.61 2.83 0 5.5 1.11 7.5 3.11a10.54 10.54 0 0 1 3.1 7.51c0 5.85-4.76 10.66-10.49 10.66Zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.09 1.3 3.3c.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>
-        <span class="whatsapp-label">Chat with us</span>
+        <span class="whatsapp-label">${t('Chat with us', '联系我们')}</span>
       </a>`);
   }
 
