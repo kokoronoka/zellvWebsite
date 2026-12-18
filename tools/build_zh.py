@@ -36,7 +36,15 @@ ALL_PAGES = [
     'products/phytocell-serum.html', 'products/wonder-cream.html',
     'wellness-retreat.html', 'global-presence.html', 'cart.html', 'order-success.html',
 ]
-PAGES = ['index.html']
+PAGES = [
+    'index.html',
+    'products/index.html', 'products/detoxification.html', 'products/rejuvenation.html',
+    'products/anti-ageing.html', 'products/beauty.html',
+    'products/platinum-plus-3.html', 'products/platinum-plus.html', 'products/nmn.html',
+    'products/nmn-plus.html', 'products/therapy.html', 'products/phytogreen.html',
+    'products/phytocell-serum.html', 'products/wonder-cream.html',
+    'cart.html', 'order-success.html',
+]
 
 TEXT_ATTRS = ('alt', 'aria-label', 'title', 'placeholder', 'data-video-title', 'data-gallery')
 META_KEYS = ('description', 'og:title', 'og:description', 'og:image:alt',
@@ -90,8 +98,13 @@ def attr_texts(tag):
     return out
 
 
+PUNCT = {'.': '。', ',': '，', ':': '：', '!': '！', '?': '？', ').': '）。', ')': '）'}
+
+
 def translate_text(part, d, missing):
     core = norm(part)
+    if core in PUNCT:  # a lone full stop or comma after bold text or a link
+        return PUNCT[core]
     if not LETTERS.search(core):
         return part
     zh = d.get(core)

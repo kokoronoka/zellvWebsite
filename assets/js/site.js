@@ -15,6 +15,21 @@
   // ZH_PAGES:START
   const ZH_PAGES = [
     '/',
+    '/products/',
+    '/products/detoxification.html',
+    '/products/rejuvenation.html',
+    '/products/anti-ageing.html',
+    '/products/beauty.html',
+    '/products/platinum-plus-3.html',
+    '/products/platinum-plus.html',
+    '/products/nmn.html',
+    '/products/nmn-plus.html',
+    '/products/therapy.html',
+    '/products/phytogreen.html',
+    '/products/phytocell-serum.html',
+    '/products/wonder-cream.html',
+    '/cart.html',
+    '/order-success.html',
   ];
   // ZH_PAGES:END
   const pagePath = (path) => '/' + String(path).replace(/^\//, '').split('#')[0].replace(/index\.html$/, '');

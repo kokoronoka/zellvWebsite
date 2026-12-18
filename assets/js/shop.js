@@ -8,7 +8,14 @@
   if (!SHOP) return;
 
   const SITE_ROOT = new URL('../../', document.currentScript.src).pathname;
-  const u = (path) => SITE_ROOT + String(path).replace(/^\//, '');
+  // Language helpers from site.js: t('English', '中文'); u() keeps Chinese pages linking inside /zh/
+  const I18N = (window.ZV && window.ZV.i18n) || { lang: 'en', t: (en) => en };
+  const t = I18N.t;
+  const ZH = I18N.lang === 'zh';
+  const u = I18N.url || ((path) => SITE_ROOT + String(path).replace(/^\//, ''));
+  // Product text in the page's language: products.js keeps Chinese under p.zh
+  const tx = (p, field) => (ZH && p.zh && p.zh[field]) || p[field];
+  const optLabel = (p, o) => (ZH && p.zh && p.zh.options && p.zh.options[o.id]) || o.label;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => `${SHOP.currencySymbol}${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const moneyShort = (n) => `${SHOP.currencySymbol}${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
@@ -18,7 +25,8 @@
   const product = (id) => PRODUCTS.find((p) => p.id === id);
   const option = (p, optId) => p && p.options.find((o) => o.id === optId);
   const fromPrice = (p) => Math.min(...p.options.map((o) => o.price));
-  const categoryLabel = (id) => (SHOP.categories.find((c) => c.id === id) || {}).label || '';
+  const catLabel = (c) => (ZH && c.zh) || c.label;
+  const categoryLabel = (id) => catLabel(SHOP.categories.find((c) => c.id === id) || { label: '' });
 
   /* ---------- Cart storage ---------- */
   const KEY = 'zv-cart';
@@ -64,23 +72,23 @@
   function card(p) {
     const multi = p.options.length > 1;
     const action = p.enquiryOnly
-      ? `<a class="btn btn-outline btn-sm" href="${u(p.url)}">Enquire</a>`
+      ? `<a class="btn btn-outline btn-sm" href="${u(p.url)}">${t('Enquire', '咨询')}</a>`
       : multi
-        ? `<a class="btn btn-outline btn-sm" href="${u(p.url)}">Choose Option</a>`
-        : `<button class="btn btn-primary btn-sm" type="button" data-quick-add="${esc(p.id)}">Add to Cart</button>`;
+        ? `<a class="btn btn-outline btn-sm" href="${u(p.url)}">${t('Choose Option', '选择规格')}</a>`
+        : `<button class="btn btn-primary btn-sm" type="button" data-quick-add="${esc(p.id)}">${t('Add to Cart', '加入购物车')}</button>`;
     const price = p.enquiryOnly
-      ? `<span class="price price-note">${esc(p.enquiryNote || 'By consultation')}</span>`
-      : `<span class="price">${multi ? '<small class="from">From</small>' : ''}${moneyShort(fromPrice(p))} <small>${SHOP.currency}</small></span>`;
+      ? `<span class="price price-note">${esc(tx(p, 'enquiryNote') || t('By consultation', '需预约咨询'))}</span>`
+      : `<span class="price">${multi ? `<small class="from">${t('From', '起')}</small>` : ''}${moneyShort(fromPrice(p))} <small>${SHOP.currency}</small></span>`;
     return `<article class="product-card shop-card" data-category="${esc(p.category)}">
       <a class="product-card-media${p.photo ? ' is-photo' : ''}" href="${u(p.url)}" tabindex="-1" aria-hidden="true">
-        ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}
+        ${p.badge ? `<span class="card-badge">${esc(tx(p, 'badge'))}</span>` : ''}
         <img src="${u(p.image)}" alt="" loading="lazy" width="600" height="600">
       </a>
       <div class="product-card-body">
         <p class="eyebrow">${esc(categoryLabel(p.category))}</p>
         <h3><a href="${u(p.url)}">${esc(p.shortName)}</a></h3>
-        <p class="tagline">${esc(p.tagline)}</p>
-        <p>${esc(p.summary)}</p>
+        <p class="tagline">${esc(tx(p, 'tagline'))}</p>
+        <p>${esc(tx(p, 'summary'))}</p>
         <div class="product-card-foot">${price}${action}</div>
       </div>
     </article>`;
@@ -91,16 +99,16 @@
       const cat = grid.dataset.productGrid;
       const exclude = (grid.dataset.exclude || '').split(' ');
       const list = PRODUCTS.filter((p) => (cat === 'all' || p.category === cat) && !exclude.includes(p.id));
-      grid.innerHTML = list.map(card).join('') || '<p>No products in this category yet.</p>';
+      grid.innerHTML = list.map(card).join('') || `<p>${t('No products in this category yet.', '此类别暂无产品。')}</p>`;
     });
 
     // Category filter chips (All Products page)
     document.querySelectorAll('[data-shop-filter]').forEach((bar) => {
       const grid = document.getElementById(bar.dataset.shopFilter);
-      const cats = [{ id: 'all', label: 'All Products' }, ...SHOP.categories];
+      const cats = [{ id: 'all', label: 'All Products', zh: '全部产品' }, ...SHOP.categories];
       bar.innerHTML = cats.map((c) => {
         const n = c.id === 'all' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === c.id).length;
-        return `<button class="filter-btn" type="button" data-cat="${c.id}" aria-pressed="${c.id === 'all'}">${esc(c.label)}<span class="count">${n}</span></button>`;
+        return `<button class="filter-btn" type="button" data-cat="${c.id}" aria-pressed="${c.id === 'all'}">${esc(catLabel(c))}<span class="count">${n}</span></button>`;
       }).join('');
       bar.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-cat]');
@@ -128,40 +136,40 @@
   // section: large photo, full description, highlights, options, quantity and Add to Cart.
   function showcase(p, i) {
     const multi = p.options.length > 1;
-    const highlights = (p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('');
-    const wa = `https://wa.me/6593822879?text=${encodeURIComponent(`Hi ZÉLL-V, I would like to enquire about ${p.shortName}`)}`;
+    const highlights = (tx(p, 'highlights') || []).map((h) => `<li>${esc(h)}</li>`).join('');
+    const wa = `https://wa.me/6593822879?text=${encodeURIComponent(t(`Hi ZÉLL-V, I would like to enquire about ${p.shortName}`, `您好 ZÉLL-V，我想咨询 ${p.shortName}`))}`;
     const buy = p.enquiryOnly
-      ? `<p class="price-note showcase-note">${esc(p.enquiryNote || 'Available by consultation')}</p>
+      ? `<p class="price-note showcase-note">${esc(tx(p, 'enquiryNote') || t('Available by consultation', '需预约咨询'))}</p>
          <div class="buy-row">
-           <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">Enquire on WhatsApp ${ICON('message')}</a>
+           <a class="btn btn-primary" href="${wa}" target="_blank" rel="noopener">${t('Enquire on WhatsApp', '通过 WhatsApp 咨询')} ${ICON('message')}</a>
          </div>`
-      : `<p class="price-lg"><span data-price>${money(p.options[0].price)}</span> <small>${SHOP.currency}${SHOP.shipping.freeDelivery ? ' · Free delivery' : ''}</small></p>
+      : `<p class="price-lg"><span data-price>${money(p.options[0].price)}</span> <small>${SHOP.currency}${SHOP.shipping.freeDelivery ? t(' · Free delivery', ' · 免运费') : ''}</small></p>
          ${multi ? '<fieldset class="options" data-options></fieldset>' : ''}
          <div>
-           <span class="field-label" id="qty-label-${esc(p.id)}">Quantity</span>
+           <span class="field-label" id="qty-label-${esc(p.id)}">${t('Quantity', '数量')}</span>
            <div class="buy-row">
              <div class="qty" role="group" aria-labelledby="qty-label-${esc(p.id)}">
-               <button type="button" data-qty-step="-1" aria-label="Decrease quantity">−</button>
-               <input type="number" value="1" min="1" max="99" inputmode="numeric" data-qty aria-label="Quantity">
-               <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+               <button type="button" data-qty-step="-1" aria-label="${t('Decrease quantity', '减少数量')}">−</button>
+               <input type="number" value="1" min="1" max="99" inputmode="numeric" data-qty aria-label="${t('Quantity', '数量')}">
+               <button type="button" data-qty-step="1" aria-label="${t('Increase quantity', '增加数量')}">+</button>
              </div>
-             <button class="btn btn-primary" type="button" data-add-to-cart>Add to Cart ${ICON('bag')}</button>
+             <button class="btn btn-primary" type="button" data-add-to-cart>${t('Add to Cart', '加入购物车')} ${ICON('bag')}</button>
            </div>
          </div>`;
     return `<article class="showcase-item reveal" id="${esc(p.id)}" data-showcase="${esc(p.id)}" aria-labelledby="sc-${esc(p.id)}">
       <div class="showcase-media${p.photo ? ' is-photo' : ''}">
-        ${p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}
+        ${p.badge ? `<span class="card-badge">${esc(tx(p, 'badge'))}</span>` : ''}
         <a href="${u(p.url)}" tabindex="-1" aria-hidden="true"><img src="${u(p.image)}" alt="${esc(p.name)}" loading="${i === 0 ? 'eager' : 'lazy'}" width="900" height="900" data-product-image></a>
       </div>
       <div class="showcase-body product-buy">
         <p class="eyebrow">${esc(categoryLabel(p.category))}</p>
         <h3 id="sc-${esc(p.id)}"><a href="${u(p.url)}">${esc(p.shortName)}</a></h3>
-        <p class="tagline">${esc(p.tagline)}</p>
-        <p class="showcase-desc">${esc(p.description || p.summary)}</p>
+        <p class="tagline">${esc(tx(p, 'tagline'))}</p>
+        <p class="showcase-desc">${esc(tx(p, 'description') || tx(p, 'summary'))}</p>
         ${highlights ? `<ul class="check-list">${highlights}</ul>` : ''}
         <div class="buy-box">
           ${buy}
-          <a class="link-arrow" href="${u(p.url)}">Full product details ${ICON('arrow')}</a>
+          <a class="link-arrow" href="${u(p.url)}">${t('Full product details', '查看产品详情')} ${ICON('arrow')}</a>
         </div>
       </div>
     </article>`;
@@ -170,7 +178,7 @@
   function initShowcases() {
     document.querySelectorAll('[data-product-showcase]').forEach((wrap) => {
       const list = PRODUCTS.filter((p) => p.category === wrap.dataset.productShowcase);
-      wrap.innerHTML = list.map(showcase).join('') || '<p>No products in this category yet.</p>';
+      wrap.innerHTML = list.map(showcase).join('') || `<p>${t('No products in this category yet.', '此类别暂无产品。')}</p>`;
       wrap.querySelectorAll('[data-showcase]').forEach((item) => {
         const p = product(item.dataset.showcase);
         if (!p.enquiryOnly) bindBuy(item, p, item.querySelector('[data-product-image]'));
@@ -190,15 +198,15 @@
 
     if (optWrap) {
       if (p.options.length > 1) {
-        optWrap.innerHTML = `<legend class="field-label">Choose option</legend>` + p.options.map((o, i) => `
+        optWrap.innerHTML = `<legend class="field-label">${t('Choose option', '选择规格')}</legend>` + p.options.map((o, i) => `
           <label class="option-card">
             <input type="radio" name="option-${esc(p.id)}" value="${esc(o.id)}" ${i === 0 ? 'checked' : ''}>
-            <span class="option-body"><span class="option-label">${esc(o.label)}</span><span class="option-price">${money(o.price)}</span></span>
+            <span class="option-body"><span class="option-label">${esc(optLabel(p, o))}</span><span class="option-price">${money(o.price)}</span></span>
           </label>`).join('');
         optWrap.addEventListener('change', (e) => {
           current = option(p, e.target.value);
           render();
-          if (imgEl) { imgEl.src = u(current.image || p.image); imgEl.alt = `${p.name} – ${current.label}`; }
+          if (imgEl) { imgEl.src = u(current.image || p.image); imgEl.alt = `${p.name} – ${optLabel(p, current)}`; }
         });
       } else optWrap.remove();
     }
@@ -233,8 +241,8 @@
     drawer.className = 'cart-drawer';
     drawer.setAttribute('aria-labelledby', 'drawer-title');
     drawer.innerHTML = `
-      <div class="drawer-head"><h2 id="drawer-title">Your Cart</h2>
-        <button class="icon-btn" type="button" data-close-drawer aria-label="Close cart">${ICON('x')}</button></div>
+      <div class="drawer-head"><h2 id="drawer-title">${t('Your Cart', '购物车')}</h2>
+        <button class="icon-btn" type="button" data-close-drawer aria-label="${t('Close cart', '关闭购物车')}">${ICON('x')}</button></div>
       <div class="drawer-body" data-drawer-lines></div>
       <div class="drawer-foot" data-drawer-foot></div>`;
     document.body.appendChild(drawer);
@@ -248,17 +256,17 @@
       <a class="cart-thumb" href="${u(l.product.url)}"><img src="${u(l.opt.image || l.product.image)}" alt="" width="96" height="96"></a>
       <div class="cart-info">
         <a class="cart-name" href="${u(l.product.url)}">${esc(l.product.shortName)}</a>
-        ${l.product.options.length > 1 ? `<span class="cart-option">${esc(l.opt.label)}</span>` : ''}
-        <span class="cart-unit">${money(l.unit)}${compact ? '' : ' each'}</span>
-        <div class="qty qty-sm" role="group" aria-label="Quantity for ${esc(l.product.shortName)}">
-          <button type="button" data-line-step="-1" aria-label="Decrease quantity">−</button>
+        ${l.product.options.length > 1 ? `<span class="cart-option">${esc(optLabel(l.product, l.opt))}</span>` : ''}
+        <span class="cart-unit">${money(l.unit)}${compact ? '' : t(' each', ' / 件')}</span>
+        <div class="qty qty-sm" role="group" aria-label="${t(`Quantity for ${esc(l.product.shortName)}`, `${esc(l.product.shortName)} 的数量`)}">
+          <button type="button" data-line-step="-1" aria-label="${t('Decrease quantity', '减少数量')}">−</button>
           <span aria-live="polite">${l.qty}</span>
-          <button type="button" data-line-step="1" aria-label="Increase quantity">+</button>
+          <button type="button" data-line-step="1" aria-label="${t('Increase quantity', '增加数量')}">+</button>
         </div>
       </div>
       <div class="cart-line-end">
         <span class="cart-line-total">${money(l.total)}</span>
-        <button class="cart-remove" type="button" data-line-remove aria-label="Remove ${esc(l.product.shortName)}">Remove</button>
+        <button class="cart-remove" type="button" data-line-remove aria-label="${t(`Remove ${esc(l.product.shortName)}`, `移除 ${esc(l.product.shortName)}`)}">${t('Remove', '移除')}</button>
       </div>
     </li>`;
   }
@@ -275,15 +283,15 @@
   }
   function renderDrawer() {
     if (!drawer) return;
-    const lines = readCart(), t = totals(lines);
+    const lines = readCart(), tot = totals(lines);
     drawer.querySelector('[data-drawer-lines]').innerHTML = lines.length
       ? `<ul class="cart-lines">${detailed(lines).map((l) => lineHTML(l, true)).join('')}</ul>`
-      : `<div class="cart-empty"><p>Your cart is empty.</p><a class="link-arrow" href="${u('/products/')}">Browse Products</a></div>`;
+      : `<div class="cart-empty"><p>${t('Your cart is empty.', '您的购物车是空的。')}</p><a class="link-arrow" href="${u('/products/')}">${t('Browse Products', '浏览产品')}</a></div>`;
     drawer.querySelector('[data-drawer-foot]').innerHTML = lines.length ? `
-      <div class="summary-row"><span>Subtotal (${t.count} ${t.count === 1 ? 'item' : 'items'})</span><strong>${money(t.subtotal)}</strong></div>
-      <p class="drawer-note">Prices in ${SHOP.currency}. ${t.free ? 'Free delivery. Payment' : 'Shipping and payment'} on the next step.</p>
-      <a class="btn btn-primary" href="${u('/cart.html')}">View Cart &amp; Checkout</a>
-      <button class="btn btn-outline" type="button" data-close-drawer>Continue Shopping</button>` : '';
+      <div class="summary-row"><span>${t(`Subtotal (${tot.count} ${tot.count === 1 ? 'item' : 'items'})`, `小计（${tot.count} 件）`)}</span><strong>${money(tot.subtotal)}</strong></div>
+      <p class="drawer-note">${t(`Prices in ${SHOP.currency}. ${tot.free ? 'Free delivery. Payment' : 'Shipping and payment'} on the next step.`, `价格以${SHOP.currency === 'USD' ? '美元' : SHOP.currency}计。${tot.free ? '免运费，下一步付款。' : '下一步确认运费并付款。'}`)}</p>
+      <a class="btn btn-primary" href="${u('/cart.html')}">${t('View Cart &amp; Checkout', '查看购物车并结账')}</a>
+      <button class="btn btn-outline" type="button" data-close-drawer>${t('Continue Shopping', '继续购物')}</button>` : '';
   }
   function openDrawer() {
     if (!drawer) buildDrawer();
@@ -303,17 +311,17 @@
     bindLineControls(linesEl);
 
     const render = () => {
-      const lines = readCart(), t = totals(lines);
+      const lines = readCart(), tot = totals(lines);
       page.classList.toggle('is-empty', !lines.length);
       linesEl.innerHTML = lines.length
         ? `<ul class="cart-lines">${detailed(lines).map((l) => lineHTML(l, false)).join('')}</ul>`
-        : `<div class="cart-empty cart-empty-lg">${ICON('bag')}<h2>Your cart is empty</h2><p>Discover ZÉLL-V cellular therapy products.</p><a class="btn btn-primary" href="${u('/products/')}">Shop Products</a></div>`;
-      const shippingText = t.shipping ? money(t.shipping) : (t.free || SHOP.shipping.flatFee ? 'Free' : 'To be confirmed');
+        : `<div class="cart-empty cart-empty-lg">${ICON('bag')}<h2>${t('Your cart is empty', '您的购物车是空的')}</h2><p>${t('Discover ZÉLL-V cellular therapy products.', '探索 ZÉLL-V 细胞疗法产品。')}</p><a class="btn btn-primary" href="${u('/products/')}">${t('Shop Products', '选购产品')}</a></div>`;
+      const shippingText = tot.shipping ? money(tot.shipping) : (tot.free || SHOP.shipping.flatFee ? t('Free', '免运费') : t('To be confirmed', '待确认'));
       summaryEl.innerHTML = `
-        <div class="summary-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
-        <div class="summary-row"><span>Shipping</span><span>${shippingText}</span></div>
-        <div class="summary-row summary-total"><span>Total</span><strong>${money(t.total)} <small>${SHOP.currency}</small></strong></div>
-        ${SHOP.shipping.note && !t.free ? `<p class="drawer-note">${esc(SHOP.shipping.note)}</p>` : ''}`;
+        <div class="summary-row"><span>${t('Subtotal', '小计')}</span><span>${money(tot.subtotal)}</span></div>
+        <div class="summary-row"><span>${t('Shipping', '运费')}</span><span>${shippingText}</span></div>
+        <div class="summary-row summary-total"><span>${t('Total', '总计')}</span><strong>${money(tot.total)} <small>${SHOP.currency}</small></strong></div>
+        ${SHOP.shipping.note && !tot.free ? `<p class="drawer-note">${esc(t(SHOP.shipping.note, SHOP.shipping.noteZh))}</p>` : ''}`;
       checkoutEl.hidden = !lines.length;
     };
     render();
@@ -331,7 +339,7 @@
     const s = document.createElement('script');
     s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(SHOP.paypalClientId)}&currency=${SHOP.currency}&intent=capture&components=buttons`;
     s.onload = () => renderPayPal(target, status);
-    s.onerror = () => { status.textContent = 'PayPal could not be loaded. Please check your connection or contact us to order.'; };
+    s.onerror = () => { status.textContent = t('PayPal could not be loaded. Please check your connection or contact us to order.', '无法加载 PayPal。请检查网络连接，或联系我们下单。'); };
     document.head.appendChild(s);
   }
   function renderPayPal(target, status) {
@@ -339,14 +347,14 @@
     window.paypal.Buttons({
       style: { layout: 'vertical', color: 'black', shape: 'rect', label: 'checkout', height: 48 },
       createOrder: (data, actions) => {
-        const lines = detailed(readCart()), t = totals(readCart());
+        const lines = detailed(readCart()), tot = totals(readCart());
         if (!lines.length) throw new Error('Cart is empty');
         const amt = (v) => ({ currency_code: SHOP.currency, value: v.toFixed(2) });
         return actions.order.create({
           intent: 'CAPTURE',
           purchase_units: [{
             description: 'ZÉLL-V online order',
-            amount: { ...amt(t.total), breakdown: { item_total: amt(t.subtotal), shipping: amt(t.shipping) } },
+            amount: { ...amt(tot.total), breakdown: { item_total: amt(tot.subtotal), shipping: amt(tot.shipping) } },
             items: lines.map((l) => ({
               name: `${l.product.shortName}${l.product.options.length > 1 ? ` – ${l.opt.label}` : ''}`.slice(0, 127),
               sku: `${l.id}:${l.option}`,
@@ -359,19 +367,19 @@
         });
       },
       onApprove: (data, actions) => actions.order.capture().then((order) => {
-        const t = totals(readCart());
+        const tot = totals(readCart());
         try {
           sessionStorage.setItem('zv-last-order', JSON.stringify({
-            id: order.id, total: t.total, currency: SHOP.currency,
+            id: order.id, total: tot.total, currency: SHOP.currency,
             name: order.payer?.name?.given_name || '', email: order.payer?.email_address || '',
           }));
         } catch (e) { /* ignore */ }
         writeCart([]);
         location.href = u('/order-success.html');
       }),
-      onError: () => { status.textContent = 'Something went wrong with PayPal. Your cart is saved, so please try again or contact us.'; },
-      onCancel: () => { status.textContent = 'Payment cancelled. Your cart is still saved.'; },
-    }).render(target).catch(() => { status.textContent = 'PayPal could not be displayed. Please contact us to complete your order.'; });
+      onError: () => { status.textContent = t('Something went wrong with PayPal. Your cart is saved, so please try again or contact us.', 'PayPal 出现问题。您的购物车已保存，请重试或联系我们。'); },
+      onCancel: () => { status.textContent = t('Payment cancelled. Your cart is still saved.', '付款已取消。您的购物车仍已保存。'); },
+    }).render(target).catch(() => { status.textContent = t('PayPal could not be displayed. Please contact us to complete your order.', '无法显示 PayPal。请联系我们完成订单。'); });
   }
 
   /* ---------- Order success page ---------- */

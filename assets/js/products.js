@@ -14,6 +14,9 @@
    photo: true  – the image is a photograph, so it fills its frame instead of sitting on white
    enquiryOnly  – no price or cart; visitors are asked to enquire on WhatsApp
    enquiryNote  – optional text shown instead of a price for enquiryOnly products (default: "By consultation")
+   zh           – Chinese (Simplified) text for the /zh/ pages: tagline, summary, description,
+                  highlights, badge, enquiryNote and option labels (options: { optionId: '中文' }).
+                  Anything missing falls back to the English text.
    ========================================================================== */
 window.ZV_SHOP = {
   currency: 'USD',
@@ -29,13 +32,14 @@ window.ZV_SHOP = {
     flatFee: 0,               // e.g. 15 for a $15 flat fee
     freeOver: null,           // e.g. 500 for free shipping on orders of $500 or more
     note: 'Shipping details will be confirmed by our team after your order.',
+    noteZh: '下单后，我们的团队将与您确认配送详情。',
   },
 
   categories: [
-    { id: 'detoxification', label: 'Detoxification', href: '/products/detoxification.html' },
-    { id: 'rejuvenation', label: 'Rejuvenation', href: '/products/rejuvenation.html' },
-    { id: 'anti-ageing', label: 'Anti-Ageing', href: '/products/anti-ageing.html' },
-    { id: 'beauty', label: 'Beauty', href: '/products/beauty.html' },
+    { id: 'detoxification', label: 'Detoxification', zh: '排毒净化', href: '/products/detoxification.html' },
+    { id: 'rejuvenation', label: 'Rejuvenation', zh: '焕活', href: '/products/rejuvenation.html' },
+    { id: 'anti-ageing', label: 'Anti-Ageing', zh: '抗衰老', href: '/products/anti-ageing.html' },
+    { id: 'beauty', label: 'Beauty', zh: '美容护肤', href: '/products/beauty.html' },
   ],
 };
 
@@ -62,6 +66,18 @@ window.ZV_PRODUCTS = [
       { id: '45-softgels', label: 'Limited Edition 45 Softgels Pack', price: 410, image: '/assets/images/products/pp3-45-pack.webp' },
       { id: '6-free-1', label: '6 Free 1 Exclusive Set', price: 2460, image: '/assets/images/products/pp3-6free1.webp' },
     ],
+    zh: {
+      tagline: '每日活力之源。',
+      summary: '三重萃取羊胎盘，融合印加果籽油、葡萄籽油与番茄红素，每日一粒软胶囊。',
+      description: '羊胎盘经三重萃取工艺浓缩，融合印加果籽油、葡萄籽油与番茄红素。每日一粒软胶囊，帮助维持日常活力。',
+      highlights: [
+        '三重萃取羊胎盘，浓缩比例 120:1',
+        '含印加果籽油、葡萄籽油与番茄红素',
+        '富含 Omega 3、6 与 9',
+        '每日一粒植物性软胶囊',
+      ],
+      options: { single: '单盒装（30 粒软胶囊）', 'travel-pack': '旅行装（10 粒软胶囊）', '45-softgels': '限量版 45 粒软胶囊装', '6-free-1': '买 6 送 1 尊享套装' },
+    },
   },
   {
     id: 'platinum-plus',
@@ -83,6 +99,18 @@ window.ZV_PRODUCTS = [
       { id: 'single', label: 'Single Box', price: 380, image: '/assets/images/products/pp-box.webp' },
       { id: '6-free-1', label: '6 Free 1 Set', price: 2280, image: '/assets/images/products/pp-6free1.webp' },
     ],
+    zh: {
+      tagline: '为细胞注入活力',
+      summary: '蕴含 30,000mg 新鲜胎盘萃取，减少细胞退化，帮助肌肤细胞更好地修复。',
+      description: '这款青春焕活口服保健品蕴含 30,000mg 新鲜胎盘萃取，减少细胞退化，促使肌肤细胞更好地修复。每日一粒胶囊，修复细胞，焕发身体活力，肌肤明显更柔嫩、更有光彩。',
+      highlights: [
+        '600mg 活性成分，取自 30,000mg 新鲜羊胎盘',
+        '含葡萄籽油与鲨鱼肝油',
+        '先进胶囊包覆技术，充分吸收',
+        '每日 1–2 粒胶囊',
+      ],
+      options: { single: '单盒装', '6-free-1': '买 6 送 1 套装' },
+    },
   },
   {
     id: 'nmn',
@@ -101,6 +129,18 @@ window.ZV_PRODUCTS = [
     url: '/products/nmn.html',
     image: '/assets/images/products/nmn-box.webp',
     options: [{ id: 'single', label: 'Single Box', price: 555 }],
+    zh: {
+      tagline: '重设年龄，永远 25 岁',
+      summary: 'NMN、白藜芦醇、Memophenol 与虾青素，以精准的四重抗衰老方案，从根源对抗衰老。',
+      description: 'ZÉLL-V NMN 以 NMN、白藜芦醇、Memophenol® 与虾青素的精准配方研制，通过促进 DNA 修复，减少端粒损伤、炎症与自由基损伤，逆转衰老，同时增强认知与器官功能，助您活出最佳人生。',
+      highlights: [
+        '每粒胶囊含 500mg 四种成分萃取物',
+        '支持 DNA 修复，减少端粒损伤',
+        '强效抗氧化与抗炎保护',
+        '增强认知与器官功能',
+      ],
+      options: { single: '单盒装' },
+    },
   },
   {
     id: 'nmn-plus',
@@ -120,6 +160,19 @@ window.ZV_PRODUCTS = [
     image: '/assets/images/products/nmn-plus.webp',
     badge: 'New',
     options: [{ id: 'single', label: 'Single Bottle (60 capsules)', price: 950 }],
+    zh: {
+      tagline: '瑞士长寿科学',
+      summary: '完整的瑞士制造长寿配方：Longevir® NMN、反式白藜芦醇、Sharp-PS® Green 与 AstaReal® 虾青素。',
+      description: '如果年龄增长不代表放慢脚步呢？ZÉLL-V NMN Plus 在瑞士研制与生产，将四种优质注册商标成分融合于一个协同配方中，帮助恢复 NAD⁺ 水平，保护细胞免受氧化压力，由内而外支持健康老化。',
+      highlights: [
+        '在瑞士 SwissMedic 认可的工厂制造',
+        'Longevir® NMN，纯度逾 99%，帮助恢复 NAD⁺ 水平',
+        '含反式白藜芦醇、Sharp-PS® Green 与 AstaReal® 虾青素',
+        '60 粒胶囊，以 Miron® 紫光玻璃瓶盛装，足够一个月每日服用',
+      ],
+      badge: '新品',
+      options: { single: '单瓶装（60 粒胶囊）' },
+    },
   },
   {
     id: 'therapy',
@@ -140,6 +193,17 @@ window.ZV_PRODUCTS = [
     photo: true,
     enquiryOnly: true,
     options: [],
+    zh: {
+      tagline: '全面焕活肌肤',
+      summary: '干细胞再生疗法，焕活健康、美丽与青春。需预约咨询。',
+      description: 'ZÉLL-V 干细胞再生疗法以先进的干细胞技术焕活健康、美丽与青春，促进肌肤焕新、活力与整体健康。',
+      highlights: [
+        '干细胞再生疗法',
+        'S.P.A. 全面肌肤系统疗法的核心',
+        '焕新肌肤，展现年轻光彩',
+        '需预约咨询',
+      ],
+    },
   },
   {
     id: 'phytogreen',
@@ -161,6 +225,18 @@ window.ZV_PRODUCTS = [
       { id: 'single', label: 'Single Box (30 softgels)', price: 230 },
       { id: 'travel-pack', label: 'Travel Pack (10 softgels)', price: 107.91 },
     ],
+    zh: {
+      tagline: '细胞营养，经研究精炼',
+      summary: '植物性保健品，每日一粒软胶囊含 350mg 美国农业部（USDA）有机认证 AFA 淡水微藻萃取物。',
+      description: '要让身体保持活力、强韧与年轻，细胞需要真正能吸收的全食物营养。每日一粒软胶囊，为您打好基础。',
+      highlights: [
+        '每粒软胶囊含 350mg 美国农业部（USDA）有机认证 AFA 萃取物',
+        '采自美国俄勒冈州上克拉马斯湖富含矿物质的水域',
+        '与瑞士、德国及新西兰科学家共同研发',
+        '每日一粒植物性软胶囊',
+      ],
+      options: { single: '单盒装（30 粒软胶囊）', 'travel-pack': '旅行装（10 粒软胶囊）' },
+    },
   },
   {
     id: 'phytocell-serum',
@@ -184,6 +260,20 @@ window.ZV_PRODUCTS = [
       { id: 'serum', label: 'PhytoCell Serum 30ml', price: 170, image: '/assets/images/products/serum.webp' },
       { id: 'serum-cream-set', label: 'PhytoCell Serum 30ml + Wonder Cream 30ml Set', price: 300, image: '/assets/images/products/serum-cream-set.webp' },
     ],
+    zh: {
+      tagline: '细致皱纹的青春活化精华',
+      summary: '抗老精华，含植物来源外泌体、仿生肽技术与多重玻尿酸保湿复合物。',
+      description: 'ZÉLL-V PLUS PhytoCell 精华是一款多维度抗老精华，针对的不只是干燥问题。其先进配方结合植物来源外泌体、CADD 设计的仿生肽技术、棕榈酰三肽-5 与多重玻尿酸保湿复合物，帮助淡化表情纹的外观，改善紧致度与弹性，恢复饱满、透亮的肤色。',
+      highlights: [
+        'Exo³ 复合物，取自人参、番茄与马齿苋，支持肌肤焕新与强韧',
+        'NeuroLift CADD 设计的仿生肽技术，帮助抚平表情纹、改善紧致度',
+        '棕榈酰三肽-5，支持肌肤自然生成胶原蛋白',
+        '多重玻尿酸保湿复合物，层层补水，肌肤看起来更饱满',
+        '轻盈质地，快速吸收，早晚皆可使用',
+        '搭配 Wonder Cream，日间焕新与防护更完整',
+      ],
+      options: { serum: 'PhytoCell 精华 30ml', 'serum-cream-set': 'PhytoCell 精华 30ml + Wonder Cream 30ml 套装' },
+    },
   },
   {
     id: 'wonder-cream',
@@ -204,5 +294,19 @@ window.ZV_PRODUCTS = [
     url: '/products/wonder-cream.html',
     image: '/assets/images/products/wonder-cream.webp',
     options: [{ id: 'single', label: 'Wonder Cream 30ml', price: 130 }],
+    zh: {
+      tagline: '抗老护肤防护 SPF 50',
+      summary: '三合一日间护肤方案：SPF 50 PA+++ 防晒、环境防护与随肤色调节的完美妆效。',
+      description: 'ZÉLL-V GREEN Wonder Cream 是一款三合一日间护肤方案，结合 SPF 50 PA+++ 防晒、环境防护与随肤色调节的完美妆效。轻盈防水配方自然融入肌肤，荷荷巴籽油帮助全天保持滋润舒适。',
+      highlights: [
+        'SPF 50 PA+++ 广谱防护，抵御 UVA 与 UVB',
+        'BlueShield 复合物，帮助减少与蓝光照射相关的氧化压力',
+        'Infra-fense，帮助肌肤抵御红外线与环境热压力',
+        '随肤色调节的色素，肤色看起来更均匀，淡化瑕疵外观',
+        '荷荷巴籽油滋养肌肤屏障，避免干燥紧绷',
+        '防水轻盈配方，自然光泽妆效',
+      ],
+      options: { single: 'Wonder Cream 30ml' },
+    },
   },
 ];
