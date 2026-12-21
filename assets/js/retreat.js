@@ -9,8 +9,10 @@
      While it is empty, the form asks visitors to send their details on WhatsApp instead.
      ========================================================== */
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxvl7_KS66_wnYSkgeuCZp6zXyOxX6RkbTYaM2c7HltjgjyiC6AaXMgQvfSQGAjTt3W/exec';
-  const WHATSAPP = '6593822879';
-  const EMAIL = 'enquiry@zell-v.com';
+  // The /sg/ and /my/ pages use their local contact details from regions/regions.json instead
+  const CONTACT = (window.ZV && window.ZV.i18n && window.ZV.i18n.contact) || {};
+  const WHATSAPP = CONTACT.whatsapp || '6593822879';
+  const EMAIL = CONTACT.email || 'enquiry@zell-v.com';
   /* ========================================================== */
 
   const svg = (name) => `<svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${name}"/></svg>`;

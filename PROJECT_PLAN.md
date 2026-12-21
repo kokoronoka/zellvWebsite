@@ -22,9 +22,10 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 | Retreat form | Submissions go to Google Sheets (via Google Apps Script) |
 | Inquiry | Floating WhatsApp button on every page: **+65 9382 2879** (zell-v.com number) |
 | Content source | **Global zell-v.com**, not my.zell-v.com. Keep its content and information; redesign the layout. |
-| Language | English only |
+| Language | English and Simplified Chinese (international site); English only on /sg/ and /my/ |
+| Regions | International at the root (default), Singapore at `/sg/`, Malaysia at `/my/`. Visitors choose; nothing redirects automatically (owner, 2026-12-21) |
 | New products | Owner will add them later |
-| Currency | USD for now, using the old shop prices |
+| Currency | International: USD, using the old shop prices. Singapore: SGD, using the sg.zell-v.com shop prices. Malaysia: enquiry only, no prices. |
 | ZÉLL-V® Therapy | Enquiry only, not sold in the cart |
 | Design | A. Luxury Editorial: ivory and black with gold accents, Cormorant Garamond headings, Outfit body text. Rules in `design-system/zell-v/MASTER.md` |
 | Payment | PayPal, HTML only (option B). The browser sends the amount, so check each order amount in PayPal before shipping. |
@@ -114,6 +115,22 @@ Two languages: English at the root, Chinese copies in `/zh/` (owner, 2026-12-18:
   4. `python tools/build_zh.py build` rebuilds every `/zh/` page.
   To fix a Chinese wording, edit it in `i18n/zh.json` and run the build. To add a page, add it to `PAGES` in `tools/build_zh.py`.
 
+## Singapore (/sg/) and Malaysia (/my/) sites
+Based on the owner's "Singapore vs Malaysia Website Comparison" PDF (2026-12-21). Local contact details, SGD prices and delivery terms come from the live sg.zell-v.com and my.zell-v.com.
+- [x] Region chooser (International / Singapore / Malaysia) in the header, mobile menu and footer. It opens the same page in the other region, or that region's home page if the page isn't there.
+- [x] Own home page, menu, footer and contact details for each region
+- [x] Singapore: shop in SGD with its own cart; order is learn, benefits, buy or book an appointment; 7 questions and answers. Products without a published SGD price (NMN Plus, Wonder Cream on its own) show "Enquire for price". ZÉLL-V Therapy and the two articles about Malaysia are left out.
+- [x] Malaysia: enquiry only (no prices, cart or Terms page); individual product sections, wellness services, doctors with their specialties, articles
+- [ ] Owner to confirm the SGD prices, the prices missing for Singapore, and both sets of contact details
+- [ ] Owner to choose the Singapore headline. The PDF's "Stimulate Intra-Cellular Repair & Rejuvenation" was not used, because the PDF's own review list marks cellular repair claims as high priority.
+- [ ] Compliance review of inner pages. They share the international text, so the claims still under HSA review also appear in `/sg/` and `/my/`.
+- **Do not edit files in `/sg/` or `/my/` by hand.** They are built from the English pages:
+  - Contact details and pages left out: `regions/regions.json`
+  - Home pages: `regions/sg-home.html`, `regions/my-home.html`
+  - Singapore prices: `sgd` in `assets/js/products.js`
+  - Menus: `NAV_SG` and `NAV_MY` in `assets/js/site.js`
+  - After any change to a page or these files, run `python tools/build.py` (rebuilds `/zh/`, `/sg/` and `/my/`).
+
 ## Phase 5 — Global Presence / Business Associate
 Keep the overall content and restructure the design.
 - [x] Global Presence / Business page (`global-presence.html`), redesigned on 2026-10-23 with the same building blocks as the other inner pages: photo banner, interactive map with 7 regions (edit `REGIONS` in `assets/js/global.js`), opportunity figures and quote, business model cards, activity and centre photo grids, press features, a retreat-style partner form (sends via WhatsApp), and Continue Exploring links.
@@ -133,18 +150,11 @@ zell-v.com has no articles, so use the articles from my.zell-v.com (owner approv
 ## Phase 8 — Launch
 - [ ] **Remove the staging noindex tag** from every page: delete the `<meta name="robots" content="noindex, nofollow">` line and the comment above it (search the project for `name="robots"`). While it is there, Google will not index the site.
 - [ ] Canonical links, `og:image` and JSON-LD already point to https://zell-v.com, which is correct for launch. On the GitHub Pages staging copy, link previews and SEO tools therefore show zell-v.com, not staging. Check them again after the domain switch.
-- [ ] **hreflang links on all three sites** (zell-v.com, sg.zell-v.com, my.zell-v.com). They tell Google which site to show in which country, so the three don't compete as duplicates. The SG and MY site owners must add the same tags on their side: Google ignores the tags unless every site links back to the others.
-  - Add the tags to the `<head>` of every page that exists on more than one site. Each page lists every version of itself, including its own URL, plus an `x-default` pointing to the global page:
-    ```html
-    <link rel="alternate" hreflang="en" href="https://zell-v.com/">
-    <link rel="alternate" hreflang="en-SG" href="https://sg.zell-v.com/">
-    <link rel="alternate" hreflang="en-MY" href="https://my.zell-v.com/">
-    <link rel="alternate" hreflang="x-default" href="https://zell-v.com/">
-    ```
-  - zell-v.com pages already list their Chinese copy (`hreflang="zh-Hans"`, built by `tools/build_zh.py`). Add the SG and MY links next to those, on both the English and Chinese pages; the easiest place is `hreflang_block()` in the build script.
-  - Match pages one to one (for example Platinum Plus on each site). A page that exists on only one site gets no hreflang tags.
-  - Build a table of matching URLs across the three sites first, then add the same set of tags on all three.
-  - After launch, check in Google Search Console that the hreflang tags show no errors.
+- [x] hreflang links between the international, Singapore, Malaysia and Chinese versions of each page (added by `python tools/build.py`)
+- [ ] After launch, check in Google Search Console that the hreflang tags show no errors
+- [ ] Turn off the automatic country redirect on zell-v.com, which now sends Malaysian visitors to another site. The international site must open by default.
+- [ ] Redirect the old sg.zell-v.com and my.zell-v.com pages to the matching `/sg/` and `/my/` pages
+- [ ] Do not upload `tools/`, `i18n/`, `regions/`, `_content/` or `design-system/` to the live server
 - [ ] Redeploy the Google Apps Script (integrations/google-sheets-retreat-form.gs) as a new version, so Business Associate enquiries get their own tab and no-JavaScript posts get a thank-you page
 - [ ] Test on mobile and desktop
 - [ ] SEO: meta tags, sitemap.xml, redirects from old URLs

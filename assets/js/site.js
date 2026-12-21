@@ -39,10 +39,76 @@
     '/order-success.html',
   ];
   // ZH_PAGES:END
+
+  // Regional sites: /sg/ (Singapore) and /my/ (Malaysia), built by tools/build_regions.py.
+  // Every other page is the international site, which is the default. Nothing redirects
+  // automatically: visitors choose a region from the header, mobile menu or footer.
+  // The block below is copied from regions/regions.json by the build. Edit that file, not this block.
+  // REGIONS:START
+  const REGIONS = {
+    "sg": {
+      "name": "Singapore",
+      "nameZh": "新加坡",
+      "short": "SG",
+      "shop": true,
+      "contact": {
+        "company": "ZÉLL-V @ NAC",
+        "address": "391 Orchard Road, Ngee Ann City Podium Block, #05-15B, Singapore 238872",
+        "hours": "Monday to Saturday, 10am to 8pm",
+        "phone": "+65 6736 3588",
+        "whatsapp": "6581389438",
+        "whatsappText": "+65 8138 9438",
+        "email": "zvsingapore@zell-v.com"
+      },
+      "instagram": "https://www.instagram.com/zellvsg/",
+      "exclude": [
+        "/products/therapy.html",
+        "/articles/the-rise-of-anti-ageing-supplements-in-malaysia.html",
+        "/articles/what-is-sheep-placenta-and-why-is-it-popular-in-malaysia.html"
+      ]
+    },
+    "my": {
+      "name": "Malaysia",
+      "nameZh": "马来西亚",
+      "short": "MY",
+      "shop": false,
+      "contact": {
+        "company": "Ruyi Trading Sdn Bhd (725723-V)",
+        "address": "No. 30A, Menara Ruyi, Lorong Kapar, Jalan 2/87G, Off Jalan Syed Putra, 58000 Kuala Lumpur, Malaysia",
+        "phone": "+603-2273 6699",
+        "whatsapp": "60126975533",
+        "whatsappText": "+60 12-697 5533",
+        "email": "enquiry@zell-v.com"
+      },
+      "instagram": "https://www.instagram.com/zellvmy/",
+      "exclude": [
+        "/cart.html",
+        "/order-success.html",
+        "/terms.html"
+      ]
+    }
+  };
+  // REGIONS:END
+  const REGION = document.documentElement.dataset.region || '';
+  const REGIONAL = REGIONS[REGION] || null;
   const pagePath = (path) => '/' + String(path).replace(/^\//, '').split('#')[0].replace(/index\.html$/, '');
   const hasZh = (path) => ZH_PAGES.includes(pagePath(path));
-  // Site URL for a path. On Chinese pages, links to pages that have a Chinese copy stay in /zh/.
-  const u = (path) => SITE_ROOT + (LANG === 'zh' && hasZh(path) ? 'zh/' : '') + String(path).replace(/^\//, '');
+  // Is this path a page (not an image or PDF) that exists on the given regional site?
+  const inRegion = (code, path) => /(\/|\.html)$/.test(pagePath(path)) && !REGIONS[code].exclude.includes(pagePath(path));
+  // Site URL for a path. Links stay inside the current region or language when the page exists there.
+  const u = (path) => {
+    const folder = REGIONAL ? (inRegion(REGION, path) ? `${REGION}/` : '') : LANG === 'zh' && hasZh(path) ? 'zh/' : '';
+    return SITE_ROOT + folder + String(path).replace(/^\//, '');
+  };
+  // This page's path without its region or language folder, e.g. "/products/nmn.html"
+  const basePath = () => ('/' + location.pathname.slice(SITE_ROOT.length)).replace(/^\/(zh|sg|my)\//, '/');
+  // The same page on another regional site ('' = international). Falls back to that site's home page.
+  function regionUrl(code) {
+    if (code === REGION) return location.pathname + location.hash;
+    const path = basePath();
+    if (!code) return SITE_ROOT + path.slice(1);
+    return `${SITE_ROOT}${code}/${inRegion(code, path) ? path.slice(1) : ''}`;
+  }
   // The same page in the other language (the home page if it has no copy)
   function otherLangUrl() {
     let rel = '/' + location.pathname.slice(SITE_ROOT.length);
@@ -55,7 +121,7 @@
      Write links starting with "/" (e.g. "/about/brand-story.html"). They are automatically
      rewritten to match wherever the site is hosted (domain root or a subfolder).
      ========================================================== */
-  const NAV = [
+  const NAV_INTERNATIONAL = [
     {
       label: 'About', zh: '关于我们',
       children: [
@@ -81,7 +147,66 @@
     { label: 'Articles', zh: '健康文章', href: '/articles/' },
   ];
 
-  const CONTACT = {
+  // Singapore menu: learn, see the benefits, then shop or book an appointment
+  const NAV_SG = [
+    {
+      label: 'About',
+      children: [
+        { label: 'Brand Story', href: '/about/brand-story.html' },
+        { label: 'The ZÉLL-V Approach', href: '/about/approach.html' },
+        { label: 'Medical Panel', href: '/about/medical-panel.html' },
+        { label: 'Testimonials', href: '/about/testimonials.html' },
+        { label: 'History & Awards', href: '/about/history.html' },
+      ],
+    },
+    { label: 'Benefits', href: '/about/approach.html#benefits' },
+    {
+      label: 'Shop',
+      children: [
+        { label: 'All Products', href: '/products/' },
+        { label: 'ZÉLL-V Platinum Plus 3', href: '/products/platinum-plus-3.html' },
+        { label: 'ZÉLL-V NMN', href: '/products/nmn.html' },
+        { label: 'ZÉLL-V PhytoCell Serum', href: '/products/phytocell-serum.html' },
+        { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
+        { label: 'ZÉLL-V Platinum Plus Sheep Placenta', href: '/products/platinum-plus.html' },
+      ],
+    },
+    { label: 'Global Presence', href: '/global-presence.html' },
+    { label: 'Articles', href: '/articles/' },
+  ];
+
+  // Malaysia menu: the brand, its products and experts, wellness services, then contact the team
+  const NAV_MY = [
+    {
+      label: 'About',
+      children: [
+        { label: 'Our Story', href: '/about/brand-story.html' },
+        { label: 'The ZÉLL-V Approach', href: '/about/approach.html' },
+        { label: 'Our Experts', href: '/about/medical-panel.html' },
+        { label: 'Global Presence', href: '/global-presence.html' },
+        { label: 'Testimonials', href: '/about/testimonials.html' },
+        { label: 'History & Awards', href: '/about/history.html' },
+      ],
+    },
+    {
+      label: 'Products',
+      children: [
+        { label: 'All Products', href: '/products/' },
+        { label: 'ZÉLL-V Platinum Plus 3', href: '/products/platinum-plus-3.html' },
+        { label: 'ZÉLL-V Platinum Plus', href: '/products/platinum-plus.html' },
+        { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
+        { label: 'ZÉLL-V NMN', href: '/products/nmn.html' },
+        { label: 'ZÉLL-V Therapy', href: '/products/therapy.html' },
+      ],
+    },
+    { label: 'Beauty', href: '/products/beauty.html' },
+    { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
+    { label: 'Articles', href: '/articles/' },
+  ];
+  const NAV = { sg: NAV_SG, my: NAV_MY }[REGION] || NAV_INTERNATIONAL;
+
+  // International contact details. Singapore and Malaysia use the ones in regions/regions.json.
+  const CONTACT = REGIONAL ? REGIONAL.contact : {
     company: 'ZÉLL-V Group of Companies',
     address: '190 Clemenceau Avenue, #05-13-18 Singapore Shopping Centre, Singapore 239924',
     phone: '+65 9382 2879',
@@ -91,7 +216,7 @@
 
   const SOCIAL = [
     { label: 'Facebook', href: 'https://www.facebook.com/zellv', icon: 'facebook' },
-    { label: 'Instagram', href: 'https://www.instagram.com/zellvmy/', icon: 'instagram' },
+    { label: 'Instagram', href: REGIONAL ? REGIONAL.instagram : 'https://www.instagram.com/zellvmy/', icon: 'instagram' },
     { label: 'YouTube', href: 'https://www.youtube.com/user/zellvsheepplacenta', icon: 'youtube' },
   ];
 
@@ -113,15 +238,12 @@
     { label: 'Product Update (PDF)', zh: '产品更新通知（PDF）', href: '/assets/docs/product-update-platinum-plus-new-packaging.pdf' },
   ];
 
-  const COUNTRIES = [
-    { label: 'Malaysia', zh: '马来西亚', href: 'https://my.zell-v.com/' },
-    { label: 'Singapore', zh: '新加坡', href: 'https://sg.zell-v.com/' },
-  ];
   /* ========================================================== */
 
   const ICONS = {
     chevronDown: '<path d="m6 9 6 6 6-6"/>',
     bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     menu: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
     close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
@@ -141,13 +263,38 @@
   const lab = (item) => t(item.label, item.zh);
   const li = (items) => items.map((i) => `<li><a href="${u(i.href)}"${current(i.href)}>${lab(i)}</a></li>`).join('');
 
+  /* ---------- Region chooser ---------- */
+  const REGION_CHOICES = [
+    { code: '', label: 'International', zh: '国际站', short: 'INTL' },
+    ...Object.entries(REGIONS).map(([code, r]) => ({ code, label: r.name, zh: r.nameZh, short: r.short })),
+  ];
+  const regionNow = REGION_CHOICES.find((r) => r.code === REGION) || REGION_CHOICES[0];
+  const regionLink = (r) => `<a href="${regionUrl(r.code)}"${r.code === REGION ? ' aria-current="true"' : ''}>${lab(r)}</a>`;
+  const regionPills = () => REGION_CHOICES.map(regionLink).join('');
+  function regionMenu() {
+    return `<div class="nav-item has-dropdown region-menu">
+      <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-region" aria-label="${t('Region', '地区')}: ${lab(regionNow)}">${icon('globe', 'region-globe')}<span>${regionNow.short}</span></button>
+      <ul class="dropdown" id="dd-region">${REGION_CHOICES.map((r) => `<li>${regionLink(r)}</li>`).join('')}</ul>
+    </div>`;
+  }
+
   /* ---------- Header ---------- */
   // Language switch: links to the same page in the other language
+  // (the Chinese pages belong to the international site, so regional pages don't show it)
   function langSwitch(cls) {
+    if (REGIONAL) return '';
     return LANG === 'zh'
       ? `<a class="${cls}" href="${otherLangUrl()}" hreflang="en" lang="en" aria-label="English version">EN</a>`
       : `<a class="${cls}" href="${otherLangUrl()}" hreflang="zh-Hans" lang="zh-Hans" aria-label="中文版本">中文</a>`;
   }
+
+  const HAS_SHOP = !REGIONAL || REGIONAL.shop; // Malaysia is enquiry-only, so it has no cart
+  const APPOINTMENT_URL = `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello ZÉLL-V, I would like to book an appointment.')}`;
+  const headerContact = REGION === 'sg'
+    ? `<a class="btn btn-outline header-contact" href="${APPOINTMENT_URL}" target="_blank" rel="noopener">Appointment</a>`
+    : REGIONAL
+      ? `<a class="btn btn-outline header-contact" href="${u('/')}#contact">Contact Us</a>`
+      : `<a class="btn btn-outline header-contact" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t('Contact', '联系我们')}</a>`;
 
   function renderHeader(slot) {
     const desktop = NAV.map((item, n) => {
@@ -177,9 +324,10 @@
         </a>
         <nav class="main-nav" aria-label="Main"><ul class="nav-list">${desktop}</ul></nav>
         <div class="header-actions">
+          ${regionMenu()}
           ${langSwitch('lang-switch')}
-          <a class="btn btn-outline header-contact" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t('Contact', '联系我们')}</a>
-          <a class="icon-btn" href="${u('/cart.html')}" aria-label="${t('Shopping cart', '购物车')}">${icon('bag')}<span class="cart-count" hidden>0</span></a>
+          ${headerContact}
+          ${HAS_SHOP ? `<a class="icon-btn" href="${u('/cart.html')}" aria-label="${t('Shopping cart', '购物车')}">${icon('bag')}<span class="cart-count" hidden>0</span></a>` : ''}
           <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${t('Open menu', '打开菜单')}">
             ${icon('menu', 'icon-open')}${icon('close', 'icon-close')}
           </button>
@@ -189,6 +337,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="${t('Mobile', '手机菜单')}">
       <ul>${mobile}</ul>
       <div class="mobile-menu-foot">
+        <div class="region-pills" role="group" aria-label="${t('Choose your region', '选择地区')}">${regionPills()}</div>
         ${langSwitch('lang-switch-mobile')}
         <a class="btn btn-gold" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t('WhatsApp Us', 'WhatsApp 联系我们')}</a>
         <a class="btn btn-outline-light" href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">${t('Call', '致电')} ${CONTACT.phone}</a>
@@ -204,19 +353,19 @@
       <div class="container footer-top">
         <div class="footer-brand">
           <img src="${u('/assets/images/brand/logo-white.png')}" alt="ZÉLL-V" width="350" height="78" loading="lazy">
-          <p>${t('With over two decades of expertise in anti-ageing and regenerative wellness, ZÉLL-V is a pioneer in cellular therapy, powered by Swiss and German scientific expertise.',
+          <p>${REGIONAL ? 'With over two decades of expertise, ZÉLL-V offers health supplements and skincare powered by Swiss and German scientific expertise.' : t('With over two decades of expertise in anti-ageing and regenerative wellness, ZÉLL-V is a pioneer in cellular therapy, powered by Swiss and German scientific expertise.',
             'ZÉLL-V 在抗衰老与再生健康领域拥有逾二十年的专业经验，是细胞疗法的先驱，以瑞士与德国的科学专长为后盾。')}</p>
           <h2 class="footer-label">${t('Follow Us', '关注我们')}</h2>
           <ul class="footer-social">${SOCIAL.map((s) => `<li><a class="icon-btn" href="${s.href}" rel="noopener" target="_blank" aria-label="${t(`ZÉLL-V on ${s.label}`, `ZÉLL-V ${s.label}`)}">${icon(s.icon)}</a></li>`).join('')}</ul>
         </div>
         <div class="footer-col"><h2>${t('Products', '产品')}</h2><ul>${li(FOOTER_PRODUCTS)}</ul></div>
-        <div class="footer-col"><h2>${t('Legal', '法律信息')}</h2><ul>${li(FOOTER_LEGAL)}</ul>
-          <h2 class="footer-label">${t('Select Country', '选择国家')}</h2>
-          <div class="footer-countries" aria-label="${t('Country websites', '各国网站')}">${COUNTRIES.map((c) => `<a href="${c.href}" rel="noopener">${lab(c)}</a>`).join('')}</div>
+        <div class="footer-col"><h2>${t('Legal', '法律信息')}</h2><ul>${li(FOOTER_LEGAL.filter((i) => !REGIONAL || !REGIONAL.exclude.includes(i.href)))}</ul>
+          <h2 class="footer-label">${t('Select Region', '选择地区')}</h2>
+          <div class="footer-countries" role="group" aria-label="${t('Choose your region', '选择地区')}">${regionPills()}</div>
         </div>
         <div class="footer-col"><h2>${t('Customer Care', '客户服务')}</h2>
           <ul class="footer-contact">
-            <li>${icon('pin')}<span><strong>${CONTACT.company}</strong><br>${CONTACT.address}</span></li>
+            <li>${icon('pin')}<span><strong>${CONTACT.company}</strong><br>${CONTACT.address}${CONTACT.hours ? `<br>${CONTACT.hours}` : ''}</span></li>
             <li>${icon('phone')}<span>${t('Hotline', '热线')}: <a href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">${CONTACT.phone}</a></span></li>
             <li>${icon('chat')}<a href="https://wa.me/${CONTACT.whatsapp}" rel="noopener" target="_blank">${t('WhatsApp us', 'WhatsApp 联系我们')}</a></li>
             <li>${icon('mail')}<a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>
@@ -290,22 +439,24 @@
         document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('is-open', open);
       });
     });
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => { if (e.matches && menu.classList.contains('is-open')) toggleMenu(false); });
+    window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches && menu.classList.contains('is-open')) toggleMenu(false); });
   }
 
+  // Each regional shop keeps its own cart, because prices and currencies differ
+  const CART_KEY = REGION ? `zv-cart-${REGION}` : 'zv-cart';
   // Cart count badge. The cart itself (localStorage "zv-cart") is built in Phase 3.
   function updateCartCount() {
     const badge = document.querySelector('.cart-count');
     if (!badge) return;
     let count = 0;
     try {
-      const cart = JSON.parse(localStorage.getItem('zv-cart') || '[]');
+      const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
       count = cart.reduce((sum, line) => sum + (Number(line.qty) || 0), 0);
     } catch (e) { /* storage unavailable */ }
     badge.textContent = count;
     badge.hidden = count === 0;
   }
-  window.ZV = Object.assign(window.ZV || {}, { updateCartCount, observeReveal, i18n: { lang: LANG, t, url: u, hasZh } });
+  window.ZV = Object.assign(window.ZV || {}, { updateCartCount, observeReveal, i18n: { lang: LANG, region: REGION, contact: CONTACT, t, url: u, hasZh } });
 
   // Fade-in on scroll. Content added later by other scripts calls window.ZV.observeReveal(container).
   let revealIO;
@@ -632,6 +783,7 @@
     const footerSlot = document.getElementById('site-footer');
     if (headerSlot) renderHeader(headerSlot);
     if (footerSlot) renderFooter(footerSlot);
+    document.querySelectorAll('[data-region-select]').forEach((el) => { el.innerHTML = regionPills(); });
     initHeader();
     renderWhatsApp();
     updateCartCount();

@@ -183,11 +183,11 @@ body:not(.has-dark-hero) { padding-top: var(--header-h); }
 .nav-item { position: relative; }
 .nav-link {
   display: inline-flex; align-items: center; gap: 6px;
-  min-height: 44px; color: var(--c-ink);
+  min-height: 44px; color: var(--c-ink); white-space: nowrap;
   font: 500 0.8125rem/1 var(--f-sans); letter-spacing: 0.12em; text-transform: uppercase;
   transition: color var(--t-fast);
 }
-.nav-link svg { width: 12px; height: 12px; transition: transform var(--t-fast); }
+.nav-link svg { flex-shrink: 0; width: 12px; height: 12px; transition: transform var(--t-fast); }
 .nav-link:hover, .nav-link[aria-current="page"] { color: var(--c-gold-text); }
 .nav-item.is-open > .nav-link svg { transform: rotate(180deg); }
 
@@ -267,7 +267,7 @@ body:not(.has-dark-hero) { padding-top: var(--header-h); }
 .mobile-menu-foot .btn { width: 100%; }
 body.no-scroll { overflow: hidden; }
 
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .main-nav { display: block; }
   .menu-toggle { display: none; }
   .header-contact { display: inline-flex; }
@@ -1397,7 +1397,7 @@ fieldset.options { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; m
 @media (prefers-reduced-motion: reduce) { .voices { scroll-snap-type: x mandatory; } }
 
 /* ---------- Language switch (EN / 中文) and Chinese pages ---------- */
-.lang-switch { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; color: var(--c-ink); font: 500 0.8125rem/1 var(--f-sans); letter-spacing: 0.08em; transition: color var(--t-fast); }
+.lang-switch { display: inline-flex; white-space: nowrap; align-items: center; min-height: 40px; padding: 0 10px; color: var(--c-ink); font: 500 0.8125rem/1 var(--f-sans); letter-spacing: 0.08em; transition: color var(--t-fast); }
 .lang-switch:hover { color: var(--c-gold-text); }
 .has-dark-hero .site-header:not(.is-scrolled):not(.menu-open) .lang-switch { color: var(--c-ivory); }
 .has-dark-hero .site-header:not(.is-scrolled):not(.menu-open) .lang-switch:hover { color: var(--c-gold); }
@@ -1413,3 +1413,51 @@ html:lang(zh) .voice blockquote { text-indent: 0; }
 html:lang(zh) :is(h1, h2, h3) { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(zh) .hero h1 { font-size: calc(var(--fs-display) * 0.86); }
 html:lang(zh) .opp-value { word-break: keep-all; }
+
+/* ---------- Region chooser (International / Singapore / Malaysia) ---------- */
+.region-menu .nav-link { gap: 6px; padding: 0 6px; letter-spacing: 0.08em; }
+.region-menu .nav-link svg.region-globe { width: 18px; height: 18px; transform: none; }
+.region-menu .dropdown { left: auto; right: 0; min-width: 190px; }
+.region-menu .dropdown a[aria-current="true"] { color: var(--c-gold-text); font-weight: 500; }
+.region-menu .dropdown a[aria-current="true"]::after { content: "✓"; float: right; }
+.has-dark-hero .site-header:not(.is-scrolled):not(.menu-open) .region-menu > .nav-link { color: var(--c-ivory); }
+.has-dark-hero .site-header:not(.is-scrolled):not(.menu-open) .region-menu > .nav-link:hover { color: var(--c-gold); }
+.region-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.region-pills a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--c-line-dark); border-radius: 999px; color: var(--c-ivory); font-size: var(--fs-small); transition: border-color var(--t-fast), color var(--t-fast); }
+.region-pills a:hover { border-color: var(--c-gold); }
+.region-pills a[aria-current="true"], .footer-countries a[aria-current="true"] { border-color: var(--c-gold); color: var(--c-gold); }
+/* Keep the header on one line on small phones and on narrow laptops */
+@media (max-width: 399px) {
+  .region-menu .nav-link svg.region-globe { display: none; }
+  .region-menu .nav-link, .lang-switch { padding-inline: 4px; }
+  .header-actions { gap: 0; }
+  .logo img { width: 112px; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) { .nav-list { gap: 20px; } .header-contact { padding-inline: 16px; } }
+
+/* ---------- Regional home pages (/sg/ and /my/) ---------- */
+/* Malaysia: one row per product, photo and text swapping sides */
+.product-rows { display: grid; gap: clamp(40px, 6vw, 72px); }
+.product-row { display: grid; gap: var(--space-lg); align-items: center; }
+.product-row-media { display: block; overflow: hidden; background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius); }
+.product-row-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.product-row h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.product-row .tagline { margin: 6px 0 14px; color: var(--c-gold-text); font: italic 500 1.25rem/1.4 var(--f-serif); }
+.product-row .btn-row { margin-top: var(--space-lg); }
+@media (min-width: 800px) {
+  .product-row { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); }
+  .product-row:nth-child(even) .product-row-media { order: 2; }
+}
+/* Featured product grid: five cards sit as three plus two, centred */
+@media (min-width: 960px) {
+  .shop-grid-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .shop-grid-5 > * { grid-column: span 2; }
+  .shop-grid-5 > :nth-child(4) { grid-column: 2 / span 2; }
+}
+/* Local contact panel */
+.contact-panel { display: grid; gap: var(--space-xl); }
+@media (min-width: 900px) { .contact-panel { grid-template-columns: 1fr 1.1fr; gap: clamp(48px, 6vw, 96px); align-items: start; } }
+.contact-panel .feature-list { margin-top: 0; }
+/* Two wide tiles (Malaysia: Wellness Services) */
+@media (min-width: 700px) { .tile-grid.tile-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile-grid-2 .tile { aspect-ratio: 4 / 3; } }
+.tile-grid-2 .tile img { object-position: 78% center; }

@@ -1,0 +1,72 @@
+{
+  "sg": {
+    "name": "Singapore",
+    "nameZh": "新加坡",
+    "short": "SG",
+    "lang": "en-SG",
+    "locale": "en_SG",
+    "shop": true,
+    "currency": "SGD",
+    "contact": {
+      "company": "ZÉLL-V @ NAC",
+      "address": "391 Orchard Road, Ngee Ann City Podium Block, #05-15B, Singapore 238872",
+      "hours": "Monday to Saturday, 10am to 8pm",
+      "phone": "+65 6736 3588",
+      "whatsapp": "6581389438",
+      "whatsappText": "+65 8138 9438",
+      "email": "zvsingapore@zell-v.com"
+    },
+    "instagram": "https://www.instagram.com/zellvsg/",
+    "exampleNumber": "+65 9123 4567",
+    "home": {
+      "title": "Cell Health Supplements Singapore | ZÉLL-V",
+      "description": "ZÉLL-V Singapore: cell health supplements and skincare inspired by Swiss and German wellness expertise. Shop online in SGD with free delivery, or visit us at Ngee Ann City."
+    },
+    "exclude": [
+      "/products/therapy.html",
+      "/articles/the-rise-of-anti-ageing-supplements-in-malaysia.html",
+      "/articles/what-is-sheep-placenta-and-why-is-it-popular-in-malaysia.html"
+    ],
+    "openingHours": "Mo-Sa 10:00-20:00",
+    "postalAddress": {
+      "streetAddress": "391 Orchard Road, Ngee Ann City Podium Block, #05-15B",
+      "postalCode": "238872",
+      "addressLocality": "Singapore",
+      "addressCountry": "SG"
+    }
+  },
+  "my": {
+    "name": "Malaysia",
+    "nameZh": "马来西亚",
+    "short": "MY",
+    "lang": "en-MY",
+    "locale": "en_MY",
+    "shop": false,
+    "currency": "MYR",
+    "contact": {
+      "company": "Ruyi Trading Sdn Bhd (725723-V)",
+      "address": "No. 30A, Menara Ruyi, Lorong Kapar, Jalan 2/87G, Off Jalan Syed Putra, 58000 Kuala Lumpur, Malaysia",
+      "phone": "+603-2273 6699",
+      "whatsapp": "60126975533",
+      "whatsappText": "+60 12-697 5533",
+      "email": "enquiry@zell-v.com"
+    },
+    "instagram": "https://www.instagram.com/zellvmy/",
+    "exampleNumber": "+60 12-345 6789",
+    "home": {
+      "title": "ZÉLL-V Malaysia | Integrative Health, Vitality and Beauty",
+      "description": "Embrace health, vitality and beauty with ZÉLL-V Malaysia: nutritional formulations inspired by Swiss and German wellness expertise, wellness retreats and personal advice from our Kuala Lumpur team."
+    },
+    "exclude": [
+      "/cart.html",
+      "/order-success.html",
+      "/terms.html"
+    ],
+    "postalAddress": {
+      "streetAddress": "No. 30A, Menara Ruyi, Lorong Kapar, Jalan 2/87G, Off Jalan Syed Putra",
+      "postalCode": "58000",
+      "addressLocality": "Kuala Lumpur",
+      "addressCountry": "MY"
+    }
+  }
+}

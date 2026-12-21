@@ -9,6 +9,7 @@ Usage (run from the project folder):
   python tools/build_zh.py merge TODO.txt ZH.txt        add translations: ZH.txt has lines "N<TAB>中文"
                                                         ("=" keeps the English as it is)
   python tools/build_zh.py build                        write /zh/ pages and the hreflang links
+  python tools/build.py                                 build /zh/, /sg/ and /my/ together
 
 After changing an English page: run extract, translate the new lines, merge, then build.
 To give another page a Chinese version: translate its strings, then add it to PAGES below.
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DICT = ROOT / 'i18n' / 'zh.json'
 SITE = 'https://zell-v.com/'
+REGIONS = json.loads((ROOT / 'regions' / 'regions.json').read_text(encoding='utf-8'))
 
 # Pages planned for Chinese. A page is built (and linked from the language switch) once it is
 # listed in PAGES; the build also writes PAGES into ZH_PAGES in assets/js/site.js.
@@ -169,26 +171,27 @@ def page_key(resolved):
     return posixpath.normpath(path)
 
 
-def fix_url(url, page_dir):
-    """Paths are one folder deeper in /zh/. Links to translated pages stay inside /zh/."""
+def fix_url(url, page_dir, pages=None):
+    """Paths are one folder deeper in /zh/. Links to translated pages stay inside /zh/.
+    build_regions.py uses this too, passing the pages that exist in /sg/ or /my/."""
     if not url or url.startswith(('#', 'http:', 'https:', 'mailto:', 'tel:', '//', 'data:', 'javascript:', '${')):
         return url
     target = posixpath.normpath(posixpath.join(page_dir, url.split('#')[0].split('?')[0]) or '.')
     if url.split('#')[0].split('?')[0].endswith('/') or url.split('#')[0] == '':
         target += '/'
-    if page_key(target) in PAGES:
+    if page_key(target) in (PAGES if pages is None else pages):
         return url
     return '../' + url
 
 
-def fix_urls(tag, page_dir):
+def fix_urls(tag, page_dir, pages=None):
     tag = re.sub(r'(\s(?:%s)=")([^"]*)(")' % '|'.join(URL_ATTRS),
-                 lambda m: m.group(1) + fix_url(m.group(2), page_dir) + m.group(3), tag)
+                 lambda m: m.group(1) + fix_url(m.group(2), page_dir, pages) + m.group(3), tag)
     tag = re.sub(r'(\s(?:srcset|imagesrcset)=")([^"]*)(")',
                  lambda m: m.group(1) + ', '.join(
-                     ' '.join([fix_url(p.split()[0], page_dir)] + p.split()[1:]) for p in m.group(2).split(',') if p.strip()
+                     ' '.join([fix_url(p.split()[0], page_dir, pages)] + p.split()[1:]) for p in m.group(2).split(',') if p.strip()
                  ) + m.group(3), tag)
-    tag = re.sub(r'url\(([\'"]?)([^)\'"]+)\1\)', lambda m: f'url({m.group(1)}{fix_url(m.group(2), page_dir)}{m.group(1)})', tag)
+    tag = re.sub(r'url\(([\'"]?)([^)\'"]+)\1\)', lambda m: f'url({m.group(1)}{fix_url(m.group(2), page_dir, pages)}{m.group(1)})', tag)
     return tag
 
 
@@ -197,11 +200,20 @@ def urls_for(page):
     return SITE + path, SITE + 'zh/' + path
 
 
+def in_region(page, code):
+    path = '/' + page.replace('index.html', '')
+    return path not in REGIONS[code]['exclude']
+
+
 def hreflang_block(page, indent='  '):
+    """Links to every version of a page: international English, Singapore, Malaysia and Chinese."""
     en, zh = urls_for(page)
-    return (f'{indent}<link rel="alternate" hreflang="en" href="{en}">\n'
-            f'{indent}<link rel="alternate" hreflang="zh-Hans" href="{zh}">\n'
-            f'{indent}<link rel="alternate" hreflang="x-default" href="{en}">\n')
+    links = [('en', en)]
+    links += [(r['lang'], f'{SITE}{code}/{en[len(SITE):]}') for code, r in REGIONS.items() if in_region(page, code)]
+    if page in PAGES:
+        links.append(('zh-Hans', zh))
+    links.append(('x-default', en))
+    return ''.join(f'{indent}<link rel="alternate" hreflang="{lang}" href="{url}">\n' for lang, url in links)
 
 
 def set_hreflang(html, page):

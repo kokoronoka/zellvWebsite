@@ -1,0 +1,106 @@
+<!-- Singapore home page. Edit here, then run: python tools/build.py -->
+<!-- Order: hero, shop, story, benefits, experts, testimonials, global presence, questions, articles, contact -->
+
+    <!-- ===== Hero ===== -->
+    <section class="hero hero-parallax" aria-labelledby="hero-title">
+      <div class="parallax-layer hero-media" data-parallax-layer="1">
+        <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"
+               poster="assets/images/home/hero-alps-poster.webp"
+               data-bg-video
+               data-src="assets/images/home/hero-alps-1280.mp4"
+               data-src-medium="assets/images/home/hero-alps-854.mp4"
+               data-src-mobile="assets/images/home/hero-alps-portrait.mp4"></video>
+      </div>
+      <div class="parallax-layer parallax-content container" data-parallax-layer="3">
+        <div class="hero-content on-dark">
+          <p class="eyebrow reveal">ZÉLL-V Singapore</p>
+          <h1 id="hero-title" class="reveal" style="--delay: 80ms">Cell Health Supplements for <em>Everyday Vitality</em></h1>
+          <p class="lead reveal" style="--delay: 160ms">Nutritional formulations inspired by Swiss and German wellness expertise. Shop online with free delivery in Singapore, or visit us at Ngee Ann City.</p>
+          <div class="btn-row reveal" style="--delay: 240ms">
+            <a class="btn btn-gold" href="products/">Shop Now {{icon:arrow}}</a>
+            <a class="btn btn-outline-light" href="about/approach.html#benefits">View Benefits</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+      <span class="hero-scroll" aria-hidden="true">Scroll</span>
+    </section>
+
+    <!-- ===== Shop ===== -->
+    <section class="section section-sand" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head text-center reveal">
+          <p class="eyebrow">Shop ZÉLL-V Singapore</p>
+          <h2 id="products-title">Explore our products</h2>
+          <p class="measure">Prices in Singapore dollars. Delivery in Singapore is included.</p>
+        </div>
+        <div class="shop-grid shop-grid-5" data-product-grid="all" data-only="platinum-plus-3 nmn phytogreen phytocell-serum platinum-plus"></div>
+        <div class="section-foot text-center reveal">
+          <a class="btn btn-primary" href="products/">Shop All Products {{icon:arrow}}</a>
+        </div>
+      </div>
+    </section>
+
+    {{section:About us}}
+
+    {{section:Benefits}}
+
+    {{section:Medical experts}}
+
+    {{section:Satisfied customers}}
+
+    {{section:Global presence}}
+
+    <!-- ===== Questions ===== -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container container-narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">Good to Know</p>
+          <h2 id="faq-title">Cell health supplements: your questions</h2>
+        </div>
+        <div class="reveal"><div class="accordion">
+          <details><summary>What are cell health supplements?{{icon:plus}}</summary><p>They are daily nutritional products that provide nutrients such as amino acids, vitamins and antioxidants. They work alongside a balanced diet and healthy lifestyle, and do not replace meals or medical care.</p></details>
+          <details><summary>Are ZÉLL-V products medicines?{{icon:plus}}</summary><p>No. They are health supplements and skincare. They are not intended to diagnose, treat, cure or prevent any disease.</p></details>
+          <details><summary>Which product should I start with?{{icon:plus}}</summary><p>It depends on what you are looking for. Platinum Plus 3 and Platinum Plus are based on sheep placenta. Phytogreen is plant-based, made with AFA freshwater microalgae. ZÉLL-V NMN combines NMN, resveratrol, Memophenol® and astaxanthin. PhytoCell Serum is skincare. Message us on WhatsApp and our team will help you choose.</p></details>
+          <details><summary>How do I take them?{{icon:plus}}</summary><p>Platinum Plus 3 and Phytogreen are one softgel a day. Platinum Plus is one to two capsules a day. Follow the directions on the pack for every product.</p></details>
+          <details><summary>Can I take them if I am pregnant, breastfeeding or on medication?{{icon:plus}}</summary><p>Please speak to your doctor or pharmacist before you start any supplement, especially if you are pregnant, breastfeeding, taking medication or managing a health condition.</p></details>
+          <details><summary>How does delivery work in Singapore?{{icon:plus}}</summary><p>Delivery is included in the price. Once your payment has cleared, allow 1 to 2 working days for us to prepare your order. The delivery company then gives an estimated delivery time, which usually does not count weekends and public holidays.</p></details>
+          <details><summary>Can I see the products in person?{{icon:plus}}</summary><p>Yes. Visit us at Ngee Ann City Podium Block, #05-15B, Monday to Saturday from 10am to 8pm. You can book an appointment on WhatsApp.</p></details>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ===== Articles ===== -->
+    <section class="section section-sand" aria-labelledby="articles-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Wellness Journal</p>
+          <h2 id="articles-title">Learn more about everyday wellness</h2>
+        </div>
+        <div class="article-grid article-grid-3">
+          {{articles:3}}
+        </div>
+        <div class="section-foot text-center reveal"><a class="link-arrow" href="articles/index.html">All Articles {{icon:arrow}}</a></div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-panel">
+        <div class="reveal">
+          <p class="eyebrow">Contact Us</p>
+          <h2 id="contact-title">Talk to our Singapore team</h2>
+          <p style="margin-top: var(--space-md)">Ask about a product, get help with an order, or book an appointment at our Orchard Road store.</p>
+          <div class="btn-row" style="margin-top: var(--space-lg)">
+            <a class="btn btn-primary" href="https://wa.me/6581389438?text=Hello%20Z%C3%89LL-V%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Schedule Appointment {{icon:calendar}}</a>
+            <a class="btn btn-outline" href="https://wa.me/6581389438" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+        </div>
+        <ul class="feature-list reveal" style="--delay: 120ms">
+          <li><span class="feature-icon">{{icon:building}}</span><div><strong>ZÉLL-V @ NAC</strong><span>391 Orchard Road, Ngee Ann City Podium Block, #05-15B, Singapore 238872</span></div></li>
+          <li><span class="feature-icon">{{icon:calendar}}</span><div><strong>Opening hours</strong><span>Monday to Saturday, 10am to 8pm</span></div></li>
+          <li><span class="feature-icon">{{icon:message}}</span><div><strong>Customer care</strong><span>Hotline <a class="text-link" href="tel:+6567363588">+65 6736 3588</a><br>WhatsApp <a class="text-link" href="https://wa.me/6581389438" target="_blank" rel="noopener">+65 8138 9438</a><br><a class="text-link" href="mailto:zvsingapore@zell-v.com">zvsingapore@zell-v.com</a></span></div></li>
+          <li><span class="feature-icon">{{icon:truck}}</span><div><strong>Delivery</strong><span>Free delivery in Singapore. Orders are prepared within 1 to 2 working days of payment.</span></div></li>
+        </ul>
+      </div>
+    </section>

@@ -12,6 +12,11 @@
      description – full description on the category pages (Detoxification, Rejuvenation…)
      highlights  – key points listed under the description on the category pages
    photo: true  – the image is a photograph, so it fills its frame instead of sitting on white
+   sgd          – (inside options) price in Singapore dollars for the /sg/ shop. An option without
+                  "sgd" is not sold there; a product with none shows "Enquire for price" instead.
+   regional     – plainer text (tagline, summary, description, highlights) used on /sg/ and /my/ in
+                  place of the text above, while the stronger claims are under review
+   hiddenIn     – regional sites that don't show this product, e.g. ['sg']
    enquiryOnly  – no price or cart; visitors are asked to enquire on WhatsApp
    enquiryNote  – optional text shown instead of a price for enquiryOnly products (default: "By consultation")
    zh           – Chinese (Simplified) text for the /zh/ pages: tagline, summary, description,
@@ -24,6 +29,13 @@ window.ZV_SHOP = {
 
   // PayPal: replace 'sb' (sandbox/test mode) with your live PayPal Client ID before launch.
   paypalClientId: 'sb',
+
+  // Regional shops. Singapore sells in SGD, using the "sgd" prices below; Malaysia takes enquiries
+  // only (no cart). Anything set here replaces the matching setting in ZV_SHOP for that region.
+  regions: {
+    sg: { currency: 'SGD', priceKey: 'sgd' },
+    my: { enquiryOnly: true },
+  },
 
   // Shipping. freeDelivery: true = every order ships free and prices show "Free delivery".
   // To charge shipping instead, set freeDelivery: false and use flatFee / freeOver.
@@ -61,7 +73,7 @@ window.ZV_PRODUCTS = [
     url: '/products/platinum-plus-3.html',
     image: '/assets/images/products/pp3-box.webp',
     options: [
-      { id: 'single', label: 'Single Box (30 softgels)', price: 410, image: '/assets/images/products/pp3-box.webp' },
+      { id: 'single', label: 'Single Box (30 softgels)', price: 410, sgd: 490.50, image: '/assets/images/products/pp3-box.webp' },
       { id: 'travel-pack', label: 'Travel Pack (10 softgels)', price: 179.85 },
       { id: '45-softgels', label: 'Limited Edition 45 Softgels Pack', price: 410, image: '/assets/images/products/pp3-45-pack.webp' },
       { id: '6-free-1', label: '6 Free 1 Exclusive Set', price: 2460, image: '/assets/images/products/pp3-6free1.webp' },
@@ -93,11 +105,16 @@ window.ZV_PRODUCTS = [
       'Advanced Encapsulation for full absorption',
       '1–2 capsules daily',
     ],
+    regional: {
+      tagline: 'Sheep placenta with grape seed oil',
+      summary: '600mg of active material from 30,000mg of fresh sheep placenta, with grape seed oil and shark liver oil.',
+      description: 'A daily sheep placenta supplement: 600mg of active material from 30,000mg of fresh placenta, with grape seed oil and shark liver oil. One to two capsules a day, as part of a balanced diet and healthy lifestyle.',
+    },
     url: '/products/platinum-plus.html',
     image: '/assets/images/products/pp-box.webp',
     options: [
-      { id: 'single', label: 'Single Box', price: 380, image: '/assets/images/products/pp-box.webp' },
-      { id: '6-free-1', label: '6 Free 1 Set', price: 2280, image: '/assets/images/products/pp-6free1.webp' },
+      { id: 'single', label: 'Single Box', price: 380, sgd: 427.90, image: '/assets/images/products/pp-box.webp' },
+      { id: '6-free-1', label: '6 Free 1 Set', price: 2280, sgd: 2567.40, image: '/assets/images/products/pp-6free1.webp' },
     ],
     zh: {
       tagline: '为细胞注入活力',
@@ -126,9 +143,19 @@ window.ZV_PRODUCTS = [
       'Powerful antioxidant and anti-inflammatory protection',
       'Enhances cognitive and organ functions',
     ],
+    regional: {
+      tagline: 'Four ingredients in one capsule',
+      summary: 'A 500mg extract of NMN, resveratrol, Memophenol® and astaxanthin in every capsule.',
+      description: 'ZÉLL-V NMN combines four ingredients in one capsule: NMN, resveratrol, Memophenol® and astaxanthin. Take it as part of a balanced diet and healthy lifestyle.',
+      highlights: [
+        '500mg four-ingredient extract in every capsule',
+        'With NMN and resveratrol',
+        'With Memophenol® and astaxanthin',
+      ],
+    },
     url: '/products/nmn.html',
     image: '/assets/images/products/nmn-box.webp',
-    options: [{ id: 'single', label: 'Single Box', price: 555 }],
+    options: [{ id: 'single', label: 'Single Box', price: 555, sgd: 641.80 }],
     zh: {
       tagline: '重设年龄，永远 25 岁',
       summary: 'NMN、白藜芦醇、Memophenol 与虾青素，以精准的四重抗衰老方案，从根源对抗衰老。',
@@ -192,6 +219,7 @@ window.ZV_PRODUCTS = [
     image: '/assets/images/products/therapy-box.webp',
     photo: true,
     enquiryOnly: true,
+    hiddenIn: ['sg'],
     options: [],
     zh: {
       tagline: '全面焕活肌肤',
@@ -222,7 +250,7 @@ window.ZV_PRODUCTS = [
     url: '/products/phytogreen.html',
     image: '/assets/images/products/phytogreen-box.webp',
     options: [
-      { id: 'single', label: 'Single Box (30 softgels)', price: 230 },
+      { id: 'single', label: 'Single Box (30 softgels)', price: 230, sgd: 294.30 },
       { id: 'travel-pack', label: 'Travel Pack (10 softgels)', price: 107.91 },
     ],
     zh: {
@@ -257,8 +285,8 @@ window.ZV_PRODUCTS = [
     url: '/products/phytocell-serum.html',
     image: '/assets/images/products/serum.webp',
     options: [
-      { id: 'serum', label: 'PhytoCell Serum 30ml', price: 170, image: '/assets/images/products/serum.webp' },
-      { id: 'serum-cream-set', label: 'PhytoCell Serum 30ml + Wonder Cream 30ml Set', price: 300, image: '/assets/images/products/serum-cream-set.webp' },
+      { id: 'serum', label: 'PhytoCell Serum 30ml', price: 170, sgd: 173.20, image: '/assets/images/products/serum.webp' },
+      { id: 'serum-cream-set', label: 'PhytoCell Serum 30ml + Wonder Cream 30ml Set', price: 300, sgd: 305.60, image: '/assets/images/products/serum-cream-set.webp' },
     ],
     zh: {
       tagline: '细致皱纹的青春活化精华',

@@ -7,3 +7,4 @@ _content/videos/
 Thumbs.db
 desktop.ini
 .vscode/
+__pycache__/

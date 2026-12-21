@@ -4,7 +4,6 @@
 (function () {
   'use strict';
   const SHOP = window.ZV_SHOP;
-  const PRODUCTS = window.ZV_PRODUCTS || [];
   if (!SHOP) return;
 
   const SITE_ROOT = new URL('../../', document.currentScript.src).pathname;
@@ -12,13 +11,29 @@
   const I18N = (window.ZV && window.ZV.i18n) || { lang: 'en', t: (en) => en };
   const t = I18N.t;
   const ZH = I18N.lang === 'zh';
+  const REGION = I18N.region || '';
+  const WHATSAPP = (I18N.contact && I18N.contact.whatsapp) || '6593822879';
+
+  // Regional shops (settings: ZV_SHOP.regions in products.js). A region either sells in its own
+  // currency, using the price stored under its priceKey, or takes enquiries only.
+  // Products without a price for the region are shown as "Enquire".
+  const REGIONAL = (SHOP.regions || {})[REGION];
+  if (REGIONAL) Object.assign(SHOP, REGIONAL);
+  const forRegion = (item) => {
+    if (!REGIONAL) return item;
+    const p = { ...item, ...item.regional };
+    if (p.enquiryOnly) return p;
+    const options = REGIONAL.enquiryOnly ? [] : p.options.filter((o) => o[REGIONAL.priceKey]).map((o) => ({ ...o, price: o[REGIONAL.priceKey] }));
+    return options.length ? { ...p, options } : { ...p, options, enquiryOnly: true, enquiryNote: 'Enquire for price' };
+  };
+  const PRODUCTS = (window.ZV_PRODUCTS || []).filter((p) => !(p.hiddenIn || []).includes(REGION)).map(forRegion);
   const u = I18N.url || ((path) => SITE_ROOT + String(path).replace(/^\//, ''));
   // Product text in the page's language: products.js keeps Chinese under p.zh
   const tx = (p, field) => (ZH && p.zh && p.zh[field]) || p[field];
   const optLabel = (p, o) => (ZH && p.zh && p.zh.options && p.zh.options[o.id]) || o.label;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (n) => `${SHOP.currencySymbol}${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-  const moneyShort = (n) => `${SHOP.currencySymbol}${Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  const moneyShort = (n) => `${SHOP.currencySymbol}${Number(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
   const round2 = (n) => Math.round(n * 100) / 100;
   const ICON = (name) => `<svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
@@ -29,7 +44,7 @@
   const categoryLabel = (id) => catLabel(SHOP.categories.find((c) => c.id === id) || { label: '' });
 
   /* ---------- Cart storage ---------- */
-  const KEY = 'zv-cart';
+  const KEY = REGION ? `zv-cart-${REGION}` : 'zv-cart'; // same key as CART_KEY in site.js
   function readCart() {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || '[]');
@@ -98,7 +113,11 @@
     document.querySelectorAll('[data-product-grid]').forEach((grid) => {
       const cat = grid.dataset.productGrid;
       const exclude = (grid.dataset.exclude || '').split(' ');
-      const list = PRODUCTS.filter((p) => (cat === 'all' || p.category === cat) && !exclude.includes(p.id));
+      // data-only="id id id" shows just those products, in that order
+      const only = (grid.dataset.only || '').split(' ').filter(Boolean);
+      const list = only.length
+        ? only.map(product).filter(Boolean)
+        : PRODUCTS.filter((p) => (cat === 'all' || p.category === cat) && !exclude.includes(p.id));
       grid.innerHTML = list.map(card).join('') || `<p>${t('No products in this category yet.', '此类别暂无产品。')}</p>`;
     });
 
@@ -137,7 +156,7 @@
   function showcase(p, i) {
     const multi = p.options.length > 1;
     const highlights = (tx(p, 'highlights') || []).map((h) => `<li>${esc(h)}</li>`).join('');
-    const wa = `https://wa.me/6593822879?text=${encodeURIComponent(t(`Hi ZÉLL-V, I would like to enquire about ${p.shortName}`, `您好 ZÉLL-V，我想咨询 ${p.shortName}`))}`;
+    const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t(`Hi ZÉLL-V, I would like to enquire about ${p.shortName}`, `您好 ZÉLL-V，我想咨询 ${p.shortName}`))}`;
     const buy = p.enquiryOnly
       ? `<p class="price-note showcase-note">${esc(tx(p, 'enquiryNote') || t('Available by consultation', '需预约咨询'))}</p>
          <div class="buy-row">
