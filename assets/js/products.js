@@ -16,6 +16,8 @@
                   "sgd" is not sold there; a product with none shows "Enquire for price" instead.
    regional     – plainer text (tagline, summary, description, highlights) used on /sg/ and /my/ in
                   place of the text above, while the stronger claims are under review
+   regNo        – product registration number by region, e.g. { my: 'MAL…' }. Shown as a small label
+                  on that region's site only
    hiddenIn     – regional sites that don't show this product, e.g. ['sg']
    enquiryOnly  – no price or cart; visitors are asked to enquire on WhatsApp
    enquiryNote  – optional text shown instead of a price for enquiryOnly products (default: "By consultation")
@@ -70,6 +72,7 @@ window.ZV_PRODUCTS = [
       'Source of omega 3, 6 and 9',
       'One vegetable-based softgel daily',
     ],
+    regNo: { my: 'MAL26016063NCR' }, // registered as "Zell-V Placenta Plus Gold Softgels"
     url: '/products/platinum-plus-3.html',
     image: '/assets/images/products/pp3-box.webp',
     options: [
@@ -183,6 +186,7 @@ window.ZV_PRODUCTS = [
       'With Trans-Resveratrol, Sharp-PS® Green and AstaReal® astaxanthin',
       '60 capsules in Miron® violet glass, a full month of daily use',
     ],
+    regNo: { my: 'MAL26116262N' }, // registered as "Zell-V NMN Plus Capsule"
     url: '/products/nmn-plus.html',
     image: '/assets/images/products/nmn-plus.webp',
     badge: 'New',
@@ -247,6 +251,7 @@ window.ZV_PRODUCTS = [
       'Developed with scientists from Switzerland, Germany and New Zealand',
       'One plant-based softgel a day',
     ],
+    regNo: { my: 'MAL25056118NCR' }, // registered as "Zell-V Phytogreen"
     url: '/products/phytogreen.html',
     image: '/assets/images/products/phytogreen-box.webp',
     options: [

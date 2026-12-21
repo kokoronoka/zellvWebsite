@@ -83,6 +83,9 @@
     return { subtotal, shipping, free, total: round2(subtotal + shipping), count: lines.reduce((s, l) => s + l.qty, 0) };
   }
 
+  // Small registration number label, on the region's own site only (products.js: regNo)
+  const regNo = (p) => (p.regNo && p.regNo[REGION] ? `<p class="reg-no">${esc(p.regNo[REGION])}</p>` : '');
+
   /* ---------- Product cards / listings ---------- */
   function card(p) {
     const multi = p.options.length > 1;
@@ -104,6 +107,7 @@
         <h3><a href="${u(p.url)}">${esc(p.shortName)}</a></h3>
         <p class="tagline">${esc(tx(p, 'tagline'))}</p>
         <p>${esc(tx(p, 'summary'))}</p>
+        ${regNo(p)}
         <div class="product-card-foot">${price}${action}</div>
       </div>
     </article>`;
@@ -189,6 +193,7 @@
         <div class="buy-box">
           ${buy}
           <a class="link-arrow" href="${u(p.url)}">${t('Full product details', '查看产品详情')} ${ICON('arrow')}</a>
+          ${regNo(p)}
         </div>
       </div>
     </article>`;

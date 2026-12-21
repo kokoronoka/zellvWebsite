@@ -15,6 +15,7 @@ Home page files are the <main> of the page, with paths written as in /index.html
   {{section:NAME}}   the section of /index.html that starts with <!-- ===== NAME ===== -->
   {{icon:NAME}}      an icon from assets/images/icons.svg
   {{articles:N}}     the N newest article cards
+  {{regno:ID}}       the product's registration number label ("regNo" in products.js)
 """
 import json
 import posixpath
@@ -45,12 +46,13 @@ def all_pages():
 
 
 def catalogue():
-    """{product id: {'sgd': has a Singapore price, 'enquiry': enquiry only}} from products.js"""
+    """{product id: {'sgd': has a Singapore price, 'enquiry': enquiry only, 'regno': {region: number}}} from products.js"""
     src = (ROOT / 'assets/js/products.js').read_text(encoding='utf-8')
     out = {}
     for block in re.split(r'\n  \{\n(?=    id: )', src)[1:]:
         out[re.search(r"id: '([^']+)'", block).group(1)] = {
-            'sgd': bool(re.search(r'\bsgd: \d', block)), 'enquiry': 'enquiryOnly: true' in block}
+            'sgd': bool(re.search(r'\bsgd: \d', block)), 'enquiry': 'enquiryOnly: true' in block,
+            'regno': dict(re.findall(r"(\w+): '([^']+)'", (re.search(r'\bregNo: \{(.*?)\}', block) or [''] * 2)[1]))}
     return out
 
 
@@ -60,8 +62,12 @@ def swap(html, pairs):
     return html
 
 
+def reg_label(item, code):
+    return f'<p class="reg-no">{item["regno"][code]}</p>' if code in item['regno'] else ''
+
+
 # ---------- Home pages ----------
-def home_main(code, pages):
+def home_main(code, pages, shop_items):
     index = (ROOT / 'index.html').read_text(encoding='utf-8')
     text = (ROOT / 'regions' / f'{code}-home.html').read_text(encoding='utf-8')
 
@@ -78,14 +84,15 @@ def home_main(code, pages):
         return '\n          '.join(cards[:int(m.group(1))]).replace('../', '').replace(' article-card-feature', '')
 
     text = re.sub(r'\{\{section:([^}]+)\}\}', section, text)
+    text = re.sub(r'\{\{regno:([^}]+)\}\}', lambda m: reg_label(shop_items[m.group(1)], code), text)
     text = re.sub(r'\{\{articles:(\d+)\}\}', articles, text)
     return re.sub(r'\{\{icon:([^}]+)\}\}', lambda m: SVG % m.group(1), text)
 
 
-def home_page(html, code, pages):
+def home_page(html, code, pages, shop_items):
     r = REGIONS[code]
     c, h = r['contact'], r['home']
-    html = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">\n' + home_main(code, pages) + '\n  </main>', html, flags=re.S)
+    html = re.sub(r'<main id="main">.*?</main>', lambda m: '<main id="main">\n' + home_main(code, pages, shop_items) + '\n  </main>', html, flags=re.S)
     html = re.sub(r'<title>.*?</title>', f'<title>{h["title"]}</title>', html)
     for key, value in (('description', h['description']), ('og:title', h['title']), ('og:description', h['description']),
                        ('twitter:title', h['title']), ('twitter:description', h['description'])):
@@ -141,6 +148,10 @@ def local_wording(html, page, code, shop_items):
     m = re.search(r'data-product-page="([^"]+)"', html)
     if m and not shop_items[m.group(1)]['enquiry'] and (not r['shop'] or not shop_items[m.group(1)]['sgd']):
         html = enquire_box(html, r)
+    if m and reg_label(shop_items[m.group(1)], code):
+        html, n = re.subn(r'(<ul class="trust-list">.*?</ul>\n)', lambda t: t.group(1) + '            ' + reg_label(shop_items[m.group(1)], code) + '\n', html, count=1, flags=re.S)
+        if not n:
+            sys.exit(f'{page}: no place for the registration number')
     if r['shop']:
         return swap(html, [
             ('USD · Free delivery', f'{r["currency"]} · Free delivery'),
@@ -195,7 +206,7 @@ def build_page(page, code, pages, shop_items):
     page_dir = posixpath.dirname(page)
     html = (ROOT / page).read_text(encoding='utf-8')
     if page == 'index.html':
-        html = home_page(html, code, pages)
+        html = home_page(html, code, pages, shop_items)
     else:
         html = re.sub(r'(<title>.*?\| ZÉLL-V)(</title>)', rf'\1 {r["name"]}\2', html)
     html = drop_excluded(html, page_dir, pages)

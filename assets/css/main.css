@@ -401,6 +401,10 @@ body.no-scroll { overflow: hidden; }
 .product-card h3 a { transition: color var(--t-fast); }
 .product-card h3 a:hover { color: var(--c-gold-text); }
 .product-card p { font-size: 0.9375rem; }
+/* Registration number (Malaysia): small and quiet, below the product */
+.reg-no, .product-card .reg-no, .product-row .reg-no { color: var(--c-body); font: 400 0.75rem/1.4 var(--f-sans); letter-spacing: 0.04em; }
+.product-card .reg-no { margin: 12px 0; }
+.product-row .reg-no { margin-top: 16px; }
 .product-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--c-line); }
 .price { color: var(--c-ink); font: 500 1.5rem/1 var(--f-serif); font-variant-numeric: lining-nums; }
 .price small { font: 400 0.75rem/1 var(--f-sans); letter-spacing: 0.08em; color: var(--c-body); margin-left: 2px; }
