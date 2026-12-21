@@ -1445,18 +1445,13 @@ html:lang(zh) .opp-value { word-break: keep-all; }
 .product-row { display: grid; gap: var(--space-lg); align-items: center; }
 .product-row-media { display: block; overflow: hidden; background: var(--c-white); border: 1px solid var(--c-line); border-radius: var(--radius); }
 .product-row-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.product-row-media.is-photo img { object-fit: cover; }
 .product-row h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .product-row .tagline { margin: 6px 0 14px; color: var(--c-gold-text); font: italic 500 1.25rem/1.4 var(--f-serif); }
 .product-row .btn-row { margin-top: var(--space-lg); }
 @media (min-width: 800px) {
   .product-row { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); }
   .product-row:nth-child(even) .product-row-media { order: 2; }
-}
-/* Featured product grid: five cards sit as three plus two, centred */
-@media (min-width: 960px) {
-  .shop-grid-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .shop-grid-5 > * { grid-column: span 2; }
-  .shop-grid-5 > :nth-child(4) { grid-column: 2 / span 2; }
 }
 /* Local contact panel */
 .contact-panel { display: grid; gap: var(--space-xl); }
