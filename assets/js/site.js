@@ -121,6 +121,18 @@
      Write links starting with "/" (e.g. "/about/brand-story.html"). They are automatically
      rewritten to match wherever the site is hosted (domain root or a subfolder).
      ========================================================== */
+  // Same Products menu, with its categories, on the international, Singapore and Malaysia sites
+  const NAV_PRODUCTS = {
+    label: 'Products', zh: '产品',
+    children: [
+      { label: 'All Products', zh: '全部产品', href: '/products/' },
+      { label: 'Detoxification', zh: '排毒净化', href: '/products/detoxification.html' },
+      { label: 'Rejuvenation', zh: '焕活', href: '/products/rejuvenation.html' },
+      { label: 'Anti-Ageing', zh: '抗衰老', href: '/products/anti-ageing.html' },
+      { label: 'Beauty', zh: '美容护肤', href: '/products/beauty.html' },
+    ],
+  };
+
   const NAV_INTERNATIONAL = [
     {
       label: 'About', zh: '关于我们',
@@ -132,16 +144,7 @@
         { label: 'History & Awards', zh: '历史与荣誉', href: '/about/history.html' },
       ],
     },
-    {
-      label: 'Products', zh: '产品',
-      children: [
-        { label: 'All Products', zh: '全部产品', href: '/products/' },
-        { label: 'Detoxification', zh: '排毒净化', href: '/products/detoxification.html' },
-        { label: 'Rejuvenation', zh: '焕活', href: '/products/rejuvenation.html' },
-        { label: 'Anti-Ageing', zh: '抗衰老', href: '/products/anti-ageing.html' },
-        { label: 'Beauty', zh: '美容护肤', href: '/products/beauty.html' },
-      ],
-    },
+    NAV_PRODUCTS,
     { label: 'Wellness Retreat', zh: '健康疗养营', href: '/wellness-retreat.html' },
     { label: 'Global Presence', zh: '全球布局', href: '/global-presence.html' },
     { label: 'Articles', zh: '健康文章', href: '/articles/' },
@@ -154,23 +157,14 @@
       children: [
         { label: 'Brand Story', href: '/about/brand-story.html' },
         { label: 'The ZÉLL-V Approach', href: '/about/approach.html' },
+        { label: 'Benefits', href: '/about/approach.html#benefits' },
         { label: 'Medical Panel', href: '/about/medical-panel.html' },
         { label: 'Testimonials', href: '/about/testimonials.html' },
         { label: 'History & Awards', href: '/about/history.html' },
       ],
     },
-    { label: 'Benefits', href: '/about/approach.html#benefits' },
-    {
-      label: 'Shop',
-      children: [
-        { label: 'All Products', href: '/products/' },
-        { label: 'ZÉLL-V Platinum Plus 3', href: '/products/platinum-plus-3.html' },
-        { label: 'ZÉLL-V NMN', href: '/products/nmn.html' },
-        { label: 'ZÉLL-V PhytoCell Serum', href: '/products/phytocell-serum.html' },
-        { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
-        { label: 'ZÉLL-V Platinum Plus Sheep Placenta', href: '/products/platinum-plus.html' },
-      ],
-    },
+    NAV_PRODUCTS,
+    { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
     { label: 'Global Presence', href: '/global-presence.html' },
     { label: 'Articles', href: '/articles/' },
   ];
@@ -188,17 +182,7 @@
         { label: 'History & Awards', href: '/about/history.html' },
       ],
     },
-    {
-      label: 'Products',
-      children: [
-        { label: 'All Products', href: '/products/' },
-        { label: 'ZÉLL-V Platinum Plus 3', href: '/products/platinum-plus-3.html' },
-        { label: 'ZÉLL-V Platinum Plus', href: '/products/platinum-plus.html' },
-        { label: 'ZÉLL-V Phytogreen', href: '/products/phytogreen.html' },
-        { label: 'ZÉLL-V NMN', href: '/products/nmn.html' },
-        { label: 'ZÉLL-V Therapy', href: '/products/therapy.html' },
-      ],
-    },
+    NAV_PRODUCTS,
     { label: 'Beauty', href: '/products/beauty.html' },
     { label: 'Wellness Retreat', href: '/wellness-retreat.html' },
     { label: 'Articles', href: '/articles/' },

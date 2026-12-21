@@ -128,7 +128,7 @@ Based on the owner's "Singapore vs Malaysia Website Comparison" PDF (2026-12-21)
   - Contact details and pages left out: `regions/regions.json`
   - Home pages: `regions/sg-home.html`, `regions/my-home.html`
   - Singapore prices: `sgd` in `assets/js/products.js`
-  - Menus: `NAV_SG` and `NAV_MY` in `assets/js/site.js`
+  - Menus: `NAV_SG` and `NAV_MY` in `assets/js/site.js`. The Products menu (`NAV_PRODUCTS`, by category) is shared by all three sites, and Wellness Retreat is in every menu (owner, 2026-12-21)
   - After any change to a page or these files, run `python tools/build.py` (rebuilds `/zh/`, `/sg/` and `/my/`).
 
 ## Phase 5 — Global Presence / Business Associate
