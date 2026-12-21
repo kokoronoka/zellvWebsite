@@ -190,7 +190,7 @@ window.ZV_PRODUCTS = [
     url: '/products/nmn-plus.html',
     image: '/assets/images/products/nmn-plus.webp',
     badge: 'New',
-    options: [{ id: 'single', label: 'Single Bottle (60 capsules)', price: 950 }],
+    options: [{ id: 'single', label: 'Single Bottle (60 capsules)', price: 950, sgd: 1046.40 }],
     zh: {
       tagline: '瑞士长寿科学',
       summary: '完整的瑞士制造长寿配方：Longevir® NMN、反式白藜芦醇、Sharp-PS® Green 与 AstaReal® 虾青素。',

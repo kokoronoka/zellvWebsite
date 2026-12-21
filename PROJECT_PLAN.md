@@ -119,7 +119,7 @@ Two languages: English at the root, Chinese copies in `/zh/` (owner, 2026-12-18:
 Based on the owner's "Singapore vs Malaysia Website Comparison" PDF (2026-12-21). Local contact details, SGD prices and delivery terms come from the live sg.zell-v.com and my.zell-v.com.
 - [x] Region chooser (International / Singapore / Malaysia) in the header, mobile menu and footer. It opens the same page in the other region, or that region's home page if the page isn't there.
 - [x] Own home page, menu, footer and contact details for each region
-- [x] Singapore: shop in SGD with its own cart; order is learn, benefits, buy or book an appointment; 7 questions and answers. Products without a published SGD price (NMN Plus, Wonder Cream on its own) show "Enquire for price". ZÉLL-V Therapy and the two articles about Malaysia are left out.
+- [x] Singapore: shop in SGD with its own cart; order is learn, benefits, buy or book an appointment; 7 questions and answers. NMN Plus is SGD 1,046.40 (owner, 2026-12-21). Products without an SGD price (Wonder Cream on its own) show "Enquire for price". ZÉLL-V Therapy and the two articles about Malaysia are left out.
 - [x] Malaysia: enquiry only (no prices, cart or Terms page); individual product sections, wellness services, doctors with their specialties, articles
 - [ ] Owner to confirm the SGD prices, the prices missing for Singapore, and both sets of contact details
 - [ ] Owner to choose the Singapore headline. The PDF's "Stimulate Intra-Cellular Repair & Rejuvenation" was not used, because the PDF's own review list marks cellular repair claims as high priority.
