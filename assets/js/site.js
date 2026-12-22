@@ -41,8 +41,9 @@
   // ZH_PAGES:END
 
   // Regional sites: /sg/ (Singapore) and /my/ (Malaysia), built by tools/build_regions.py.
-  // Every other page is the international site, which is the default. Nothing redirects
-  // automatically: visitors choose a region from the header, mobile menu or footer.
+  // Every other page is the international site. Visitors in Singapore or Malaysia are sent to their
+  // regional site automatically (see "Automatic region" below), and anyone can switch from the header,
+  // mobile menu or footer.
   // The block below is copied from regions/regions.json by the build. Edit that file, not this block.
   // REGIONS:START
   const REGIONS = {
@@ -109,6 +110,32 @@
     if (!code) return SITE_ROOT + path.slice(1);
     return `${SITE_ROOT}${code}/${inRegion(code, path) ? path.slice(1) : ''}`;
   }
+  /* ---------- Automatic region ---------- */
+  // A visitor who opens an English international page from Singapore or Malaysia goes to the same page
+  // on their regional site. The location comes from the device's time zone, so nothing is sent to
+  // another service. A region picked in the region chooser is remembered and always wins, including
+  // "International". Search engines, Chinese pages, the cart, and pages the regional site doesn't
+  // have are never redirected.
+  const REGION_KEY = 'zv-region';
+  const savedRegion = () => { try { return localStorage.getItem(REGION_KEY) || ''; } catch (e) { return ''; } };
+  function regionFromDevice() {
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* very old browser */ }
+    if (/^Asia\/(Kuala_Lumpur|Kuching)$/.test(zone)) return 'my';
+    // Windows reports Malaysia's "Kuala Lumpur, Singapore" setting as Singapore, so a Malay or
+    // Malaysian English browser language decides it
+    if (zone === 'Asia/Singapore') return /(^|,)(ms|[a-z]{2}-MY)(-|,|$)/i.test((navigator.languages || [navigator.language]).join(',')) ? 'my' : 'sg';
+    return '';
+  }
+  if (!REGION && LANG === 'en' && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
+    const goTo = savedRegion() || regionFromDevice();
+    const path = basePath();
+    if (REGIONS[goTo] && inRegion(goTo, path) && !/^\/(cart|order-success)\.html$/.test(path)) {
+      location.replace(regionUrl(goTo) + location.search + location.hash);
+      return;
+    }
+  }
+
   // The same page in the other language (the home page if it has no copy)
   function otherLangUrl() {
     let rel = '/' + location.pathname.slice(SITE_ROOT.length);
@@ -253,7 +280,7 @@
     ...Object.entries(REGIONS).map(([code, r]) => ({ code, label: r.name, zh: r.nameZh, short: r.short })),
   ];
   const regionNow = REGION_CHOICES.find((r) => r.code === REGION) || REGION_CHOICES[0];
-  const regionLink = (r) => `<a href="${regionUrl(r.code)}"${r.code === REGION ? ' aria-current="true"' : ''}>${lab(r)}</a>`;
+  const regionLink = (r) => `<a href="${regionUrl(r.code)}" data-region-choice="${r.code || 'intl'}"${r.code === REGION ? ' aria-current="true"' : ''}>${lab(r)}</a>`;
   const regionPills = () => REGION_CHOICES.map(regionLink).join('');
   function regionMenu() {
     return `<div class="nav-item has-dropdown region-menu">
@@ -768,6 +795,11 @@
     if (headerSlot) renderHeader(headerSlot);
     if (footerSlot) renderFooter(footerSlot);
     document.querySelectorAll('[data-region-select]').forEach((el) => { el.innerHTML = regionPills(); });
+    // Remember the region a visitor picks, so the automatic region never overrides it
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-region-choice]');
+      if (link) try { localStorage.setItem(REGION_KEY, link.dataset.regionChoice); } catch (err) { /* private mode */ }
+    });
     initHeader();
     renderWhatsApp();
     updateCartCount();

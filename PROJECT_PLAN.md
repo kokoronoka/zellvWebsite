@@ -23,7 +23,7 @@ Status key: `[ ]` not started · `[~]` in progress · `[x]` done
 | Inquiry | Floating WhatsApp button on every page: **+65 9382 2879** (zell-v.com number) |
 | Content source | **Global zell-v.com**, not my.zell-v.com. Keep its content and information; redesign the layout. |
 | Language | English and Simplified Chinese (international site); English only on /sg/ and /my/ |
-| Regions | International at the root (default), Singapore at `/sg/`, Malaysia at `/my/`. Visitors choose; nothing redirects automatically (owner, 2026-12-21) |
+| Regions | International at the root (default), Singapore at `/sg/`, Malaysia at `/my/`. International is the default; visitors whose device is set to Singapore or Malaysia time go to their regional site automatically (owner, 2026-12-22). A region picked in the chooser is remembered and always wins. |
 | New products | Owner will add them later |
 | Currency | International: USD, using the old shop prices. Singapore: SGD, using the sg.zell-v.com shop prices. Malaysia: enquiry only, no prices. |
 | ZÉLL-V® Therapy | Enquiry only, not sold in the cart |
@@ -118,6 +118,8 @@ Two languages: English at the root, Chinese copies in `/zh/` (owner, 2026-12-18:
 ## Singapore (/sg/) and Malaysia (/my/) sites
 Based on the owner's "Singapore vs Malaysia Website Comparison" PDF (2026-12-21). Local contact details, SGD prices and delivery terms come from the live sg.zell-v.com and my.zell-v.com.
 - [x] Region chooser (International / Singapore / Malaysia) in the header, mobile menu and footer. It opens the same page in the other region, or that region's home page if the page isn't there.
+- [x] Automatic region (2026-12-22, `assets/js/site.js`, "Automatic region"): English international pages send visitors in Singapore or Malaysia to the same page on their site, based on the device's time zone (no outside service). Not redirected: a visitor who picked a region in the chooser (their choice is used instead), Chinese pages, the cart and order confirmation, pages the regional site doesn't have, and search engines. Tested in the browser.
+- [ ] Optional at launch: use the visitor's country from the server (e.g. Cloudflare's country header) instead of the time zone, which is more accurate for travellers and devices set to another time zone
 - [x] Own home page, menu, footer and contact details for each region
 - [x] Singapore: shop in SGD with its own cart; order is learn, benefits, buy or book an appointment; 7 questions and answers. NMN Plus is SGD 1,046.40 (owner, 2026-12-21). Products without an SGD price (Wonder Cream on its own) show "Enquire for price". ZÉLL-V Therapy and the two articles about Malaysia are left out.
 - [x] Malaysia: enquiry only (no prices, cart or Terms page); individual product sections, wellness services, doctors with their specialties, articles
