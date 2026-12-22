@@ -42,8 +42,7 @@
 
   // Regional sites: /sg/ (Singapore) and /my/ (Malaysia), built by tools/build_regions.py.
   // Every other page is the international site. Visitors in Singapore or Malaysia are sent to their
-  // regional site automatically (see "Automatic region" below), and anyone can switch from the header,
-  // mobile menu or footer.
+  // regional site automatically (see "Automatic region" below), like apple.com/sg/ and apple.com/my/.
   // The block below is copied from regions/regions.json by the build. Edit that file, not this block.
   // REGIONS:START
   const REGIONS = {
@@ -111,13 +110,21 @@
     return `${SITE_ROOT}${code}/${inRegion(code, path) ? path.slice(1) : ''}`;
   }
   /* ---------- Automatic region ---------- */
-  // A visitor who opens an English international page from Singapore or Malaysia goes to the same page
-  // on their regional site. The location comes from the device's time zone, so nothing is sent to
-  // another service. A region picked in the region chooser is remembered and always wins, including
-  // "International". Search engines, Chinese pages, the cart, and pages the regional site doesn't
-  // have are never redirected.
+  // Visitors in Singapore or Malaysia always see the same page on their own regional site, whichever
+  // site the link pointed to (international, or the other region). The location comes from the
+  // device's time zone, so nothing is sent to another service. Everyone else stays where they are.
+  // Never redirected: search engines, Chinese pages, the cart and order confirmation, and pages the
+  // visitor's regional site doesn't have.
+  // Region chooser (header, mobile menu, footer): hidden (owner, 2026-12-22). Set to true to show it
+  // again; a region picked there is then remembered and wins over the time zone.
+  const SHOW_REGION_CHOOSER = false;
   const REGION_KEY = 'zv-region';
-  const savedRegion = () => { try { return localStorage.getItem(REGION_KEY) || ''; } catch (e) { return ''; } };
+  const savedRegion = () => {
+    try {
+      if (!SHOW_REGION_CHOOSER) { localStorage.removeItem(REGION_KEY); return ''; }
+      return localStorage.getItem(REGION_KEY) || '';
+    } catch (e) { return ''; }
+  };
   function regionFromDevice() {
     let zone = '';
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* very old browser */ }
@@ -127,10 +134,11 @@
     if (zone === 'Asia/Singapore') return /(^|,)(ms|[a-z]{2}-MY)(-|,|$)/i.test((navigator.languages || [navigator.language]).join(',')) ? 'my' : 'sg';
     return '';
   }
-  if (!REGION && LANG === 'en' && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
-    const goTo = savedRegion() || regionFromDevice();
+  if (LANG === 'en' && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
+    const saved = savedRegion();
+    const goTo = saved === 'intl' ? '' : saved || regionFromDevice();
     const path = basePath();
-    if (REGIONS[goTo] && inRegion(goTo, path) && !/^\/(cart|order-success)\.html$/.test(path)) {
+    if (REGIONS[goTo] && goTo !== REGION && inRegion(goTo, path) && !/^\/(cart|order-success)\.html$/.test(path)) {
       location.replace(regionUrl(goTo) + location.search + location.hash);
       return;
     }
@@ -283,6 +291,7 @@
   const regionLink = (r) => `<a href="${regionUrl(r.code)}" data-region-choice="${r.code || 'intl'}"${r.code === REGION ? ' aria-current="true"' : ''}>${lab(r)}</a>`;
   const regionPills = () => REGION_CHOICES.map(regionLink).join('');
   function regionMenu() {
+    if (!SHOW_REGION_CHOOSER) return '';
     return `<div class="nav-item has-dropdown region-menu">
       <button class="nav-link" type="button" aria-expanded="false" aria-controls="dd-region" aria-label="${t('Region', '地区')}: ${lab(regionNow)}">${icon('globe', 'region-globe')}<span>${regionNow.short}</span></button>
       <ul class="dropdown" id="dd-region">${REGION_CHOICES.map((r) => `<li>${regionLink(r)}</li>`).join('')}</ul>
@@ -348,7 +357,7 @@
     <nav class="mobile-menu" id="mobile-menu" aria-label="${t('Mobile', '手机菜单')}">
       <ul>${mobile}</ul>
       <div class="mobile-menu-foot">
-        <div class="region-pills" role="group" aria-label="${t('Choose your region', '选择地区')}">${regionPills()}</div>
+        ${SHOW_REGION_CHOOSER ? `<div class="region-pills" role="group" aria-label="${t('Choose your region', '选择地区')}">${regionPills()}</div>` : ''}
         ${langSwitch('lang-switch-mobile')}
         <a class="btn btn-gold" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener">${t('WhatsApp Us', 'WhatsApp 联系我们')}</a>
         <a class="btn btn-outline-light" href="tel:${CONTACT.phone.replace(/[^+\d]/g, '')}">${t('Call', '致电')} ${CONTACT.phone}</a>
@@ -371,8 +380,8 @@
         </div>
         <div class="footer-col"><h2>${t('Products', '产品')}</h2><ul>${li(FOOTER_PRODUCTS)}</ul></div>
         <div class="footer-col"><h2>${t('Legal', '法律信息')}</h2><ul>${li(FOOTER_LEGAL.filter((i) => !REGIONAL || !REGIONAL.exclude.includes(i.href)))}</ul>
-          <h2 class="footer-label">${t('Select Region', '选择地区')}</h2>
-          <div class="footer-countries" role="group" aria-label="${t('Choose your region', '选择地区')}">${regionPills()}</div>
+          ${SHOW_REGION_CHOOSER ? `<h2 class="footer-label">${t('Select Region', '选择地区')}</h2>
+          <div class="footer-countries" role="group" aria-label="${t('Choose your region', '选择地区')}">${regionPills()}</div>` : ''}
         </div>
         <div class="footer-col"><h2>${t('Customer Care', '客户服务')}</h2>
           <ul class="footer-contact">
@@ -794,7 +803,7 @@
     const footerSlot = document.getElementById('site-footer');
     if (headerSlot) renderHeader(headerSlot);
     if (footerSlot) renderFooter(footerSlot);
-    document.querySelectorAll('[data-region-select]').forEach((el) => { el.innerHTML = regionPills(); });
+    document.querySelectorAll('[data-region-select]').forEach((el) => { if (SHOW_REGION_CHOOSER) el.innerHTML = regionPills(); else el.remove(); });
     // Remember the region a visitor picks, so the automatic region never overrides it
     document.addEventListener('click', (e) => {
       const link = e.target.closest('[data-region-choice]');
