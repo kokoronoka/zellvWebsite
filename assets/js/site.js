@@ -110,11 +110,12 @@
     return `${SITE_ROOT}${code}/${inRegion(code, path) ? path.slice(1) : ''}`;
   }
   /* ---------- Automatic region ---------- */
-  // Visitors in Singapore or Malaysia always see the same page on their own regional site, whichever
-  // site the link pointed to (international, or the other region). The location comes from the
-  // device's time zone, so nothing is sent to another service. Everyone else stays where they are.
-  // Never redirected: search engines, Chinese pages, the cart and order confirmation, and pages the
-  // visitor's regional site doesn't have.
+  // Like apple.com: a visitor in Singapore or Malaysia who opens an international page (e.g. zell-v.com)
+  // goes to the same page on their regional site (zell-v.com/sg/ or /my/). Regional pages never
+  // redirect, so anyone can view the other region by typing /sg/ or /my/ in the address. The location
+  // comes from the device's time zone, so nothing is sent to another service. Never redirected:
+  // search engines, Chinese pages, the cart and order confirmation, and pages the visitor's regional
+  // site doesn't have.
   // Region chooser (header, mobile menu, footer): hidden (owner, 2026-12-22). Set to true to show it
   // again; a region picked there is then remembered and wins over the time zone.
   const SHOW_REGION_CHOOSER = false;
@@ -134,7 +135,7 @@
     if (zone === 'Asia/Singapore') return /(^|,)(ms|[a-z]{2}-MY)(-|,|$)/i.test((navigator.languages || [navigator.language]).join(',')) ? 'my' : 'sg';
     return '';
   }
-  if (LANG === 'en' && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
+  if (!REGION && LANG === 'en' && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
     const saved = savedRegion();
     const goTo = saved === 'intl' ? '' : saved || regionFromDevice();
     const path = basePath();
