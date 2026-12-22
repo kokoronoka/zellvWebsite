@@ -27,6 +27,13 @@
       "/articles/the-rise-of-anti-ageing-supplements-in-malaysia.html",
       "/articles/what-is-sheep-placenta-and-why-is-it-popular-in-malaysia.html"
     ],
+    "replace": [
+      {
+        "page": "wellness-retreat.html",
+        "find": "RM 7,500 <small>per person</small>",
+        "with": "SGD 2,500 <small>per person</small>"
+      }
+    ],
     "openingHours": "Mo-Sa 10:00-20:00",
     "postalAddress": {
       "streetAddress": "391 Orchard Road, Ngee Ann City Podium Block, #05-15B",

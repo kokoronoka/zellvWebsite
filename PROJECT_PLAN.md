@@ -127,7 +127,7 @@ Based on the owner's "Singapore vs Malaysia Website Comparison" PDF (2026-12-21)
 - [ ] Owner to choose the Singapore headline. The PDF's "Stimulate Intra-Cellular Repair & Rejuvenation" was not used, because the PDF's own review list marks cellular repair claims as high priority.
 - [ ] Compliance review of inner pages. They share the international text, so the claims still under HSA review also appear in `/sg/` and `/my/`.
 - **Do not edit files in `/sg/` or `/my/` by hand.** They are built from the English pages:
-  - Contact details and pages left out: `regions/regions.json`
+  - Contact details, pages left out and local text (e.g. the Singapore retreat price, SGD 2,500 per person, owner 2026-12-22): `regions/regions.json`
   - Home pages: `regions/sg-home.html`, `regions/my-home.html`
   - Singapore prices: `sgd` in `assets/js/products.js`
   - Malaysia registration (MAL) numbers: `regNo` in `assets/js/products.js`, shown as a small label on `/my/` only (Platinum Plus 3, NMN Plus, Phytogreen; owner, 2026-12-21). Product names are the same in Singapore and Malaysia. Both home pages feature only these three, like the international one.

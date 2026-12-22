@@ -6,6 +6,7 @@ them into /sg/ and /my/ and changes only what is local:
   - the home page, which has its own layout per region (regions/sg-home.html, regions/my-home.html)
   - Malaysia takes enquiries only: prices, Add to Cart and checkout wording become "Enquire"
   - pages listed under "exclude" are left out, and cards or links to them are removed
+  - "replace" swaps local text on one page, e.g. the Wellness Retreat price in Singapore dollars
 Menus are in assets/js/site.js (NAV_SG, NAV_MY). Singapore prices are in assets/js/products.js ("sgd").
 
 Usage (run from the project folder):
@@ -213,6 +214,11 @@ def build_page(page, code, pages, shop_items):
     if 'products/therapy.html' not in pages:  # questions about a product that isn't offered here
         html = re.sub(r'<details>(?:(?!</details>).)*ZÉLL-V Therapy(?:(?!</details>).)*</details>', '', html, flags=re.S)
     html = local_wording(html, page, code, shop_items)
+    for item in r.get('replace', []):
+        if item['page'] == page:
+            if item['find'] not in html:
+                sys.exit(f'regions.json: "{item["find"]}" not found in {page}. Update the "replace" entry.')
+            html = html.replace(item['find'], item['with'])
 
     out = []
     for part in zh.CHUNK.split(html):
