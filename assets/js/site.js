@@ -135,7 +135,19 @@
     if (zone === 'Asia/Singapore') return /(^|,)(ms|[a-z]{2}-MY)(-|,|$)/i.test((navigator.languages || [navigator.language]).join(',')) ? 'my' : 'sg';
     return '';
   }
-  if (!REGION && LANG === 'en' && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
+  // Staff preview: add ?intl to any international address (e.g. zell-v.com/?intl) to stay on the
+  // international site for the rest of that browser tab; ?intl=off turns the automatic region back on.
+  const stayIntl = (() => {
+    try {
+      const v = new URLSearchParams(location.search).get('intl');
+      if (v !== null) {
+        if (/^(off|0|no|false)$/i.test(v)) sessionStorage.removeItem('zv-intl');
+        else sessionStorage.setItem('zv-intl', '1');
+      }
+      return sessionStorage.getItem('zv-intl') === '1';
+    } catch (e) { return false; }
+  })();
+  if (!REGION && LANG === 'en' && !stayIntl && !/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) {
     const saved = savedRegion();
     const goTo = saved === 'intl' ? '' : saved || regionFromDevice();
     const path = basePath();
