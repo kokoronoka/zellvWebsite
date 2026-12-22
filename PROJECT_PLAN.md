@@ -153,7 +153,7 @@ zell-v.com has no articles, so use the articles from my.zell-v.com (owner approv
 ## Phase 8 — Launch
 - [ ] **Remove the staging noindex tag** from every page: delete the `<meta name="robots" content="noindex, nofollow">` line and the comment above it (search the project for `name="robots"`). While it is there, Google will not index the site.
 - [ ] Canonical links, `og:image` and JSON-LD already point to https://zell-v.com, which is correct for launch. On the GitHub Pages staging copy, link previews and SEO tools therefore show zell-v.com, not staging. Check them again after the domain switch.
-- [x] hreflang links between the international, Singapore, Malaysia and Chinese versions of each page (added by `python tools/build.py`)
+- [ ] Turn off the old automatic country redirect on zell-v.com (it sends Malaysian visitors to my.zell-v.com). The new site picks the region itself and sends them to `/my/`.
 - [ ] After launch, check in Google Search Console that the hreflang tags show no errors
 - [ ] Turn off the automatic country redirect on zell-v.com, which now sends Malaysian visitors to another site. The international site must open by default.
 - [ ] Redirect the old sg.zell-v.com and my.zell-v.com pages to the matching `/sg/` and `/my/` pages
