@@ -335,9 +335,12 @@ body.no-scroll { overflow: hidden; }
 .hero-parallax .hero-scroll { z-index: 6; }
 @media (max-height: 800px) { .hero-scroll { display: none !important; } }
 @media (max-width: 699px) {
-  .hero-parallax { height: 100svh; min-height: 600px; align-items: stretch; }
+  /* Phones: only as tall as the text and buttons, so the next section shows on the first screen */
+  .hero-parallax { height: auto; min-height: 0; align-items: stretch; }
   .hero-parallax .parallax-layer img, .hero-parallax .parallax-layer video { object-position: 68% 100%; }
-  .parallax-content { padding-top: calc(var(--header-h) + 32px); }
+  .hero-parallax .parallax-content { position: relative; inset: auto; padding-top: calc(var(--header-h) + 24px); padding-bottom: 56px; }
+  .hero-parallax .lead { margin-bottom: var(--space-lg); }
+  .hero-parallax .hero-scroll { display: none; }
   .parallax-content::before { left: 0; width: 100%; background: linear-gradient(180deg, rgba(11, 9, 6, 0.9) 0%, rgba(11, 9, 6, 0.7) 45%, rgba(11, 9, 6, 0.1) 75%); }
 }
 

@@ -67,7 +67,7 @@ Keep the current content and restructure the design.
 - [x] Optimised images in `assets/images/` (brand, home, products, doctors)
 - [x] Hero background is a looping Swiss Alps sunrise video (`hero-alps-1280.mp4` desktop, `hero-alps-854.mp4` phones, `hero-alps-poster.webp` still frame), Original video kept in `_content/hero-source/`.
 - [x] ~~Parallax hero~~ removed on 2026-09-21 at owner's request. The hero is now the video with the text on top.
-- [x] Hero text, same on the international, Singapore and Malaysia homepages (owner, 2026-12-23): label "ZÉLL-V · Health, Vitality, Beauty", heading "Always 25. Backed by Swiss science.", line "Developed with Swiss and German experts to help you feel your healthiest, most vibrant self every day." Chinese version on /zh/. Replaces the old "ZÉLL-V Cellular Therapy" label.
+- [x] Hero text, same on the international, Singapore and Malaysia homepages (owner, 2026-12-23): label "ZÉLL-V · Health, Vitality, Beauty", heading "Always 25. Backed by Swiss science.", line "Developed with Swiss and German experts to help you feel your healthiest, most vibrant self every day." Chinese version on /zh/. Replaces the old "ZÉLL-V Cellular Therapy" label. On phones the hero is only as tall as its text and buttons (owner, 2026-12-23).
 
 ## Phase 2 — About Us
 - [x] The ZÉLL-V Approach, formerly Cellular Therapy (`about/approach.html`); rewritten 2026-12-01 for HSA claim rules
