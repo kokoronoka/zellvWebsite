@@ -293,9 +293,9 @@ body.no-scroll { overflow: hidden; }
     linear-gradient(90deg, rgba(11, 9, 6, 0.92) 0%, rgba(11, 9, 6, 0.72) 42%, rgba(11, 9, 6, 0.15) 100%),
     linear-gradient(0deg, rgba(11, 9, 6, 0.7) 0%, rgba(11, 9, 6, 0) 35%);
 }
-.hero-content { max-width: 660px; }
+.hero-content { max-width: 760px; }
 .hero h1 { color: var(--c-ivory); font-size: var(--fs-display); line-height: 1.04; }
-.hero h1 em { font-style: italic; color: var(--c-gold); }
+.hero h1 em { font-style: italic; color: var(--c-gold); white-space: nowrap; }
 .hero .lead { margin: var(--space-md) 0 var(--space-xl); color: #CFCAC1; max-width: 520px; }
 .hero-scroll {
   position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
